@@ -1,0 +1,6 @@
+*.pdf binary
+*.mp4 binary
+results/*.csv -text
+results/*.json -text
+results/v2/*.csv -text
+results/v2/*.json -text

@@ -1,0 +1,2857 @@
+{
+  "seed": 321,
+  "epochs": 18,
+  "threads": 1,
+  "dual_openmp_fallback": true,
+  "device": "cpu",
+  "python": "3.11.7",
+  "torch": "2.4.0+cpu",
+  "numpy": "1.26.4",
+  "scipy": "1.11.4",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "upstream_commit": "4c700ebe5be15c9183bb29e1906d1e61eaaa2b5f",
+  "upstream_notebook_sha256": "9c359c72b5446dc8cee7c1c46923bc45e9f4320c8c6aec9b5ee2df423d9e3945",
+  "source_sha256": {
+    "twinlitho_hackathon/__init__.py": "943ded6d4bb6b4d52c29c5c231faca5de6602e8952699badc89ec3cfe60667f9",
+    "twinlitho_hackathon/audit.py": "353ff5567b749551a0e19a3835e3d738fca95ae1e031501534072e90044b8914",
+    "twinlitho_hackathon/benchmark.py": "d60e507462eb697b5b461123cac580ca13d56e297ecd4612b354e2e12b03eb0d",
+    "twinlitho_hackathon/engine.py": "8b162640cf34da5fa660031206bd7095b5843235aed7d76c61f930ce48fa87af",
+    "twinlitho_hackathon/figures.py": "c0116dd3886cf57f2e06d71c815fe0a677d746edbf83e1730e3042ad13271cce",
+    "twinlitho_hackathon/reference.py": "7b822219dfb0d5187e87c41b33ef3136b049a5dfde3b4af9a83825292f95bdce",
+    "twinlitho_hackathon/report.py": "5f7f3b79724920783c0a16445e33ee6dde42acc3c4419f8e14d07cb362ad653d",
+    "twinlitho_hackathon/virtual.py": "ab6e804fe38c0219bdaff804efb8d2a7b85c999fe099848b47f2e83e8c16b690",
+    "twinlitho_hackathon/window.py": "e04157686556659344f4992496669b9b41e2b40b7cbfec7849de8f9c24b29672"
+  },
+  "model_rows": [
+    {
+      "method": "Supervised CNN",
+      "epoch": 10,
+      "seconds": 31.28521959995851,
+      "parameters": 1505
+    },
+    {
+      "method": "Nominal CNN",
+      "epoch": 17,
+      "seconds": 33.58135739993304,
+      "parameters": 1505
+    },
+    {
+      "method": "Robust CNN",
+      "epoch": 14,
+      "seconds": 36.11078540002927,
+      "parameters": 1505
+    }
+  ],
+  "preparation_seconds": 9.928165100049227,
+  "refinement": {
+    "steps": 14,
+    "risk": 0.2,
+    "val_nominal": 0.8732678890228271,
+    "val_shifted": 0.4780450761318207,
+    "score": 0.7151787638664246
+  },
+  "policies": {
+    "Window search": {
+      "method": "Window search",
+      "nominal_weight": 0.35,
+      "nominal_tolerance": 0.025,
+      "val_nominal": 0.913587672049165,
+      "val_shifted": 0.5235001399622305,
+      "val_worst": 0.4000167806846712,
+      "objective": 0.7195257787184106
+    },
+    "Hybrid + window": {
+      "method": "Hybrid + window",
+      "nominal_weight": 0.55,
+      "nominal_tolerance": 0.06,
+      "val_nominal": 0.9365012030307556,
+      "val_shifted": 0.5030217966701113,
+      "val_worst": 0.37341497223535347,
+      "objective": 0.7219944465032521
+    }
+  },
+  "forward_audit": {
+    "float64": 3.552713678800501e-15,
+    "float32": 1.5301096087938504e-06,
+    "adjoint": 1.942890293094024e-16,
+    "direction": 2.0469315131776966e-10
+  },
+  "upstream_parity": {
+    "IoU": 0.0,
+    "Dice": 0.0,
+    "edge_nm": 0.0,
+    "mean_dose": 2.9976021664879227e-15
+  },
+  "calibration": {
+    "pmma_30kev_window_mass": 3.1830458108091404e-05,
+    "pmma_cold_warm_ratio": 2.727272727272727,
+    "hsq_sigma_nm": 19.99999999999999,
+    "hsq_threshold": 1054.192503091731,
+    "hsq_bound_hit": true,
+    "hsq_line_mismatch": 1.5891510264260604,
+    "hsq_predicted_dot_nm": 0.0,
+    "hsq_measured_dot_nm": 6.3
+  },
+  "recipe_selected": "serpentine_compensated",
+  "virtual_audit_cases": [
+    [
+      "lines",
+      700
+    ],
+    [
+      "lines",
+      701
+    ],
+    [
+      "lines",
+      702
+    ],
+    [
+      "dots",
+      700
+    ],
+    [
+      "dots",
+      701
+    ],
+    [
+      "dots",
+      702
+    ],
+    [
+      "rings",
+      700
+    ],
+    [
+      "rings",
+      701
+    ],
+    [
+      "rings",
+      702
+    ],
+    [
+      "bowtie",
+      900
+    ],
+    [
+      "bowtie",
+      901
+    ],
+    [
+      "bowtie",
+      902
+    ]
+  ],
+  "virtual_audit_profiles": [
+    "reference",
+    "reflected_x",
+    "stronger_excursion"
+  ],
+  "map_split_ids": {
+    "Held-out layouts": 0,
+    "Unseen bowties": 1,
+    "Process shift": 2,
+    "Extra nominal": 3,
+    "Extra bowties": 4,
+    "Extra process shift": 5
+  },
+  "map_profiles": {
+    "Window search": "fast",
+    "Hybrid + window": "refined"
+  },
+  "audit_seed": 20261216,
+  "audit_processes": [
+    {
+      "axis": "PSF shape",
+      "value": 0.0,
+      "pitch": 0.5,
+      "core": 1.1,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 1.0,
+      "contrast": 12.0,
+      "dx": 2,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "gain",
+      "value": 0.8,
+      "pitch": 0.5,
+      "core": 1.1,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 0.8,
+      "contrast": 12.0,
+      "dx": 2,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "gain",
+      "value": 0.86,
+      "pitch": 0.5,
+      "core": 1.1,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 0.86,
+      "contrast": 12.0,
+      "dx": 2,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "gain",
+      "value": 0.92,
+      "pitch": 0.5,
+      "core": 1.1,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 0.92,
+      "contrast": 12.0,
+      "dx": 2,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "gain",
+      "value": 1.0,
+      "pitch": 0.5,
+      "core": 1.1,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 1.0,
+      "contrast": 12.0,
+      "dx": 2,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "gain",
+      "value": 1.08,
+      "pitch": 0.5,
+      "core": 1.1,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 1.08,
+      "contrast": 12.0,
+      "dx": 2,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "gain",
+      "value": 1.14,
+      "pitch": 0.5,
+      "core": 1.1,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 1.14,
+      "contrast": 12.0,
+      "dx": 2,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "core",
+      "value": 0.9,
+      "pitch": 0.5,
+      "core": 0.9900000000000001,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 1.0,
+      "contrast": 12.0,
+      "dx": 2,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "core",
+      "value": 1.0,
+      "pitch": 0.5,
+      "core": 1.1,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 1.0,
+      "contrast": 12.0,
+      "dx": 2,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "core",
+      "value": 1.1,
+      "pitch": 0.5,
+      "core": 1.2100000000000002,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 1.0,
+      "contrast": 12.0,
+      "dx": 2,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "core",
+      "value": 1.2,
+      "pitch": 0.5,
+      "core": 1.32,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 1.0,
+      "contrast": 12.0,
+      "dx": 2,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "core",
+      "value": 1.3,
+      "pitch": 0.5,
+      "core": 1.4300000000000002,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 1.0,
+      "contrast": 12.0,
+      "dx": 2,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "core",
+      "value": 1.4,
+      "pitch": 0.5,
+      "core": 1.54,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 1.0,
+      "contrast": 12.0,
+      "dx": 2,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "drift x",
+      "value": -1.5,
+      "pitch": 0.5,
+      "core": 1.1,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 1.0,
+      "contrast": 12.0,
+      "dx": -1,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "drift x",
+      "value": -1.0,
+      "pitch": 0.5,
+      "core": 1.1,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 1.0,
+      "contrast": 12.0,
+      "dx": 0,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "drift x",
+      "value": -0.5,
+      "pitch": 0.5,
+      "core": 1.1,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 1.0,
+      "contrast": 12.0,
+      "dx": 1,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "drift x",
+      "value": 0.0,
+      "pitch": 0.5,
+      "core": 1.1,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 1.0,
+      "contrast": 12.0,
+      "dx": 2,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "drift x",
+      "value": 0.5,
+      "pitch": 0.5,
+      "core": 1.1,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 1.0,
+      "contrast": 12.0,
+      "dx": 3,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "drift x",
+      "value": 1.0,
+      "pitch": 0.5,
+      "core": 1.1,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 1.0,
+      "contrast": 12.0,
+      "dx": 4,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "drift x",
+      "value": 1.5,
+      "pitch": 0.5,
+      "core": 1.1,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 1.0,
+      "contrast": 12.0,
+      "dx": 5,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "joint",
+      "value": 1,
+      "pitch": 0.5,
+      "core": 1.2008435476852712,
+      "halo": 14.139254729855667,
+      "fraction": 0.1610811393414757,
+      "gain": 0.9664239058821856,
+      "contrast": 12.0,
+      "dx": 2,
+      "dy": -3,
+      "cap": 4.0
+    },
+    {
+      "axis": "joint",
+      "value": 2,
+      "pitch": 0.5,
+      "core": 1.0480117682705563,
+      "halo": 13.037843237722107,
+      "fraction": 0.2092716521994005,
+      "gain": 1.028154832415762,
+      "contrast": 12.0,
+      "dx": 4,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "joint",
+      "value": 3,
+      "pitch": 0.5,
+      "core": 1.0250475230876392,
+      "halo": 13.860867613573124,
+      "fraction": 0.20294110645626623,
+      "gain": 0.8516157258613501,
+      "contrast": 12.0,
+      "dx": 1,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "joint",
+      "value": 4,
+      "pitch": 0.5,
+      "core": 1.2293896698817337,
+      "halo": 13.191351637061235,
+      "fraction": 0.16974192412858627,
+      "gain": 0.9941652626240735,
+      "contrast": 12.0,
+      "dx": 2,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "joint",
+      "value": 5,
+      "pitch": 0.5,
+      "core": 1.4445090665654121,
+      "halo": 13.597418616935018,
+      "fraction": 0.2119530411809855,
+      "gain": 0.9310655691689228,
+      "contrast": 12.0,
+      "dx": 1,
+      "dy": 0,
+      "cap": 4.0
+    },
+    {
+      "axis": "joint",
+      "value": 6,
+      "pitch": 0.5,
+      "core": 1.2899112011252079,
+      "halo": 12.558506783180922,
+      "fraction": 0.17332862285040282,
+      "gain": 0.8822637737027447,
+      "contrast": 12.0,
+      "dx": 3,
+      "dy": -3,
+      "cap": 4.0
+    },
+    {
+      "axis": "joint",
+      "value": 7,
+      "pitch": 0.5,
+      "core": 1.2444733413839204,
+      "halo": 12.170970837704706,
+      "fraction": 0.1635511140756638,
+      "gain": 1.0717848133818333,
+      "contrast": 12.0,
+      "dx": 3,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "joint",
+      "value": 8,
+      "pitch": 0.5,
+      "core": 1.3895710453648848,
+      "halo": 14.052065385696903,
+      "fraction": 0.15656315359051315,
+      "gain": 1.0069155947779245,
+      "contrast": 12.0,
+      "dx": 2,
+      "dy": 1,
+      "cap": 4.0
+    },
+    {
+      "axis": "joint",
+      "value": 9,
+      "pitch": 0.5,
+      "core": 1.4067264259500845,
+      "halo": 14.3928516443607,
+      "fraction": 0.2069333667244842,
+      "gain": 1.0676417693670404,
+      "contrast": 12.0,
+      "dx": 3,
+      "dy": -3,
+      "cap": 4.0
+    },
+    {
+      "axis": "joint",
+      "value": 10,
+      "pitch": 0.5,
+      "core": 1.3091493745726483,
+      "halo": 12.081969996368713,
+      "fraction": 0.19765609395662637,
+      "gain": 1.1208519979760097,
+      "contrast": 12.0,
+      "dx": 1,
+      "dy": -2,
+      "cap": 4.0
+    },
+    {
+      "axis": "joint",
+      "value": 11,
+      "pitch": 0.5,
+      "core": 1.1440796756114764,
+      "halo": 12.786383962465498,
+      "fraction": 0.19056166581514283,
+      "gain": 0.8921387525571646,
+      "contrast": 12.0,
+      "dx": 3,
+      "dy": 0,
+      "cap": 4.0
+    },
+    {
+      "axis": "joint",
+      "value": 12,
+      "pitch": 0.5,
+      "core": 1.1042683910969338,
+      "halo": 12.689088703355145,
+      "fraction": 0.18716794931927502,
+      "gain": 0.9763352445765228,
+      "contrast": 12.0,
+      "dx": 2,
+      "dy": -3,
+      "cap": 4.0
+    },
+    {
+      "axis": "joint",
+      "value": 13,
+      "pitch": 0.5,
+      "core": 1.134834522601611,
+      "halo": 13.398819077640175,
+      "fraction": 0.18181094212635437,
+      "gain": 0.9401962839923687,
+      "contrast": 12.0,
+      "dx": 4,
+      "dy": 1,
+      "cap": 4.0
+    },
+    {
+      "axis": "joint",
+      "value": 14,
+      "pitch": 0.5,
+      "core": 1.4148465270034216,
+      "halo": 14.737458020626185,
+      "fraction": 0.2017821149078515,
+      "gain": 0.9128418098468815,
+      "contrast": 12.0,
+      "dx": 3,
+      "dy": -2,
+      "cap": 4.0
+    },
+    {
+      "axis": "joint",
+      "value": 15,
+      "pitch": 0.5,
+      "core": 1.3285040511215989,
+      "halo": 14.594324373296208,
+      "fraction": 0.1792931581066135,
+      "gain": 1.112461304900928,
+      "contrast": 12.0,
+      "dx": 1,
+      "dy": -2,
+      "cap": 4.0
+    },
+    {
+      "axis": "joint",
+      "value": 16,
+      "pitch": 0.5,
+      "core": 1.0376743807227615,
+      "halo": 12.468622866939105,
+      "fraction": 0.19311051490735254,
+      "gain": 0.9607518853508185,
+      "contrast": 12.0,
+      "dx": 0,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "joint",
+      "value": 17,
+      "pitch": 0.5,
+      "core": 1.1655361576581802,
+      "halo": 14.537150002088682,
+      "fraction": 0.17187647549618887,
+      "gain": 1.011046491850777,
+      "contrast": 12.0,
+      "dx": 0,
+      "dy": 0,
+      "cap": 4.0
+    },
+    {
+      "axis": "joint",
+      "value": 18,
+      "pitch": 0.5,
+      "core": 1.3416021298246612,
+      "halo": 14.929023083112282,
+      "fraction": 0.1668076702444322,
+      "gain": 1.0380086822762966,
+      "contrast": 12.0,
+      "dx": 2,
+      "dy": 0,
+      "cap": 4.0
+    },
+    {
+      "axis": "joint",
+      "value": 19,
+      "pitch": 0.5,
+      "core": 1.2063878790244786,
+      "halo": 13.88274602580082,
+      "fraction": 0.1827274580688061,
+      "gain": 0.9118620340011814,
+      "contrast": 12.0,
+      "dx": 0,
+      "dy": 1,
+      "cap": 4.0
+    },
+    {
+      "axis": "joint",
+      "value": 20,
+      "pitch": 0.5,
+      "core": 1.0856556920575104,
+      "halo": 13.588580799342932,
+      "fraction": 0.1758412312918522,
+      "gain": 0.8549983699196757,
+      "contrast": 12.0,
+      "dx": 4,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "axis": "joint",
+      "value": 21,
+      "pitch": 0.5,
+      "core": 1.1127024796613334,
+      "halo": 12.321917598702262,
+      "fraction": 0.21328307724784304,
+      "gain": 0.8685064671186782,
+      "contrast": 12.0,
+      "dx": 4,
+      "dy": 1,
+      "cap": 4.0
+    },
+    {
+      "axis": "joint",
+      "value": 22,
+      "pitch": 0.5,
+      "core": 1.2746907966102234,
+      "halo": 13.075967465457671,
+      "fraction": 0.15781804284796536,
+      "gain": 1.1024804630576772,
+      "contrast": 12.0,
+      "dx": 4,
+      "dy": -3,
+      "cap": 4.0
+    },
+    {
+      "axis": "joint",
+      "value": 23,
+      "pitch": 0.5,
+      "core": 0.9934962070502057,
+      "halo": 11.817169979414281,
+      "fraction": 0.19567172811595002,
+      "gain": 1.0566593800775523,
+      "contrast": 12.0,
+      "dx": 0,
+      "dy": -2,
+      "cap": 4.0
+    },
+    {
+      "axis": "joint",
+      "value": 24,
+      "pitch": 0.5,
+      "core": 1.3695771927865434,
+      "halo": 11.915581210006788,
+      "fraction": 0.18874149157601477,
+      "gain": 1.0861401337682957,
+      "contrast": 12.0,
+      "dx": 0,
+      "dy": 1,
+      "cap": 4.0
+    }
+  ],
+  "planning_processes": [
+    {
+      "pitch": 0.5,
+      "core": 1.1,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 1.0,
+      "contrast": 12.0,
+      "dx": 2,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "pitch": 0.5,
+      "core": 1.2320000000000002,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 0.94,
+      "contrast": 12.0,
+      "dx": 3,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "pitch": 0.5,
+      "core": 1.2320000000000002,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 0.94,
+      "contrast": 12.0,
+      "dx": 1,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "pitch": 0.5,
+      "core": 1.2320000000000002,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 0.94,
+      "contrast": 12.0,
+      "dx": 2,
+      "dy": 0,
+      "cap": 4.0
+    },
+    {
+      "pitch": 0.5,
+      "core": 1.2320000000000002,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 0.94,
+      "contrast": 12.0,
+      "dx": 2,
+      "dy": -2,
+      "cap": 4.0
+    },
+    {
+      "pitch": 0.5,
+      "core": 1.342,
+      "halo": 13.0,
+      "fraction": 0.19999999999999998,
+      "gain": 0.88,
+      "contrast": 12.0,
+      "dx": 4,
+      "dy": 0,
+      "cap": 4.0
+    },
+    {
+      "pitch": 0.5,
+      "core": 1.342,
+      "halo": 13.0,
+      "fraction": 0.19999999999999998,
+      "gain": 0.88,
+      "contrast": 12.0,
+      "dx": 4,
+      "dy": -2,
+      "cap": 4.0
+    },
+    {
+      "pitch": 0.5,
+      "core": 1.342,
+      "halo": 13.0,
+      "fraction": 0.19999999999999998,
+      "gain": 0.88,
+      "contrast": 12.0,
+      "dx": 0,
+      "dy": 0,
+      "cap": 4.0
+    },
+    {
+      "pitch": 0.5,
+      "core": 1.342,
+      "halo": 13.0,
+      "fraction": 0.19999999999999998,
+      "gain": 0.88,
+      "contrast": 12.0,
+      "dx": 0,
+      "dy": -2,
+      "cap": 4.0
+    },
+    {
+      "pitch": 0.5,
+      "core": 1.342,
+      "halo": 13.0,
+      "fraction": 0.19999999999999998,
+      "gain": 0.88,
+      "contrast": 12.0,
+      "dx": 3,
+      "dy": 1,
+      "cap": 4.0
+    },
+    {
+      "pitch": 0.5,
+      "core": 1.342,
+      "halo": 13.0,
+      "fraction": 0.19999999999999998,
+      "gain": 0.88,
+      "contrast": 12.0,
+      "dx": 3,
+      "dy": -3,
+      "cap": 4.0
+    },
+    {
+      "pitch": 0.5,
+      "core": 1.342,
+      "halo": 13.0,
+      "fraction": 0.19999999999999998,
+      "gain": 0.88,
+      "contrast": 12.0,
+      "dx": 1,
+      "dy": 1,
+      "cap": 4.0
+    },
+    {
+      "pitch": 0.5,
+      "core": 1.342,
+      "halo": 13.0,
+      "fraction": 0.19999999999999998,
+      "gain": 0.88,
+      "contrast": 12.0,
+      "dx": 1,
+      "dy": -3,
+      "cap": 4.0
+    }
+  ],
+  "selection_processes": [
+    {
+      "pitch": 0.5,
+      "core": 1.1,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 1.0,
+      "contrast": 12.0,
+      "dx": 2,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "pitch": 0.5,
+      "core": 1.2210000000000003,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 0.97,
+      "contrast": 12.0,
+      "dx": 3,
+      "dy": 0,
+      "cap": 4.0
+    },
+    {
+      "pitch": 0.5,
+      "core": 1.265,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 0.89,
+      "contrast": 12.0,
+      "dx": 1,
+      "dy": -2,
+      "cap": 4.0
+    },
+    {
+      "pitch": 0.5,
+      "core": 1.298,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 0.86,
+      "contrast": 12.0,
+      "dx": 3,
+      "dy": -2,
+      "cap": 4.0
+    },
+    {
+      "pitch": 0.5,
+      "core": 1.056,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 1.04,
+      "contrast": 12.0,
+      "dx": 1,
+      "dy": 0,
+      "cap": 4.0
+    },
+    {
+      "pitch": 0.5,
+      "core": 1.276,
+      "halo": 13.0,
+      "fraction": 0.18,
+      "gain": 0.93,
+      "contrast": 12.0,
+      "dx": 0,
+      "dy": -1,
+      "cap": 4.0
+    },
+    {
+      "pitch": 0.5,
+      "core": 1.2320000000000002,
+      "halo": 13.0,
+      "fraction": 0.215,
+      "gain": 0.9,
+      "contrast": 12.0,
+      "dx": 2,
+      "dy": 1,
+      "cap": 4.0
+    }
+  ],
+  "split_cases": {
+    "train": [
+      [
+        "lines",
+        0
+      ],
+      [
+        "lines",
+        1
+      ],
+      [
+        "lines",
+        2
+      ],
+      [
+        "lines",
+        3
+      ],
+      [
+        "lines",
+        4
+      ],
+      [
+        "lines",
+        5
+      ],
+      [
+        "lines",
+        6
+      ],
+      [
+        "lines",
+        7
+      ],
+      [
+        "lines",
+        8
+      ],
+      [
+        "lines",
+        9
+      ],
+      [
+        "lines",
+        10
+      ],
+      [
+        "lines",
+        11
+      ],
+      [
+        "lines",
+        12
+      ],
+      [
+        "lines",
+        13
+      ],
+      [
+        "lines",
+        14
+      ],
+      [
+        "lines",
+        15
+      ],
+      [
+        "lines",
+        16
+      ],
+      [
+        "lines",
+        17
+      ],
+      [
+        "lines",
+        18
+      ],
+      [
+        "lines",
+        19
+      ],
+      [
+        "lines",
+        20
+      ],
+      [
+        "lines",
+        21
+      ],
+      [
+        "lines",
+        22
+      ],
+      [
+        "lines",
+        23
+      ],
+      [
+        "lines",
+        24
+      ],
+      [
+        "lines",
+        25
+      ],
+      [
+        "lines",
+        26
+      ],
+      [
+        "lines",
+        27
+      ],
+      [
+        "lines",
+        28
+      ],
+      [
+        "lines",
+        29
+      ],
+      [
+        "lines",
+        30
+      ],
+      [
+        "lines",
+        31
+      ],
+      [
+        "lines",
+        32
+      ],
+      [
+        "lines",
+        33
+      ],
+      [
+        "lines",
+        34
+      ],
+      [
+        "lines",
+        35
+      ],
+      [
+        "lines",
+        36
+      ],
+      [
+        "lines",
+        37
+      ],
+      [
+        "lines",
+        38
+      ],
+      [
+        "lines",
+        39
+      ],
+      [
+        "lines",
+        40
+      ],
+      [
+        "lines",
+        41
+      ],
+      [
+        "lines",
+        42
+      ],
+      [
+        "lines",
+        43
+      ],
+      [
+        "lines",
+        44
+      ],
+      [
+        "lines",
+        45
+      ],
+      [
+        "lines",
+        46
+      ],
+      [
+        "lines",
+        47
+      ],
+      [
+        "lines",
+        48
+      ],
+      [
+        "lines",
+        49
+      ],
+      [
+        "lines",
+        50
+      ],
+      [
+        "lines",
+        51
+      ],
+      [
+        "lines",
+        52
+      ],
+      [
+        "lines",
+        53
+      ],
+      [
+        "lines",
+        54
+      ],
+      [
+        "lines",
+        55
+      ],
+      [
+        "lines",
+        56
+      ],
+      [
+        "lines",
+        57
+      ],
+      [
+        "lines",
+        58
+      ],
+      [
+        "lines",
+        59
+      ],
+      [
+        "lines",
+        60
+      ],
+      [
+        "lines",
+        61
+      ],
+      [
+        "lines",
+        62
+      ],
+      [
+        "lines",
+        63
+      ],
+      [
+        "lines",
+        64
+      ],
+      [
+        "lines",
+        65
+      ],
+      [
+        "lines",
+        66
+      ],
+      [
+        "lines",
+        67
+      ],
+      [
+        "lines",
+        68
+      ],
+      [
+        "lines",
+        69
+      ],
+      [
+        "lines",
+        70
+      ],
+      [
+        "lines",
+        71
+      ],
+      [
+        "lines",
+        72
+      ],
+      [
+        "lines",
+        73
+      ],
+      [
+        "lines",
+        74
+      ],
+      [
+        "lines",
+        75
+      ],
+      [
+        "lines",
+        76
+      ],
+      [
+        "lines",
+        77
+      ],
+      [
+        "lines",
+        78
+      ],
+      [
+        "lines",
+        79
+      ],
+      [
+        "lines",
+        80
+      ],
+      [
+        "lines",
+        81
+      ],
+      [
+        "lines",
+        82
+      ],
+      [
+        "lines",
+        83
+      ],
+      [
+        "lines",
+        84
+      ],
+      [
+        "lines",
+        85
+      ],
+      [
+        "lines",
+        86
+      ],
+      [
+        "lines",
+        87
+      ],
+      [
+        "lines",
+        88
+      ],
+      [
+        "lines",
+        89
+      ],
+      [
+        "lines",
+        90
+      ],
+      [
+        "lines",
+        91
+      ],
+      [
+        "lines",
+        92
+      ],
+      [
+        "lines",
+        93
+      ],
+      [
+        "lines",
+        94
+      ],
+      [
+        "lines",
+        95
+      ],
+      [
+        "dots",
+        0
+      ],
+      [
+        "dots",
+        1
+      ],
+      [
+        "dots",
+        2
+      ],
+      [
+        "dots",
+        3
+      ],
+      [
+        "dots",
+        4
+      ],
+      [
+        "dots",
+        5
+      ],
+      [
+        "dots",
+        6
+      ],
+      [
+        "dots",
+        7
+      ],
+      [
+        "dots",
+        8
+      ],
+      [
+        "dots",
+        9
+      ],
+      [
+        "dots",
+        10
+      ],
+      [
+        "dots",
+        11
+      ],
+      [
+        "dots",
+        12
+      ],
+      [
+        "dots",
+        13
+      ],
+      [
+        "dots",
+        14
+      ],
+      [
+        "dots",
+        15
+      ],
+      [
+        "dots",
+        16
+      ],
+      [
+        "dots",
+        17
+      ],
+      [
+        "dots",
+        18
+      ],
+      [
+        "dots",
+        19
+      ],
+      [
+        "dots",
+        20
+      ],
+      [
+        "dots",
+        21
+      ],
+      [
+        "dots",
+        22
+      ],
+      [
+        "dots",
+        23
+      ],
+      [
+        "dots",
+        24
+      ],
+      [
+        "dots",
+        25
+      ],
+      [
+        "dots",
+        26
+      ],
+      [
+        "dots",
+        27
+      ],
+      [
+        "dots",
+        28
+      ],
+      [
+        "dots",
+        29
+      ],
+      [
+        "dots",
+        30
+      ],
+      [
+        "dots",
+        31
+      ],
+      [
+        "dots",
+        32
+      ],
+      [
+        "dots",
+        33
+      ],
+      [
+        "dots",
+        34
+      ],
+      [
+        "dots",
+        35
+      ],
+      [
+        "dots",
+        36
+      ],
+      [
+        "dots",
+        37
+      ],
+      [
+        "dots",
+        38
+      ],
+      [
+        "dots",
+        39
+      ],
+      [
+        "dots",
+        40
+      ],
+      [
+        "dots",
+        41
+      ],
+      [
+        "dots",
+        42
+      ],
+      [
+        "dots",
+        43
+      ],
+      [
+        "dots",
+        44
+      ],
+      [
+        "dots",
+        45
+      ],
+      [
+        "dots",
+        46
+      ],
+      [
+        "dots",
+        47
+      ],
+      [
+        "dots",
+        48
+      ],
+      [
+        "dots",
+        49
+      ],
+      [
+        "dots",
+        50
+      ],
+      [
+        "dots",
+        51
+      ],
+      [
+        "dots",
+        52
+      ],
+      [
+        "dots",
+        53
+      ],
+      [
+        "dots",
+        54
+      ],
+      [
+        "dots",
+        55
+      ],
+      [
+        "dots",
+        56
+      ],
+      [
+        "dots",
+        57
+      ],
+      [
+        "dots",
+        58
+      ],
+      [
+        "dots",
+        59
+      ],
+      [
+        "dots",
+        60
+      ],
+      [
+        "dots",
+        61
+      ],
+      [
+        "dots",
+        62
+      ],
+      [
+        "dots",
+        63
+      ],
+      [
+        "dots",
+        64
+      ],
+      [
+        "dots",
+        65
+      ],
+      [
+        "dots",
+        66
+      ],
+      [
+        "dots",
+        67
+      ],
+      [
+        "dots",
+        68
+      ],
+      [
+        "dots",
+        69
+      ],
+      [
+        "dots",
+        70
+      ],
+      [
+        "dots",
+        71
+      ],
+      [
+        "dots",
+        72
+      ],
+      [
+        "dots",
+        73
+      ],
+      [
+        "dots",
+        74
+      ],
+      [
+        "dots",
+        75
+      ],
+      [
+        "dots",
+        76
+      ],
+      [
+        "dots",
+        77
+      ],
+      [
+        "dots",
+        78
+      ],
+      [
+        "dots",
+        79
+      ],
+      [
+        "dots",
+        80
+      ],
+      [
+        "dots",
+        81
+      ],
+      [
+        "dots",
+        82
+      ],
+      [
+        "dots",
+        83
+      ],
+      [
+        "dots",
+        84
+      ],
+      [
+        "dots",
+        85
+      ],
+      [
+        "dots",
+        86
+      ],
+      [
+        "dots",
+        87
+      ],
+      [
+        "dots",
+        88
+      ],
+      [
+        "dots",
+        89
+      ],
+      [
+        "dots",
+        90
+      ],
+      [
+        "dots",
+        91
+      ],
+      [
+        "dots",
+        92
+      ],
+      [
+        "dots",
+        93
+      ],
+      [
+        "dots",
+        94
+      ],
+      [
+        "dots",
+        95
+      ],
+      [
+        "rings",
+        0
+      ],
+      [
+        "rings",
+        1
+      ],
+      [
+        "rings",
+        2
+      ],
+      [
+        "rings",
+        3
+      ],
+      [
+        "rings",
+        4
+      ],
+      [
+        "rings",
+        5
+      ],
+      [
+        "rings",
+        6
+      ],
+      [
+        "rings",
+        7
+      ],
+      [
+        "rings",
+        8
+      ],
+      [
+        "rings",
+        9
+      ],
+      [
+        "rings",
+        10
+      ],
+      [
+        "rings",
+        11
+      ],
+      [
+        "rings",
+        12
+      ],
+      [
+        "rings",
+        13
+      ],
+      [
+        "rings",
+        14
+      ],
+      [
+        "rings",
+        15
+      ],
+      [
+        "rings",
+        16
+      ],
+      [
+        "rings",
+        17
+      ],
+      [
+        "rings",
+        18
+      ],
+      [
+        "rings",
+        19
+      ],
+      [
+        "rings",
+        20
+      ],
+      [
+        "rings",
+        21
+      ],
+      [
+        "rings",
+        22
+      ],
+      [
+        "rings",
+        23
+      ],
+      [
+        "rings",
+        24
+      ],
+      [
+        "rings",
+        25
+      ],
+      [
+        "rings",
+        26
+      ],
+      [
+        "rings",
+        27
+      ],
+      [
+        "rings",
+        28
+      ],
+      [
+        "rings",
+        29
+      ],
+      [
+        "rings",
+        30
+      ],
+      [
+        "rings",
+        31
+      ],
+      [
+        "rings",
+        32
+      ],
+      [
+        "rings",
+        33
+      ],
+      [
+        "rings",
+        34
+      ],
+      [
+        "rings",
+        35
+      ],
+      [
+        "rings",
+        36
+      ],
+      [
+        "rings",
+        37
+      ],
+      [
+        "rings",
+        38
+      ],
+      [
+        "rings",
+        39
+      ],
+      [
+        "rings",
+        40
+      ],
+      [
+        "rings",
+        41
+      ],
+      [
+        "rings",
+        42
+      ],
+      [
+        "rings",
+        43
+      ],
+      [
+        "rings",
+        44
+      ],
+      [
+        "rings",
+        45
+      ],
+      [
+        "rings",
+        46
+      ],
+      [
+        "rings",
+        47
+      ],
+      [
+        "rings",
+        48
+      ],
+      [
+        "rings",
+        49
+      ],
+      [
+        "rings",
+        50
+      ],
+      [
+        "rings",
+        51
+      ],
+      [
+        "rings",
+        52
+      ],
+      [
+        "rings",
+        53
+      ],
+      [
+        "rings",
+        54
+      ],
+      [
+        "rings",
+        55
+      ],
+      [
+        "rings",
+        56
+      ],
+      [
+        "rings",
+        57
+      ],
+      [
+        "rings",
+        58
+      ],
+      [
+        "rings",
+        59
+      ],
+      [
+        "rings",
+        60
+      ],
+      [
+        "rings",
+        61
+      ],
+      [
+        "rings",
+        62
+      ],
+      [
+        "rings",
+        63
+      ],
+      [
+        "rings",
+        64
+      ],
+      [
+        "rings",
+        65
+      ],
+      [
+        "rings",
+        66
+      ],
+      [
+        "rings",
+        67
+      ],
+      [
+        "rings",
+        68
+      ],
+      [
+        "rings",
+        69
+      ],
+      [
+        "rings",
+        70
+      ],
+      [
+        "rings",
+        71
+      ],
+      [
+        "rings",
+        72
+      ],
+      [
+        "rings",
+        73
+      ],
+      [
+        "rings",
+        74
+      ],
+      [
+        "rings",
+        75
+      ],
+      [
+        "rings",
+        76
+      ],
+      [
+        "rings",
+        77
+      ],
+      [
+        "rings",
+        78
+      ],
+      [
+        "rings",
+        79
+      ],
+      [
+        "rings",
+        80
+      ],
+      [
+        "rings",
+        81
+      ],
+      [
+        "rings",
+        82
+      ],
+      [
+        "rings",
+        83
+      ],
+      [
+        "rings",
+        84
+      ],
+      [
+        "rings",
+        85
+      ],
+      [
+        "rings",
+        86
+      ],
+      [
+        "rings",
+        87
+      ],
+      [
+        "rings",
+        88
+      ],
+      [
+        "rings",
+        89
+      ],
+      [
+        "rings",
+        90
+      ],
+      [
+        "rings",
+        91
+      ],
+      [
+        "rings",
+        92
+      ],
+      [
+        "rings",
+        93
+      ],
+      [
+        "rings",
+        94
+      ],
+      [
+        "rings",
+        95
+      ]
+    ],
+    "validation": [
+      [
+        "lines",
+        1000
+      ],
+      [
+        "lines",
+        1001
+      ],
+      [
+        "lines",
+        1002
+      ],
+      [
+        "lines",
+        1003
+      ],
+      [
+        "lines",
+        1004
+      ],
+      [
+        "lines",
+        1005
+      ],
+      [
+        "lines",
+        1006
+      ],
+      [
+        "lines",
+        1007
+      ],
+      [
+        "lines",
+        1008
+      ],
+      [
+        "lines",
+        1009
+      ],
+      [
+        "lines",
+        1010
+      ],
+      [
+        "lines",
+        1011
+      ],
+      [
+        "dots",
+        1000
+      ],
+      [
+        "dots",
+        1001
+      ],
+      [
+        "dots",
+        1002
+      ],
+      [
+        "dots",
+        1003
+      ],
+      [
+        "dots",
+        1004
+      ],
+      [
+        "dots",
+        1005
+      ],
+      [
+        "dots",
+        1006
+      ],
+      [
+        "dots",
+        1007
+      ],
+      [
+        "dots",
+        1008
+      ],
+      [
+        "dots",
+        1009
+      ],
+      [
+        "dots",
+        1010
+      ],
+      [
+        "dots",
+        1011
+      ],
+      [
+        "rings",
+        1000
+      ],
+      [
+        "rings",
+        1001
+      ],
+      [
+        "rings",
+        1002
+      ],
+      [
+        "rings",
+        1003
+      ],
+      [
+        "rings",
+        1004
+      ],
+      [
+        "rings",
+        1005
+      ],
+      [
+        "rings",
+        1006
+      ],
+      [
+        "rings",
+        1007
+      ],
+      [
+        "rings",
+        1008
+      ],
+      [
+        "rings",
+        1009
+      ],
+      [
+        "rings",
+        1010
+      ],
+      [
+        "rings",
+        1011
+      ]
+    ],
+    "window_validation": [
+      [
+        "lines",
+        1200
+      ],
+      [
+        "lines",
+        1201
+      ],
+      [
+        "lines",
+        1202
+      ],
+      [
+        "lines",
+        1203
+      ],
+      [
+        "lines",
+        1204
+      ],
+      [
+        "lines",
+        1205
+      ],
+      [
+        "lines",
+        1206
+      ],
+      [
+        "lines",
+        1207
+      ],
+      [
+        "dots",
+        1200
+      ],
+      [
+        "dots",
+        1201
+      ],
+      [
+        "dots",
+        1202
+      ],
+      [
+        "dots",
+        1203
+      ],
+      [
+        "dots",
+        1204
+      ],
+      [
+        "dots",
+        1205
+      ],
+      [
+        "dots",
+        1206
+      ],
+      [
+        "dots",
+        1207
+      ],
+      [
+        "rings",
+        1200
+      ],
+      [
+        "rings",
+        1201
+      ],
+      [
+        "rings",
+        1202
+      ],
+      [
+        "rings",
+        1203
+      ],
+      [
+        "rings",
+        1204
+      ],
+      [
+        "rings",
+        1205
+      ],
+      [
+        "rings",
+        1206
+      ],
+      [
+        "rings",
+        1207
+      ]
+    ],
+    "held_out": [
+      [
+        "lines",
+        100
+      ],
+      [
+        "lines",
+        101
+      ],
+      [
+        "lines",
+        102
+      ],
+      [
+        "lines",
+        103
+      ],
+      [
+        "dots",
+        100
+      ],
+      [
+        "dots",
+        101
+      ],
+      [
+        "dots",
+        102
+      ],
+      [
+        "dots",
+        103
+      ],
+      [
+        "rings",
+        100
+      ],
+      [
+        "rings",
+        101
+      ],
+      [
+        "rings",
+        102
+      ],
+      [
+        "rings",
+        103
+      ]
+    ],
+    "bowties": [
+      [
+        "bowtie",
+        200
+      ],
+      [
+        "bowtie",
+        201
+      ],
+      [
+        "bowtie",
+        202
+      ],
+      [
+        "bowtie",
+        203
+      ],
+      [
+        "bowtie",
+        204
+      ],
+      [
+        "bowtie",
+        205
+      ],
+      [
+        "bowtie",
+        206
+      ],
+      [
+        "bowtie",
+        207
+      ]
+    ],
+    "process_shift": [
+      [
+        "lines",
+        100
+      ],
+      [
+        "lines",
+        101
+      ],
+      [
+        "lines",
+        102
+      ],
+      [
+        "lines",
+        103
+      ],
+      [
+        "dots",
+        100
+      ],
+      [
+        "dots",
+        101
+      ],
+      [
+        "dots",
+        102
+      ],
+      [
+        "dots",
+        103
+      ],
+      [
+        "rings",
+        100
+      ],
+      [
+        "rings",
+        101
+      ],
+      [
+        "rings",
+        102
+      ],
+      [
+        "rings",
+        103
+      ]
+    ],
+    "fresh": [
+      [
+        "lines",
+        700
+      ],
+      [
+        "lines",
+        701
+      ],
+      [
+        "lines",
+        702
+      ],
+      [
+        "lines",
+        703
+      ],
+      [
+        "lines",
+        704
+      ],
+      [
+        "lines",
+        705
+      ],
+      [
+        "lines",
+        706
+      ],
+      [
+        "lines",
+        707
+      ],
+      [
+        "dots",
+        700
+      ],
+      [
+        "dots",
+        701
+      ],
+      [
+        "dots",
+        702
+      ],
+      [
+        "dots",
+        703
+      ],
+      [
+        "dots",
+        704
+      ],
+      [
+        "dots",
+        705
+      ],
+      [
+        "dots",
+        706
+      ],
+      [
+        "dots",
+        707
+      ],
+      [
+        "rings",
+        700
+      ],
+      [
+        "rings",
+        701
+      ],
+      [
+        "rings",
+        702
+      ],
+      [
+        "rings",
+        703
+      ],
+      [
+        "rings",
+        704
+      ],
+      [
+        "rings",
+        705
+      ],
+      [
+        "rings",
+        706
+      ],
+      [
+        "rings",
+        707
+      ]
+    ],
+    "fresh_bowties": [
+      [
+        "bowtie",
+        900
+      ],
+      [
+        "bowtie",
+        901
+      ],
+      [
+        "bowtie",
+        902
+      ],
+      [
+        "bowtie",
+        903
+      ],
+      [
+        "bowtie",
+        904
+      ],
+      [
+        "bowtie",
+        905
+      ],
+      [
+        "bowtie",
+        906
+      ],
+      [
+        "bowtie",
+        907
+      ]
+    ],
+    "fresh_process_shift": [
+      [
+        "lines",
+        700
+      ],
+      [
+        "lines",
+        701
+      ],
+      [
+        "lines",
+        702
+      ],
+      [
+        "lines",
+        703
+      ],
+      [
+        "lines",
+        704
+      ],
+      [
+        "lines",
+        705
+      ],
+      [
+        "lines",
+        706
+      ],
+      [
+        "lines",
+        707
+      ],
+      [
+        "dots",
+        700
+      ],
+      [
+        "dots",
+        701
+      ],
+      [
+        "dots",
+        702
+      ],
+      [
+        "dots",
+        703
+      ],
+      [
+        "dots",
+        704
+      ],
+      [
+        "dots",
+        705
+      ],
+      [
+        "dots",
+        706
+      ],
+      [
+        "dots",
+        707
+      ],
+      [
+        "rings",
+        700
+      ],
+      [
+        "rings",
+        701
+      ],
+      [
+        "rings",
+        702
+      ],
+      [
+        "rings",
+        703
+      ],
+      [
+        "rings",
+        704
+      ],
+      [
+        "rings",
+        705
+      ],
+      [
+        "rings",
+        706
+      ],
+      [
+        "rings",
+        707
+      ]
+    ],
+    "audit": [
+      [
+        "lines",
+        1300
+      ],
+      [
+        "lines",
+        1301
+      ],
+      [
+        "lines",
+        1302
+      ],
+      [
+        "lines",
+        1303
+      ],
+      [
+        "lines",
+        1304
+      ],
+      [
+        "lines",
+        1305
+      ],
+      [
+        "lines",
+        1306
+      ],
+      [
+        "lines",
+        1307
+      ],
+      [
+        "dots",
+        1300
+      ],
+      [
+        "dots",
+        1301
+      ],
+      [
+        "dots",
+        1302
+      ],
+      [
+        "dots",
+        1303
+      ],
+      [
+        "dots",
+        1304
+      ],
+      [
+        "dots",
+        1305
+      ],
+      [
+        "dots",
+        1306
+      ],
+      [
+        "dots",
+        1307
+      ],
+      [
+        "rings",
+        1300
+      ],
+      [
+        "rings",
+        1301
+      ],
+      [
+        "rings",
+        1302
+      ],
+      [
+        "rings",
+        1303
+      ],
+      [
+        "rings",
+        1304
+      ],
+      [
+        "rings",
+        1305
+      ],
+      [
+        "rings",
+        1306
+      ],
+      [
+        "rings",
+        1307
+      ],
+      [
+        "bowtie",
+        1400
+      ],
+      [
+        "bowtie",
+        1401
+      ],
+      [
+        "bowtie",
+        1402
+      ],
+      [
+        "bowtie",
+        1403
+      ],
+      [
+        "bowtie",
+        1404
+      ],
+      [
+        "bowtie",
+        1405
+      ],
+      [
+        "bowtie",
+        1406
+      ],
+      [
+        "bowtie",
+        1407
+      ]
+    ]
+  }
+}
