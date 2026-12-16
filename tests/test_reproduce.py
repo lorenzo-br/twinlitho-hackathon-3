@@ -5,6 +5,7 @@ import psutil
 import pytest
 
 from reproduce import compare_csv, run
+from twinlitho_hackathon import has_dual_openmp
 
 
 def test_comparison_excludes_only_latency(tmp_path):
@@ -29,3 +30,21 @@ def test_headless_run_uses_current_environment(tmp_path):
     assert sys.executable in lines
     assert str(output) in lines
     assert not psutil.pid_exists(int(lines.strip().splitlines()[-1]))
+
+
+def test_openmp_fallback_detects_conda_base_of_windows_venv(tmp_path, monkeypatch):
+    base = tmp_path / "conda-base"
+    venv = tmp_path / "venv"
+    conda_library = base / "Library" / "bin"
+    torch_library = venv / "Lib" / "site-packages" / "torch" / "lib"
+    conda_library.mkdir(parents=True)
+    torch_library.mkdir(parents=True)
+    (torch_library / "libiomp5md.dll").touch()
+    with monkeypatch.context() as patch:
+        patch.setattr(sys, "platform", "win32")
+        patch.setattr(sys, "prefix", str(venv))
+        patch.setattr(sys, "base_prefix", str(base))
+        patch.delenv("CONDA_PREFIX", raising=False)
+        assert not has_dual_openmp()
+        (conda_library / "libiomp5md.dll").touch()
+        assert has_dual_openmp()

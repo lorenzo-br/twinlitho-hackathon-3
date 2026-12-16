@@ -6,11 +6,15 @@ import sys
 
 
 def has_dual_openmp():
-    """Detect Windows Conda MKL + PyTorch dual libiomp5md.dll environments."""
+    """Detect Conda OpenMP alongside PyTorch, including in a derived venv."""
     if sys.platform != "win32":
         return False
-    mkl_omp = Path(sys.prefix) / "Library" / "bin" / "libiomp5md.dll"
-    if not mkl_omp.is_file():
+    conda_prefix = os.environ.get("CONDA_PREFIX")
+    prefixes = {sys.prefix, sys.base_prefix}
+    if conda_prefix:
+        prefixes.add(conda_prefix)
+    if not any((Path(prefix) / "Library" / "bin" / "libiomp5md.dll").is_file()
+               for prefix in prefixes):
         return False
     for base in (Path(sys.prefix) / "Lib" / "site-packages", *map(Path, sys.path)):
         if (base / "torch" / "lib" / "libiomp5md.dll").is_file():

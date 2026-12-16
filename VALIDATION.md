@@ -11,7 +11,7 @@
 
 | Verification Gate | Result |
 | --- | --- |
-| Automated unit & regression tests (`TwinLitho_Hackathon` + official `TwinLitho`) | **16 + 6 passed** (`0` failures, no manual OpenMP env vars needed) |
+| Automated unit & regression tests (`TwinLitho_Hackathon` + official `TwinLitho`) | **17 + 6 passed**, including a Windows-venv regression check for inherited Conda OpenMP |
 | Official `benchmark.csv` schema compliance (`SUBMISSION.md` item 3) | **Exact 9 columns**, 3 official splits only (`384` rows = `32 × 12` methods) |
 | Upstream 128-row baseline parity (`Uniform`, `Physics 35`, `ML`, `ML + refine 5`) | Max error `0.0` (IoU, Dice, contour), `3.00e-15` (mean dose) |
 | Differentiable `FFTExposure` forward parity | `3.55e-15` (`float64`), `1.53e-6` (`float32`) |
@@ -43,6 +43,8 @@ On seed `821`, all three CNNs are retrained from scratch while keeping the refin
 - **Experimental calibration**: The published HSQ two-line fit hits the upper `sigma = 20.00 nm` bound and predicts `0.00 nm` for a `6.30 nm` measured dot, illustrating the limited transferability of reduced-order local models to experimental fabrication. All reported fabrication scores come from simulation.
 
 See [results/seed_sensitivity.csv](results/seed_sensitivity.csv) and [results/seed_audit.csv](results/seed_audit.csv) for complete second-seed tables.
+
+A fresh Windows virtual environment built from the pinned CPU requirements also passed the 17 participant tests. The runtime detects the base Conda OpenMP library when the venv inherits that installation and selects one thread before running PyTorch.
 
 The paired digital-twin holdout covers 36 executions per method across 12 layouts and three trajectories. Compensation improves IoU in 36 pairs, with median gain +0.182 and minimum gain +0.107. [Per-trial records](results/virtual_audit_pairs.csv)
 
