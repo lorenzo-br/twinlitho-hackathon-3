@@ -1,0 +1,20 @@
+{
+  "DINOv3-S/16 224 + CNN": {
+    "best_epoch": 6,
+    "validation_score": 0.6919060230255127,
+    "seconds": 44.20500040007755,
+    "parameters": 7697
+  },
+  "DINOv3-S/16 128 + CNN": {
+    "best_epoch": 12,
+    "validation_score": 0.6863917708396912,
+    "seconds": 43.90598900010809,
+    "parameters": 7697
+  },
+  "Random ViT-S/16 224 + CNN": {
+    "best_epoch": 6,
+    "validation_score": 0.6886047482490539,
+    "seconds": 44.08921010000631,
+    "parameters": 7697
+  }
+}

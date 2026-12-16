@@ -1,0 +1,13 @@
+{
+  "recommended": "Multiscale CNN",
+  "max_utility": "Window search",
+  "nearest": "Window search",
+  "best_fidelity": "Hybrid + window",
+  "best_stress": "Expanded robust refinement",
+  "finalists": [
+    "Multiscale CNN",
+    "Window search",
+    "Hybrid + window",
+    "Robust CNN"
+  ]
+}

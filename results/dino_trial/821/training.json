@@ -1,0 +1,14 @@
+{
+  "DINOv2-S/14 + CNN": {
+    "best_epoch": 6,
+    "validation_score": 0.6930573225021361,
+    "seconds": 43.502531100064516,
+    "parameters": 7697
+  },
+  "Random ViT-S/14 + CNN": {
+    "best_epoch": 12,
+    "validation_score": 0.6873071432113648,
+    "seconds": 43.68035069992766,
+    "parameters": 7697
+  }
+}

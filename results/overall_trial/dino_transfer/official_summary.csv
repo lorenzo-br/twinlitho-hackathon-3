@@ -1,0 +1,28 @@
+method,split,IoU
+DINOv2-S/14 + CNN,Held-out layouts,0.8360096689846263
+DINOv2-S/14 + CNN,Unseen bowties,0.9522432606128791
+DINOv2-S/14 + CNN,Process shift,0.2461520675064588
+Random ViT-S/14 + CNN,Held-out layouts,0.8366644397594921
+Random ViT-S/14 + CNN,Unseen bowties,0.9661708890959209
+Random ViT-S/14 + CNN,Process shift,0.2498088602548083
+Multiscale CNN,Held-out layouts,0.8581972406302111
+Multiscale CNN,Unseen bowties,0.9664608641688543
+Multiscale CNN,Process shift,0.25424500006311085
+Robust CNN,Held-out layouts,0.8267117044762373
+Robust CNN,Unseen bowties,0.9618347403087351
+Robust CNN,Process shift,0.2644993305579838
+Window search,Held-out layouts,0.9052307063405295
+Window search,Unseen bowties,0.9551199942971096
+Window search,Process shift,0.27512588104745067
+Hybrid + window,Held-out layouts,0.9292820658361928
+Hybrid + window,Unseen bowties,0.9867908726305613
+Hybrid + window,Process shift,0.27191160613582493
+DINOv3-S/16 224 + CNN,Held-out layouts,0.8359071776858761
+DINOv3-S/16 224 + CNN,Unseen bowties,0.9358267046917683
+DINOv3-S/16 224 + CNN,Process shift,0.24836444532244295
+DINOv3-S/16 128 + CNN,Held-out layouts,0.8186062201321077
+DINOv3-S/16 128 + CNN,Unseen bowties,0.8935929258530868
+DINOv3-S/16 128 + CNN,Process shift,0.2625027805982411
+Random ViT-S/16 224 + CNN,Held-out layouts,0.8199973643459372
+Random ViT-S/16 224 + CNN,Unseen bowties,0.9749699341399556
+Random ViT-S/16 224 + CNN,Process shift,0.25345258197902604

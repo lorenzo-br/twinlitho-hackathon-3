@@ -1,0 +1,25 @@
+{
+  "checkpoint": "facebook/dinov2-small",
+  "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+  "encoder_resolution": 224,
+  "patch_size": 14,
+  "feature_grid": 16,
+  "frozen_parameters": 22056576,
+  "random_encoder_seed": 611,
+  "model_seeds": [
+    321,
+    821
+  ],
+  "epochs": 18,
+  "batch_size": 12,
+  "train_layouts": 288,
+  "validation_layouts": 36,
+  "audit_layouts": 32,
+  "audit_seed": 20261216,
+  "joint_scenarios": 24,
+  "cpu_threads": 1,
+  "ms_repeats": 3,
+  "torch_version": "2.4.0+cpu",
+  "transformers_version": "4.48.2"
+}

@@ -1,0 +1,172 @@
+noise,condition,regime,gain,core,dx,dy,dose and PSF,"dose, PSF and drift",drift only
+standard,0,nominal,0.9757698079516998,0.9843192829247849,-0.2845835646873884,0.9690972830338,Hybrid + window,Hybrid + window,Robust CNN
+standard,1,near,0.9828913432313516,1.0032934202225505,0.11550302354112905,0.3175761312658304,Hybrid + window,Hybrid + window,Hybrid + window
+standard,2,near,1.0898058107940425,0.9461541972279652,-0.6587095807165216,0.46123516987704805,Hybrid + window,Hybrid + window,Robust CNN
+standard,3,near,0.985235011334937,0.9806702917952841,-0.23582542052263633,-0.972392605184179,Hybrid + window,Hybrid + window,Robust CNN
+standard,4,near,0.9945445903024258,1.0713152061079703,0.20907663184111458,0.01949450157058044,Hybrid + window,Hybrid + window,Hybrid + window
+standard,5,near,0.9655454005430912,1.0069047763956571,-0.6838427901498848,0.4228534212045211,Hybrid + window,Hybrid + window,Robust CNN
+standard,6,near,1.037911475458719,0.9802973298193173,0.02235776744304521,-0.3889739935384727,Hybrid + window,Hybrid + window,Hybrid + window
+standard,7,near,1.0004264152395086,1.0242301615406084,0.4384737687297917,0.7929114998292393,Hybrid + window,Hybrid + window,Robust CNN
+standard,8,near,0.9689395895047641,0.9809874560193426,-0.07474405425786196,-0.8215315602458919,Hybrid + window,Hybrid + window,Robust CNN
+standard,9,near,1.039170518597954,1.0090187370357262,0.538527468369871,0.19260637961712923,Hybrid + window,Hybrid + window,Hybrid + window
+standard,10,near,0.9750069996246417,0.9135724847784553,-1.1520237527257204,0.4330056240957183,Hybrid + window,Hybrid + window,Robust CNN
+standard,11,near,0.9684605165924408,0.9354748422407233,0.06882842146968651,-0.1995476003057992,Hybrid + window,Hybrid + window,Hybrid + window
+standard,12,near,1.0437937051031108,1.0277153167910675,-0.038274391397487485,-0.06304555987213149,Hybrid + window,Hybrid + window,Hybrid + window
+standard,13,near,1.016426185109277,1.0703293982769164,-0.23423492154880915,0.07198973852415538,Hybrid + window,Hybrid + window,Hybrid + window
+standard,14,near,1.0013742539115327,1.0396974232956702,-0.04177938038948342,-0.11647233769895454,Hybrid + window,Hybrid + window,Hybrid + window
+standard,15,near,1.020059192502771,0.9419078986510783,0.19149109957636037,0.038315813693876044,Hybrid + window,Hybrid + window,Hybrid + window
+standard,16,near,0.939207570932887,1.0617293528600302,0.7019324442654302,0.16422391427481906,Robust CNN,Robust CNN,Hybrid + window
+standard,17,near,0.9889227312990627,0.9657240281979704,-0.38043979994144467,-0.12189736685415856,Hybrid + window,Hybrid + window,Hybrid + window
+standard,18,near,0.9928509475657927,1.060079688220302,0.3974098126031136,0.07048134855422133,Hybrid + window,Hybrid + window,Hybrid + window
+standard,19,near,1.0245326357987798,1.0891744445870375,0.2197396577272835,0.012177820791159396,Hybrid + window,Hybrid + window,Hybrid + window
+standard,20,near,0.9469183022679605,0.9840469022565547,0.394147825419989,0.45990177829218165,Robust CNN,Hybrid + window,Hybrid + window
+standard,21,stress,0.8408705786456199,1.2419291981500298,0.7199196125696301,-1.6653088391132314,Robust CNN,Robust CNN,Robust CNN
+standard,22,stress,1.0103291690169147,1.2724310495707514,2.7771620747560886,-1.6033221928772938,Robust CNN,Robust CNN,Robust CNN
+standard,23,stress,1.0423988586264308,0.9951740072600537,2.1012075707741165,1.158394321092697,Hybrid + window,Hybrid + window,Robust CNN
+standard,24,stress,1.0825721904331795,0.8561409223718642,-2.950394154105131,2.317626990684278,Hybrid + window,Robust CNN,Robust CNN
+standard,25,stress,0.8816453899047408,0.9832239982230176,-0.865695227675189,-1.4487588125859188,Robust CNN,Robust CNN,Robust CNN
+standard,26,stress,0.852253524521472,1.2793068592874184,-1.8497988952021485,1.164736897644501,Robust CNN,Robust CNN,Robust CNN
+standard,27,stress,1.0493584770143234,1.1758605937245277,1.4437683740590095,1.8109291219912058,Robust CNN,Robust CNN,Robust CNN
+standard,28,stress,0.8090584836613357,1.2752034675708095,-1.1747159274894394,-0.788701725743143,Robust CNN,Robust CNN,Robust CNN
+standard,29,stress,1.0928491021742643,0.894798183598984,-2.3865996366774653,0.027430784573865077,Hybrid + window,Hybrid + window,Robust CNN
+standard,30,stress,0.9736258604361014,1.3653872363850765,1.2857835990375057,0.8566032237209428,Robust CNN,Robust CNN,Robust CNN
+standard,31,stress,0.9316605165035472,1.0991276796255303,2.0273294413916574,3.19566371750698,Robust CNN,Robust CNN,Robust CNN
+standard,32,stress,0.8705846608345916,1.2690386753575778,0.09618785786030494,-2.8166456342512283,Robust CNN,Robust CNN,Robust CNN
+standard,33,stress,1.0414665022347955,1.1314352463155537,1.24917579925766,-2.588573326230128,Hybrid + window,Robust CNN,Robust CNN
+standard,34,stress,0.9577626179942477,0.9900573507386795,-3.6042193773338997,3.2468666835932543,Hybrid + window,Robust CNN,Robust CNN
+standard,35,stress,1.079702485949992,1.2877572762338294,0.590146391874616,-2.4193221272826326,Robust CNN,Robust CNN,Robust CNN
+standard,36,stress,0.9278507375286127,0.964037855845253,-2.998419354326145,1.8869873427961656,Robust CNN,Robust CNN,Robust CNN
+standard,37,stress,0.958818553440441,0.9031671512265519,3.0084414911619803,0.6354099569093573,Hybrid + window,Robust CNN,Robust CNN
+standard,38,stress,1.0952923183501326,1.0786600575045773,1.4886571539319604,-2.528991303321789,Hybrid + window,Robust CNN,Robust CNN
+standard,39,stress,1.107764539565569,0.9414968992124398,-0.6552708549840067,-2.7780413008826805,Hybrid + window,Robust CNN,Robust CNN
+standard,40,stress,1.031618332312836,1.124354190132812,-0.34761313068036154,1.5452267218278597,Hybrid + window,Robust CNN,Robust CNN
+standard,41,stress,0.8304558851034152,1.2746319161255215,2.606070268772485,-0.13931287794794553,Robust CNN,Robust CNN,Robust CNN
+standard,42,stress,0.8508527825819702,1.0359782858274886,-0.8034025258332379,0.053384772634434,Robust CNN,Robust CNN,Robust CNN
+standard,43,stress,0.9652128961364063,1.2071545279413627,-2.758533688114258,-0.2779033857135561,Robust CNN,Robust CNN,Robust CNN
+standard,44,stress,0.9275241828446361,1.0400346154665618,-3.134984501203983,2.3552368541944326,Robust CNN,Robust CNN,Robust CNN
+standard,45,stress,1.0596055013567802,1.2653323094331836,0.0467408350778107,-3.030797989014225,Robust CNN,Robust CNN,Robust CNN
+standard,46,stress,1.1088506974699832,1.108949872361689,3.6762449312216186,-3.246094082934695,Hybrid + window,Robust CNN,Robust CNN
+standard,47,stress,0.7840470303533612,1.238457031539468,1.7753792122498018,1.5298178095040458,Robust CNN,Robust CNN,Robust CNN
+standard,48,stress,1.0445706910805115,1.0457567649513713,3.5875682100026,-0.3943547858625802,Hybrid + window,Robust CNN,Robust CNN
+standard,49,stress,0.9751313426681598,1.2254546289380566,-0.37367659636686823,-2.00371432319483,Robust CNN,Robust CNN,Robust CNN
+standard,50,stress,0.8036767757545225,1.1247162685731027,-2.360021623288418,2.866335654211756,Robust CNN,Robust CNN,Robust CNN
+standard,51,stress,1.1213710429151287,1.0587159801248889,0.7330093634551518,2.8419104643188935,Hybrid + window,Robust CNN,Robust CNN
+standard,52,stress,0.891377900682057,1.0152446700558828,3.333555927556747,-2.939003014031858,Robust CNN,Robust CNN,Robust CNN
+standard,53,stress,0.8939132510357336,0.9538976989403523,-2.2611404294953212,-1.1579731143784648,Robust CNN,Robust CNN,Robust CNN
+standard,54,stress,0.9664313639641932,1.314037099502489,-1.2894377429947117,1.4962877295097392,Robust CNN,Robust CNN,Robust CNN
+standard,55,stress,0.8540712926991533,1.2260390851353706,-2.111451808534492,1.2706130619688174,Robust CNN,Robust CNN,Robust CNN
+standard,56,stress,1.1239390147307848,0.9867469495043478,0.9302502607140357,-0.9136116560598736,Hybrid + window,Hybrid + window,Robust CNN
+double,0,nominal,0.9515396159033995,0.9686385658495696,-0.5691671293747768,1.9381945660676,Hybrid + window,Robust CNN,Robust CNN
+double,1,near,0.9729130344184088,1.0269920910299613,0.2310060470822581,0.6351522625316608,Hybrid + window,Hybrid + window,Hybrid + window
+double,2,near,1.159378557261584,0.9173071362082545,-1.3174191614330433,0.9224703397540961,Hybrid + window,Hybrid + window,Robust CNN
+double,3,near,0.9987790124454491,0.9400221565455666,-0.47165084104527266,-1.944785210368358,Hybrid + window,Hybrid + window,Robust CNN
+double,4,near,0.9867528407928565,1.1079719166763622,0.41815326368222916,0.03898900314116088,Robust CNN,Hybrid + window,Hybrid + window
+double,5,near,0.9241250169222341,0.998840993760069,-1.3676855802997696,0.8457068424090421,Robust CNN,Robust CNN,Robust CNN
+double,6,near,1.050531146836923,0.9606994008247153,0.04471553488609042,-0.7779479870769453,Hybrid + window,Hybrid + window,Hybrid + window
+double,7,near,0.9976944719955259,1.0558504758483191,0.8769475374595834,1.5858229996584785,Hybrid + window,Hybrid + window,Robust CNN
+double,8,near,0.9582929934672806,0.9790500072595586,-0.14948810851572392,-1.6430631204917838,Hybrid + window,Robust CNN,Robust CNN
+double,9,near,1.0506058558317275,1.0068766112053287,1.077054936739742,0.38521275923425846,Hybrid + window,Hybrid + window,Robust CNN
+double,10,near,0.9610042974736619,0.8245835493594549,-2.304047505451441,0.8660112481914366,Hybrid + window,Robust CNN,Robust CNN
+double,11,near,0.9588878775514914,0.9058385468250545,0.13765684293937303,-0.3990952006115984,Hybrid + window,Hybrid + window,Hybrid + window
+double,12,near,1.0705049671762943,1.03649828569156,-0.07654878279497497,-0.12609111974426299,Hybrid + window,Hybrid + window,Hybrid + window
+double,13,near,1.0463829185764084,1.116487365885448,-0.4684698430976183,0.14397947704831077,Hybrid + window,Hybrid + window,Hybrid + window
+double,14,near,0.9789341396965782,1.1078081719392734,-0.08355876077896685,-0.23294467539790908,Robust CNN,Hybrid + window,Hybrid + window
+double,15,near,1.030822060607434,0.896306490023015,0.38298219915272075,0.07663162738775209,Hybrid + window,Hybrid + window,Hybrid + window
+double,16,near,0.882412839921672,1.1324312073163694,1.4038648885308604,0.3284478285496381,Robust CNN,Robust CNN,Robust CNN
+double,17,near,0.9943959367325713,0.9245439459884106,-0.7608795998828893,-0.2437947337083171,Hybrid + window,Hybrid + window,Hybrid + window
+double,18,near,0.9718455196683052,1.0815871066670135,0.7948196252062272,0.14096269710844267,Robust CNN,Robust CNN,Robust CNN
+double,19,near,1.0510785545115884,1.1478506307792788,0.439479315454567,0.02435564158231879,Robust CNN,Hybrid + window,Hybrid + window
+double,20,near,0.917846452695625,1.0050355114370824,0.788295650839978,0.9198035565843633,Robust CNN,Robust CNN,Robust CNN
+double,21,stress,0.8247530479930395,1.3217921074200851,0.4398392251392601,-2.3306176782264627,Robust CNN,Robust CNN,Robust CNN
+double,22,stress,1.0444741741964656,1.3121431919465434,3.554324149512177,-1.2066443857545877,Robust CNN,Robust CNN,Robust CNN
+double,23,stress,1.0779032269556719,1.0284294389278212,2.202415141548233,1.3167886421853938,Hybrid + window,Robust CNN,Robust CNN
+double,24,stress,1.1234128185685308,0.7999803142885189,-2.9007883082102617,2.635253981368556,Hybrid + window,Robust CNN,Robust CNN
+double,25,stress,0.8643004248742694,1.013149602568101,-0.731390455350378,-0.8975176251718375,Robust CNN,Robust CNN,Robust CNN
+double,26,stress,0.8808287675495279,1.3078901940521959,-1.699597790404297,1.3294737952890021,Robust CNN,Robust CNN,Robust CNN
+double,27,stress,1.0337610015032117,1.1635770220653554,0.8875367481180192,1.6218582439824119,Robust CNN,Robust CNN,Robust CNN
+double,28,stress,0.7992387754438692,1.2181257624360848,-1.3494318549788789,-0.5774034514862859,Robust CNN,Robust CNN,Robust CNN
+double,29,stress,1.0780973153585514,0.8948869696937652,-1.7731992733549307,0.05486156914773015,Hybrid + window,Hybrid + window,Robust CNN
+double,30,stress,0.9505735696430287,1.4394408675571702,1.5715671980750114,0.7132064474418855,Robust CNN,Robust CNN,Robust CNN
+double,31,stress,0.9340566119655591,1.1165962022728477,2.0546588827833148,3.3913274350139604,Robust CNN,Robust CNN,Robust CNN
+double,32,stress,0.8010462641065232,1.322119028205877,0.19237571572060988,-2.6332912685024565,Robust CNN,Robust CNN,Robust CNN
+double,33,stress,1.0352449436890314,1.1099252575119112,1.49835159851532,-3.177146652460256,Hybrid + window,Robust CNN,Robust CNN
+double,34,stress,0.9629485931472901,0.9571623818652337,-4.2084387546677995,3.493733367186509,Hybrid + window,Robust CNN,Robust CNN
+double,35,stress,1.0840393442461793,1.2897831476701922,1.180292783749232,-2.838644254565265,Robust CNN,Robust CNN,Robust CNN
+double,36,stress,0.9687151955706911,0.9283174556514858,-2.9968387086522905,1.7739746855923315,Hybrid + window,Robust CNN,Robust CNN
+double,37,stress,0.9305444096399434,0.823672915284131,3.016882982323961,1.2708199138187146,Robust CNN,Robust CNN,Robust CNN
+double,38,stress,1.0782486407708662,1.0359814344774612,1.977314307863921,-2.057982606643578,Hybrid + window,Robust CNN,Robust CNN
+double,39,stress,1.1186660728007134,0.963008784047291,-0.31054170996801356,-3.556082601765361,Hybrid + window,Robust CNN,Robust CNN
+double,40,stress,1.002492576613362,1.105356542354421,-0.6952262613607231,2.0904534436557194,Hybrid + window,Robust CNN,Robust CNN
+double,41,stress,0.8258528939968783,1.2255919015966805,2.2121405375449696,-0.27862575589589106,Robust CNN,Robust CNN,Robust CNN
+double,42,stress,0.8486359952688235,1.0233041125863964,-0.6068050516664758,0.106769545268868,Robust CNN,Robust CNN,Hybrid + window
+double,43,stress,0.9147839609565365,1.2410256099606216,-3.517067376228516,-0.5558067714271122,Robust CNN,Robust CNN,Robust CNN
+double,44,stress,0.9423413811071193,1.0182100178498117,-3.2699690024079664,1.710473708388865,Robust CNN,Robust CNN,Robust CNN
+double,45,stress,1.0870924400327862,1.2587610833780827,0.0934816701556214,-3.06159597802845,Robust CNN,Robust CNN,Robust CNN
+double,46,stress,1.1326232688156233,1.1112459167530278,4.352489862443237,-3.49218816586939,Hybrid + window,Robust CNN,Robust CNN
+double,47,stress,0.7595688310506524,1.2765826256584296,1.5507584244996038,1.0596356190080916,Robust CNN,Robust CNN,Robust CNN
+double,48,stress,1.0634825901904907,1.0749838944739367,4.1751364200052,0.21129042827483957,Hybrid + window,Robust CNN,Robust CNN
+double,49,stress,1.031258126576284,1.211776292672159,-0.7473531927337365,-2.00742864638966,Robust CNN,Robust CNN,Robust CNN
+double,50,stress,0.7612331516045926,1.16130258109681,-2.720043246576836,2.732671308423512,Robust CNN,Robust CNN,Robust CNN
+double,51,stress,1.1039511203476207,1.0076843419280113,0.46601872691030355,2.683820928637787,Hybrid + window,Robust CNN,Robust CNN
+double,52,stress,0.9080812600275503,0.9996287555179701,3.667111855113494,-2.8780060280637154,Robust CNN,Robust CNN,Robust CNN
+double,53,stress,0.8402788795159599,0.9366715030367367,-2.5222808589906425,-1.3159462287569297,Robust CNN,Robust CNN,Robust CNN
+double,54,stress,0.9709465063707046,1.2787630616722103,-1.5788754859894234,0.9925754590194784,Robust CNN,Robust CNN,Robust CNN
+double,55,stress,0.8269206818184239,1.141022010788809,-2.2229036170689835,1.5412261239376348,Robust CNN,Robust CNN,Robust CNN
+double,56,stress,1.1228664865647253,1.037754553007644,0.8605005214280715,-0.8272233121197472,Hybrid + window,Hybrid + window,Robust CNN
+absent,0,nominal,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,1,near,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,2,near,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,3,near,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,4,near,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,5,near,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,6,near,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,7,near,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,8,near,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,9,near,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,10,near,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,11,near,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,12,near,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,13,near,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,14,near,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,15,near,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,16,near,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,17,near,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,18,near,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,19,near,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,20,near,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,21,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,22,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,23,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,24,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,25,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,26,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,27,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,28,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,29,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,30,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,31,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,32,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,33,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,34,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,35,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,36,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,37,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,38,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,39,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,40,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,41,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,42,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,43,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,44,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,45,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,46,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,47,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,48,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,49,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,50,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,51,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,52,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,53,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,54,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,55,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window
+absent,56,stress,nan,nan,nan,nan,Hybrid + window,Hybrid + window,Hybrid + window

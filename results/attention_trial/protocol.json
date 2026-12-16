@@ -1,0 +1,16 @@
+{
+  "seeds": [
+    321,
+    821
+  ],
+  "audit_seed": 20261216,
+  "epochs": 18,
+  "batch_size": 12,
+  "threads": 1,
+  "torch_version": "2.4.0+cpu",
+  "train_layouts": 288,
+  "validation_layouts": 36,
+  "audit_layouts": 32,
+  "joint_scenarios": 24,
+  "comparison": "Frozen Robust CNN and two multiscale models under the same training protocol"
+}

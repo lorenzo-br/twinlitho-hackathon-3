@@ -1,0 +1,43 @@
+{
+  "adopt": false,
+  "results": [
+    {
+      "seed": 321,
+      "p10_delta": -0.0152875150902059,
+      "stress_mean_delta": -0.0013348812569244917,
+      "nominal_deltas": {
+        "Held-out layouts": 0.012336434390380124,
+        "Unseen bowties": -0.004738448596399603,
+        "Extra nominal": -0.004452857588590153,
+        "Extra bowties": -0.002004808681574266
+      },
+      "held_out_latency_ms": 99.70484976656735,
+      "gates": {
+        "p10": false,
+        "mean": false,
+        "nominal": true,
+        "bowtie_bridges": true,
+        "cpu": false
+      }
+    },
+    {
+      "seed": 821,
+      "p10_delta": -0.008224106576172868,
+      "stress_mean_delta": -0.0036743938563641443,
+      "nominal_deltas": {
+        "Held-out layouts": 0.0062594946263977436,
+        "Unseen bowties": -0.014444510795311949,
+        "Extra nominal": -0.01062172383521931,
+        "Extra bowties": -0.01722820384744994
+      },
+      "held_out_latency_ms": 99.52240018174052,
+      "gates": {
+        "p10": false,
+        "mean": false,
+        "nominal": false,
+        "bowtie_bridges": true,
+        "cpu": false
+      }
+    }
+  ]
+}

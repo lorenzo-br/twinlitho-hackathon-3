@@ -1,0 +1,14 @@
+{
+  "Local attention": {
+    "best_epoch": 12,
+    "validation_score": 0.6942915081977844,
+    "seconds": 95.92656880011782,
+    "parameters": 5673
+  },
+  "Multiscale CNN": {
+    "best_epoch": 6,
+    "validation_score": 0.7084568500518799,
+    "seconds": 41.6969578997232,
+    "parameters": 6081
+  }
+}

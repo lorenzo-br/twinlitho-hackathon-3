@@ -1,0 +1,217 @@
+{
+  "model_seeds": [
+    321,
+    821
+  ],
+  "epochs": 18,
+  "train_layouts": 288,
+  "validation_layouts": 36,
+  "fresh_audit_seed": 20261218,
+  "fresh_audit_cases": [
+    [
+      "lines",
+      3100
+    ],
+    [
+      "lines",
+      3101
+    ],
+    [
+      "lines",
+      3102
+    ],
+    [
+      "lines",
+      3103
+    ],
+    [
+      "lines",
+      3104
+    ],
+    [
+      "lines",
+      3105
+    ],
+    [
+      "lines",
+      3106
+    ],
+    [
+      "lines",
+      3107
+    ],
+    [
+      "lines",
+      3108
+    ],
+    [
+      "lines",
+      3109
+    ],
+    [
+      "lines",
+      3110
+    ],
+    [
+      "lines",
+      3111
+    ],
+    [
+      "dots",
+      3100
+    ],
+    [
+      "dots",
+      3101
+    ],
+    [
+      "dots",
+      3102
+    ],
+    [
+      "dots",
+      3103
+    ],
+    [
+      "dots",
+      3104
+    ],
+    [
+      "dots",
+      3105
+    ],
+    [
+      "dots",
+      3106
+    ],
+    [
+      "dots",
+      3107
+    ],
+    [
+      "dots",
+      3108
+    ],
+    [
+      "dots",
+      3109
+    ],
+    [
+      "dots",
+      3110
+    ],
+    [
+      "dots",
+      3111
+    ],
+    [
+      "rings",
+      3100
+    ],
+    [
+      "rings",
+      3101
+    ],
+    [
+      "rings",
+      3102
+    ],
+    [
+      "rings",
+      3103
+    ],
+    [
+      "rings",
+      3104
+    ],
+    [
+      "rings",
+      3105
+    ],
+    [
+      "rings",
+      3106
+    ],
+    [
+      "rings",
+      3107
+    ],
+    [
+      "rings",
+      3108
+    ],
+    [
+      "rings",
+      3109
+    ],
+    [
+      "rings",
+      3110
+    ],
+    [
+      "rings",
+      3111
+    ],
+    [
+      "bowtie",
+      3100
+    ],
+    [
+      "bowtie",
+      3101
+    ],
+    [
+      "bowtie",
+      3102
+    ],
+    [
+      "bowtie",
+      3103
+    ],
+    [
+      "bowtie",
+      3104
+    ],
+    [
+      "bowtie",
+      3105
+    ],
+    [
+      "bowtie",
+      3106
+    ],
+    [
+      "bowtie",
+      3107
+    ],
+    [
+      "bowtie",
+      3108
+    ],
+    [
+      "bowtie",
+      3109
+    ],
+    [
+      "bowtie",
+      3110
+    ],
+    [
+      "bowtie",
+      3111
+    ]
+  ],
+  "reference_audit_seed": 20261216,
+  "joint_scenarios": 24,
+  "cpu_threads": 1,
+  "refinement": {
+    "steps": 14,
+    "risk": 0.2,
+    "val_nominal": 0.8732678890228271,
+    "val_shifted": 0.4780450761318207,
+    "score": 0.7151787638664246
+  },
+  "modes": 8,
+  "spatial_padding": 8,
+  "spectral_channels": 8
+}

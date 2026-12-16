@@ -1,0 +1,33 @@
+candidate,audit,model_seed,split,baseline,n,delta,ci_low,ci_high,wins,ties
+Spectral CNN,previous,321,Held-out layouts,Robust CNN,12,0.0047572623443103606,-0.018168750348508265,0.031017983076811993,4,0
+Spectral CNN,previous,321,Unseen bowties,Robust CNN,8,0.011469178077210526,0.009099584959528166,0.014143481679955229,8,0
+Spectral CNN,previous,321,Process shift,Robust CNN,12,-0.013025806340969557,-0.03683626565819748,0.007420125925112366,5,0
+Spectral CNN,previous,321,Extra nominal,Robust CNN,24,0.004903317363953256,-0.006007381558967369,0.01589696220565027,10,0
+Spectral CNN,previous,321,Extra bowties,Robust CNN,8,0.01215228510138261,0.009982057148971357,0.014391588223996927,8,0
+Spectral CNN,previous,321,Extra process shift,Robust CNN,24,0.0003260452109849268,-0.009954350695238052,0.010375972138580906,14,0
+Spectral CNN,previous,321,Joint stress mean,Robust CNN,32,-0.0027047406491428165,-0.007497790852531306,0.0020196822316213563,15,0
+Spectral CNN,previous,821,Held-out layouts,Robust CNN,12,-0.0234672302950312,-0.062279203353691914,0.02076504266612902,2,1
+Spectral CNN,previous,821,Unseen bowties,Robust CNN,8,-0.10465058590149433,-0.1112052444776159,-0.09914995721205351,0,0
+Spectral CNN,previous,821,Process shift,Robust CNN,12,0.03150909010733728,0.01829714379762946,0.043812294921769024,11,0
+Spectral CNN,previous,821,Extra nominal,Robust CNN,24,-0.009277808870396004,-0.02033971146936526,0.001683985487859075,6,4
+Spectral CNN,previous,821,Extra bowties,Robust CNN,8,-0.10894126981078425,-0.11684318969217612,-0.10118279878778284,0,0
+Spectral CNN,previous,821,Extra process shift,Robust CNN,24,0.04015715556188948,0.03525449859577139,0.04521944031786425,21,0
+Spectral CNN,previous,821,Joint stress mean,Robust CNN,32,-0.027391591228032457,-0.036349417242089385,-0.01958342988554306,19,0
+Spectral CNN,fresh,321,Joint stress mean,Robust CNN,48,0.0006396953402933014,-0.0020850071582150308,0.0031903115158253307,29,0
+Spectral CNN,fresh,821,Joint stress mean,Robust CNN,48,-0.028043858488602285,-0.034440739407558686,-0.023382098188555023,20,0
+Spectral CNN + equal refinement,previous,321,Held-out layouts,Robust CNN + equal refinement,12,-0.003473901304008551,-0.014653218205820188,0.005352673125637212,3,1
+Spectral CNN + equal refinement,previous,321,Unseen bowties,Robust CNN + equal refinement,8,-0.0011081339864541656,-0.0030686494974839803,0.0008628608546220324,3,0
+Spectral CNN + equal refinement,previous,321,Process shift,Robust CNN + equal refinement,12,-0.012438908790062118,-0.03691893550652184,0.0006059752903483631,2,5
+Spectral CNN + equal refinement,previous,321,Extra nominal,Robust CNN + equal refinement,24,0.0032639250985327245,0.0003751199466597067,0.00637062716593046,13,2
+Spectral CNN + equal refinement,previous,321,Extra bowties,Robust CNN + equal refinement,8,-0.0005594699286961685,-0.002379979747703032,0.001388678029684856,2,2
+Spectral CNN + equal refinement,previous,321,Extra process shift,Robust CNN + equal refinement,24,-0.0066820587898562935,-0.013264626132180468,-0.0013477879072421172,8,1
+Spectral CNN + equal refinement,previous,321,Joint stress mean,Robust CNN + equal refinement,32,0.0007062955830100578,-0.0021884457511023576,0.0030180307588500645,20,0
+Spectral CNN + equal refinement,previous,821,Held-out layouts,Robust CNN + equal refinement,12,0.007161358198140945,-0.000673637638542852,0.015426992435122681,9,0
+Spectral CNN + equal refinement,previous,821,Unseen bowties,Robust CNN + equal refinement,8,-0.0022036354185074325,-0.0033202651268075148,-0.0013523306563615553,1,0
+Spectral CNN + equal refinement,previous,821,Process shift,Robust CNN + equal refinement,12,-0.011697697806117973,-0.043229380791468694,0.007990421977145699,7,3
+Spectral CNN + equal refinement,previous,821,Extra nominal,Robust CNN + equal refinement,24,0.0020981309964462256,-0.003268479577191636,0.007618803888538467,14,2
+Spectral CNN + equal refinement,previous,821,Extra bowties,Robust CNN + equal refinement,8,-0.002604806609780075,-0.0043954760611658265,-0.0007925645965341089,3,0
+Spectral CNN + equal refinement,previous,821,Extra process shift,Robust CNN + equal refinement,24,0.005512176714907353,-0.0025657020906749923,0.01235938912650613,16,1
+Spectral CNN + equal refinement,previous,821,Joint stress mean,Robust CNN + equal refinement,32,-0.0010703576980378377,-0.0029107972749431855,0.0004514018147456544,12,0
+Spectral CNN + equal refinement,fresh,321,Joint stress mean,Robust CNN + equal refinement,48,-0.00021107038065031462,-0.0015263069742149553,0.00103847557106822,25,0
+Spectral CNN + equal refinement,fresh,821,Joint stress mean,Robust CNN + equal refinement,48,-0.0031308236510956904,-0.0047376936044239235,-0.0017358180955155652,18,0

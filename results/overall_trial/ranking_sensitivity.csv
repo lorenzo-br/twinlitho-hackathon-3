@@ -1,0 +1,17 @@
+weights,penalty,recommended,max_utility,utility
+mixed,0.0,Analytic refine,Hybrid + window,0.6887724492000683
+mixed,0.0025,Analytic refine,Hybrid + window,0.6785632416580049
+mixed,0.005,Multiscale CNN,Window search,0.6710021437103206
+mixed,0.01,Robust CNN,Nominal CNN,0.6663034433525943
+fidelity,0.0,Hybrid + window,Hybrid + window,0.8027653838021609
+fidelity,0.0025,Hybrid + window,Hybrid + window,0.7913835778674803
+fidelity,0.005,Hybrid + window,Hybrid + window,0.7800017719327997
+fidelity,0.01,Nominal CNN,Nominal CNN,0.7697374501611124
+robustness,0.0,Analytic refine,Analytic refine,0.5927009378144024
+robustness,0.0025,Robust CNN,Robust CNN,0.5849984367224614
+robustness,0.005,Robust CNN,Robust CNN,0.5842743546065662
+robustness,0.01,Robust CNN,Robust CNN,0.5828261903747756
+geometric transfer,0.0,Analytic refine,Hybrid + window,0.7270754593986337
+geometric transfer,0.0025,Analytic refine,Hybrid + window,0.7168662518565703
+geometric transfer,0.005,Robust CNN,Multiscale CNN,0.707325963257739
+geometric transfer,0.01,Robust CNN,Multiscale CNN,0.7058777990259484

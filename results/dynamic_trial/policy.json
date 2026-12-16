@@ -1,0 +1,32 @@
+{
+  "dose and PSF": {
+    "method": "dose and PSF",
+    "dose": 1.0,
+    "drift": 0.0,
+    "threshold": 0.05,
+    "feasible": true,
+    "stable_delta": -0.004514610403007269,
+    "switch_rate": 0.4878048780487805,
+    "objective": 0.44435044490696074
+  },
+  "dose, PSF and drift": {
+    "method": "dose, PSF and drift",
+    "dose": 1.0,
+    "drift": 0.025,
+    "threshold": 0.07,
+    "feasible": true,
+    "stable_delta": -0.004514610403007269,
+    "switch_rate": 0.6341463414634146,
+    "objective": 0.44861745359343974
+  },
+  "drift only": {
+    "method": "drift only",
+    "dose": 0.0,
+    "drift": 1.0,
+    "threshold": 0.8,
+    "feasible": true,
+    "stable_delta": -0.004514610403007269,
+    "switch_rate": 0.6829268292682927,
+    "objective": 0.44850371738230504
+  }
+}
