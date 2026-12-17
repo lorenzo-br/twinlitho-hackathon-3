@@ -8,7 +8,7 @@ FineWare predicts spatial electron-beam dose maps and converts them into virtual
 
 | Deliverable | Location |
 | --- | --- |
-| Two-page project summary | [FineWare Project Summary (Word)](submission/FineWare_Project_Summary_v3.docx) |
+| Two-page project summary | [FineWare Project Summary (Word)](submission/FineWare_Project_Summary_v4.docx) |
 | Two-minute pitch | [Video](submission/FineWare_Pitch.mp4) and [English captions](submission/FineWare_Pitch.en.srt) |
 | Runnable analysis | [Executed Jupyter notebook](TwinLitho_Hybrid.ipynb) and [rendered HTML](submission/TwinLitho_Report.html) |
 | Submission report | [Methods, results, failure analysis, and data use](docs/REPORT.md) |
@@ -49,7 +49,7 @@ For the ring that develops nothing under the official shift, an earlier trial wi
 
 Other teams' public entries report related ideas: [threshold-aware soft development and a calibration exposure](https://github.com/SakibulIslamSazzad/mic3-twinlitho-dose), [a margin loss and a calibration print](https://github.com/prathampatil/twinlitho-inverse), and [a label-free CNN with a calibration mark](https://github.com/christian-querrey/twinlitho-dose-cnn).
 
-The pitch video and project summary present the earlier Hybrid + window method. The video's timings come from an earlier run on the Intel processor (2.2 ms for Robust CNN and 47.1 ms for Hybrid + window).
+The pitch video presents the earlier Hybrid + window method. The video's timings come from an earlier run on the Intel processor (2.2 ms for Robust CNN and 47.1 ms for Hybrid + window).
 
 ## Reproduce from a fresh checkout
 
