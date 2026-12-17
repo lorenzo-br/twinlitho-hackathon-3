@@ -31,6 +31,8 @@ Values are mean per-layout intersection over union (IoU) from the primary seed (
 
 FineWare submits `Hybrid + window` for the primary inverse-dose task. In the independent perturbation audit, `Robust CNN` achieved a 10th-percentile IoU of 0.227 versus 0.123 for the hybrid. For a virtual bowtie write, compensation increased delivered IoU from 0.821 to 0.956. All fabrication outcomes are simulated. [Robustness audit](results/robustness_summary.csv) · [Virtual execution](results/virtual_summary.csv)
 
+For the ring that develops nothing under the official shift, a follow-up trial found no single-map fix within a 0.12 nominal-IoU budget. Re-planning for the measured process removed all missing contours, which motivates pre-write calibration. [Stress-coverage trial](results/margin_trial/ASSESSMENT.md)
+
 ## Reproduce from a fresh checkout
 
 Run these commands from the FineWare repository root with Git and Python 3.11. Use the Windows or POSIX virtual-environment activation command for your shell.
@@ -59,7 +61,7 @@ The pinned CPU requirements target Windows and Linux x86-64. If PowerShell block
 | [twinlitho_hackathon/](twinlitho_hackathon/) | FineWare implementation for inverse planning, evaluation, and virtual writing. |
 | [results/](results/RESULTS.md) | Committed FineWare outputs, including benchmark tables, masks and dose maps, checkpoints, figures, and recipes. |
 | [docs/](docs/) | Technical plan, submission report, validation record, and supplementary model selection protocol. |
-| [experiments/](experiments/README.md) | Seed sensitivity, model ablations, expanded confirmation, frozen DINO transfer, and adaptive virtual writing. |
-| [submission/](submission/) | Summary PDF, video, English captions, and the rendered notebook. |
+| [experiments/](experiments/README.md) | Seed sensitivity, model ablations, expanded confirmation, frozen DINO transfer, adaptive virtual writing, and stress-coverage interventions. |
+| [submission/](submission/) | Summary PDF, the updated Word summary, video, English captions, and the rendered notebook. |
 
 Kenan Elibol authored the challenge simulator, reference benchmark, and TwinLitho v2.0 engine. The official PMMA/Si and HSQ/Si records retain the citations in the upstream dataset. FineWare training uses procedurally generated layouts from the pinned challenge generator. [Challenge inputs and data use](challenge/README.md)
