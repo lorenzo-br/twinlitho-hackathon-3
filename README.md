@@ -1,24 +1,61 @@
 # FineWare
 
-FineWare predicts spatial electron-beam dose maps and converts them into virtual exposure recipes for **Microscopy Hackathon 3, Challenge 3.21 (TwinLitho)**. A neural network proposes a dose, a convex solver finishes it through the physics model, and a certificate proves that the simulated nominal pattern is exact. Drift compensation then prepares the dose for simulated SEM and STEM writing.
+**Exact dose planning for electron-beam lithography: a neural network proposes the dose, a convex solver finishes it, and a certificate shows that the simulated pattern is exact.**
 
-**Lorenzo Leopoldino Ansolin, Rodrigo Ivan Goytia Mejia, and Kenny Douglas Grzesczak**
+Our answer to [challenge 3.21, *TwinLitho: Machine Learning for Forward, Inverse, and Digital Twin-Driven Electron-Beam Lithography in SEM and STEM*](https://github.com/KenanElibol/TwinLitho) (Kenan Elibol, MPI-FKF), Machine Learning for Microscopy Hackathon 3.
 
-## Submission
+<p align="center">
+  <a href="submission/FineWare_Pitch.mp4"><img src="docs/images/video.jpg" width="720" alt="Watch the 2-minute video: the problem, the method and the results"></a>
+</p>
 
-| Deliverable | Location |
-| --- | --- |
-| Two-page project summary | [FineWare Project Summary (Word)](submission/FineWare_Project_Summary_v4.docx) |
-| Two-minute pitch | [Video](submission/FineWare_Pitch.mp4) and [English captions](submission/FineWare_Pitch.en.srt) |
-| Runnable analysis | [Executed Jupyter notebook](TwinLitho_Hybrid.ipynb) and [rendered HTML](submission/TwinLitho_Report.html) |
-| Submission report | [Methods, results, failure analysis, and data use](docs/REPORT.md) |
-| Required per-layout CSV | [Primary method and its settings](results/exact_trial/benchmark.csv), 128 rows, and [baselines and earlier methods](results/benchmark.csv), 384 rows, both in the organizer's nine-column format |
-| v2.0 digital twin | [Exact plans in the virtual instrument](results/exact_trial/v2/audit_pairs.csv). Earlier Hybrid + window demonstration: [Reimported forward simulation](results/v2/forward.json), [compensated serpentine recipe (JSON)](results/v2/serpentine_compensated.json), [recipe (CSV)](results/v2/serpentine_compensated.csv), and [execution metrics](results/virtual_summary.csv) |
+| Watch | Length | Language |
+|---|---|---|
+| **[Project video](submission/FineWare_Pitch.mp4)**: the problem, the method, the results and where it fails | 2 min | English, with [captions](submission/FineWare_Pitch.en.srt) |
 
-## Official benchmark
+| Read | For |
+|---|---|
+| **[2-page summary](submission/FineWare_Project_Summary_v4.pdf)** ([Word](submission/FineWare_Project_Summary_v4.docx)) | the essentials |
+| [Technical report](docs/REPORT.md) | methods, reproduction, results, failure analysis and data use |
+| [Score of every layout](results/exact_trial/benchmark.csv) | the required CSV, in the organizer's nine columns; [baselines and earlier methods](results/benchmark.csv) in the same format |
+| [Executed notebook](TwinLitho_Hybrid.ipynb) ([HTML](submission/TwinLitho_Report.html)) | baselines, our earlier hybrid and the first virtual instrument study |
+
+## Main results
+
+**All 20 nominal layouts of the official benchmark print exactly**, in a median of 132 ms per held-out layout on one CPU thread.
+
+![Two official layouts: the target, what a uniform dose prints, the FineWare dose and what it prints](docs/images/plans.png)
+
+*Official layouts rings 100 and bowtie 205 at the nominal process. The uniform dose is the benchmark's. The network never saw a bowtie during training.*
+
+**An exact pattern is not yet a robust one. Measuring the process first closes most of the gap.**
+
+![Mean IoU under the official process shift and in 40 hidden simulated processes](docs/images/robustness.png)
+
+*The two panels use different layouts and processes and are not comparable with each other. The calibration exposures are extra information, so the right panel is not a benchmark score.*
+
+- **The main method loses under the shift.** It scores 0.234, below our earlier hybrid (0.276), which is also faster. The robust mode reaches 0.358 and gives up nominal accuracy (0.864 on held-out layouts).
+- **Reading the drift again while writing pays.** On 36 trials with new random drifts, re-reading the fiducials and re-planning the rows not yet written raised mean IoU from 0.923 to 0.985.
+- **Planning through the virtual instrument pays too.** On 36 paired virtual writes, mean delivered IoU rose from 0.856 with our earlier hybrid to 0.973.
+
+All fabrication outcomes are simulated.
+
+## Answers to the expected outputs
+
+| The challenge asks for | Our answer | Evidence |
+|---|---|---|
+| Runnable notebook or script, with instructions | one command scores the main method, one replays the baselines | [Run it](#run-it) |
+| Benchmark against uniform exposure and physics-based optimization, on the three splits | 1.000, 1.000 and 0.234, against 0.320, 0.795 and 0.082 for physics optimization | [128 rows](results/exact_trial/benchmark.csv), [certificates](results/exact_trial/certificates.csv) |
+| Target, dose, developed pattern and error map | three nominal layouts, with missed and unintended exposure in separate colors | [figure](results/exact_trial/figures/examples.png) |
+| Digital twin with beam coordinates, dwell times and scan sequence | TwinLitho v2.0 recipes in JSON and CSV | [recipe](results/exact_trial/v2/instrument_aware), [trials](results/exact_trial/v2/audit_pairs.csv) |
+| Planned against delivered dose | the same write without drift, with drift and compensated | [figure](results/exact_trial/figures/virtual_execution.png), [metrics](results/exact_trial/v2/metrics.csv) |
+| Fidelity, prediction time, robustness and a failure case | ring 103 prints nothing after the shift; the robust mode recovers part of it (IoU 0.306) | [figure](results/exact_trial/figures/failure_shift.png), [analysis](docs/REPORT.md#8-exact-dose-design-primary-method) |
+| Advanced extension | feedback from test exposures, drift tracking during the write and planning through the instrument | [calibration](docs/REPORT.md#9-closed-loop-planning-in-unknown-processes), [drift](docs/REPORT.md#reading-fiducials-during-the-write) |
+
+<details>
+<summary><b>Full benchmark table</b></summary>
 
 | Method | Held-out layouts (n=12) | Unseen bowties (n=8) | Process shift (n=12) | Missing contours under shift | CPU time (ms) |
-| --- | ---: | ---: | ---: | ---: | ---: |
+|---|---:|---:|---:|---:|---:|
 | Uniform | 0.129 | 0.652 | 0.003 | 10/12 | <0.01 |
 | Physics 35 | 0.320 | 0.795 | 0.082 | 6/12 | 69.6 |
 | ML (official) | 0.207 | 0.794 | 0.097 | 8/12 | 1.8 |
@@ -26,34 +63,57 @@ FineWare predicts spatial electron-beam dose maps and converts them into virtual
 | Robust CNN | 0.817 | 0.961 | 0.274 | 0/12 | 4.0 |
 | Window search | 0.901 | 0.955 | 0.272 | 2/12 | 18.6 |
 | Hybrid + window (earlier method) | 0.924 | 0.987 | 0.276 | 3/12 | 77.6 |
-| **Exact window, fast hybrid** | **1.000** | **1.000** | 0.234 | 4/12 | 132† |
+| **Exact window, fast hybrid (main method)** | **1.000** | **1.000** | 0.234 | 4/12 | 132† |
 | Exact window | **1.000** | **1.000** | 0.239 | 4/12 | 3,084† |
 | Exact window, balanced | 0.964 | 0.996 | 0.294 | 3/12 | 3,038† |
 | Exact window, robust | 0.864 | 0.993 | **0.358** | 1/12 | 2,961† |
 
-Values are mean per-layout intersection over union (IoU) from the primary seed (`321`). The shifted split reuses the nominal dose predictions. CPU time is the mean across held-out layouts of each layout's median over three warmed predictions, measured on one thread of an AMD Ryzen 7 5700X. Training and forward scoring are outside the timer. [Earlier methods](results/benchmark_summary.csv) · [Exact planners](results/exact_trial/summary.csv)
+Values are mean intersection over union (IoU) per layout, from the primary seed (`321`). The shifted split reuses the nominal dose predictions. CPU time is the mean across held-out layouts of each layout's median over three warmed predictions, on one thread of an AMD Ryzen 7 5700X. Training and forward scoring are outside the timer. [Earlier methods](results/benchmark_summary.csv) · [Exact planners](results/exact_trial/summary.csv)
 
 † Median over held-out layouts, one prediction each, on one thread of an Intel Core i9-13900KF with other processes active. Do not compare these times directly with the other rows. An earlier run of Hybrid + window on that processor took 47.1 ms.
 
-FineWare submits `Exact window, fast hybrid` for the primary inverse-dose task. At the nominal process, exposure is linear in the dose, so requiring exposure of at least 1 on the target and below 1 elsewhere is a convex problem. A positive worst-pixel margin proves nominal IoU 1 in the official simulator. Both exact planners have that certificate on all 52 scored layouts. [Method](docs/REPORT.md#8-exact-dose-design-primary-method) · [Certificates](results/exact_trial/certificates.csv)
+</details>
 
-**An exact nominal pattern is not a robust one.** Under the official shift, the exact planners score IoU 0 on 5 of 12 layouts and fall below Hybrid + window, which is also faster. The balanced setting exceeds Hybrid + window on all three splits, and the robust setting has the best shifted score. The planning range of all new settings contains the public shift. All fabrication outcomes are simulated.
+## How it works
 
-In 36 paired virtual writes, planning through the instrument raised mean delivered IoU from 0.856 with Hybrid + window to 0.973. In a separate drift study, reading the fiducials again during the write raised mean IoU from 0.923 to 0.985 on 36 trials with new random drifts, and from 0.969 to 0.997 on the original drift profiles. Those reads are extra information. [Paired trials](results/exact_trial/v2/audit_pairs.csv) · [Drift tracking](docs/REPORT.md#reading-fiducials-during-the-write)
+```mermaid
+flowchart LR
+    T["Target pattern"] --> N["Neural network<br/>proposes a dose"]
+    N --> S["Convex solver<br/>40 steps"]
+    S --> C{"Worst pixel<br/>margin > 0?"}
+    C -- yes --> D["Certified dose"]
+    C -- no --> F["More steps, then<br/>the full solver"]
+    F --> D
+    D --> V["Virtual instrument<br/>recipe and drift tracking"]
+    M["Two noisy test exposures<br/>(optional)"] -.-> P["Inferred process"]
+    P -.-> S
+```
 
-### Calibration before writing
+At the nominal process the exposure is linear in the dose. Asking for an exposure of at least 1 on the target and below 1 elsewhere is therefore a convex problem. If the worst pixel has a positive margin, the simulated pattern equals the target. All 52 scored layouts have that certificate.
 
-Outside the benchmark rules, the planner can first read noisy images of virtual test exposures. On the official shifted layouts, one test gave a mean IoU of 0.907 and two gave 0.973. In 40 simulated processes hidden from the planner, two different test patterns gave 0.950, against 0.817 with one test and 0.170 without a measurement. These are not official shifted scores. [Protocol, controls, and limits](docs/REPORT.md#9-closed-loop-planning-in-unknown-processes)
+| Mode | Use it when | Held-out | Bowties | Shift |
+|---|---|---:|---:|---:|
+| **fast hybrid** | the process is known or measured | 1.000 | 1.000 | 0.234 |
+| balanced | some tolerance is worth a small loss | 0.964 | 0.996 | 0.294 |
+| robust | the process may move and cannot be measured | 0.864 | 0.993 | 0.358 |
 
-For the ring that develops nothing under the official shift, an earlier trial with Hybrid + window found no single-map fix within a 0.12 nominal-IoU budget. Re-planning for the measured process removed all missing contours, which motivates pre-write calibration. [Stress-coverage trial](results/margin_trial/ASSESSMENT.md)
+<details>
+<summary><b>Where each part is</b></summary>
 
-Other teams' public entries report related ideas: [threshold-aware soft development and a calibration exposure](https://github.com/SakibulIslamSazzad/mic3-twinlitho-dose), [a margin loss and a calibration print](https://github.com/prathampatil/twinlitho-inverse), and [a label-free CNN with a calibration mark](https://github.com/christian-querrey/twinlitho-dose-cnn).
+| Path | Contents |
+|---|---|
+| [`experiments/`](experiments/README.md) | the main method (`exact_dose.py`, `exact_cnn.py`), its scoring, calibration, drift tracking, printability limits and earlier studies |
+| [`twinlitho_hackathon/`](twinlitho_hackathon/) | baselines, earlier hybrid, evaluation and virtual writing |
+| [`results/`](results/RESULTS.md) | published tables, dose maps, checkpoints, figures and recipes |
+| [`docs/`](docs/) | technical report, plan, validation record and model selection protocol |
+| [`submission/`](submission/) | summary, video, captions and rendered notebook |
+| [`challenge/`](challenge/README.md) | how to fetch the official simulator, integrity checks and its license |
 
-In the pitch video, the timings of Uniform, Physics 35, and Hybrid + window (47.1 ms) come from an earlier run on the Intel processor. The drift slide uses the earlier Hybrid + window dose.
+</details>
 
-## Reproduce from a fresh checkout
+## Run it
 
-Run these commands from the FineWare repository root with Git and Python 3.11. Use the Windows or POSIX virtual-environment activation command for your shell.
+Git and Python 3.11, from the root of this repository:
 
 ```text
 git clone https://github.com/KenanElibol/TwinLitho.git challenge/TwinLitho
@@ -65,26 +125,43 @@ python -m venv .venv
 # Linux or macOS: source .venv/bin/activate
 python -m pip install -r requirements-cpu.txt
 python -m pip check
-python -m pytest -q
-python reproduce.py --output results_replay --compare results
-python -m experiments.exact_trial --output results_replay/exact_trial
 ```
 
-`reproduce.py` replays the baselines and earlier methods. `exact_trial` scores the primary method and its settings.
+| Command | Result |
+|---|---|
+| `python -m experiments.exact_trial --output results_replay/exact_trial` | scores the main method and its modes |
+| `python reproduce.py --output results_replay --compare results` | replays the baselines and earlier methods and compares them with the published tables |
+| `python -m pytest -q` | runs the 37 tests |
 
-The comparison is exact, and the published tables come from an AMD Ryzen 7 5700X. On another processor the replay can finish and then report divergent values, because a rounding difference can move a pixel across the development threshold. On an Intel Core i9-13900KF, two of 384 benchmark rows changed, by less than 0.0005 IoU, and all official means were unchanged at three decimals. [Cross-processor comparison](docs/VALIDATION.md)
+On 17 December 2026 we scored the main method from a fresh clone: all 128 rows were identical to the published ones, and all 52 certificates passed.
 
-The pinned CPU requirements target Windows and Linux x86-64. If PowerShell blocks activation, invoke `.\.venv\Scripts\python.exe` from the repository root with the same arguments. On other platforms, install `requirements.txt` with a compatible PyTorch build, or use `conda env create -f environment.yml` and `conda activate TwinLitho`. Run the notebook with the configured Python kernel for interactive use. The notebook and command-line replay write to `results_replay/` by default. [Tested versions and cross-build comparison](docs/VALIDATION.md)
+The comparison in `reproduce.py` is exact, and its published tables come from an AMD Ryzen 7 5700X. On another processor the replay can finish and then report divergent values, because a rounding difference can move a pixel across the development threshold. On an Intel Core i9-13900KF, two of 384 rows changed, by less than 0.0005 IoU, and all official means were unchanged at three decimals. [Tested versions and cross-processor comparison](docs/VALIDATION.md)
 
-## Repository layout
+<details>
+<summary><b>Other platforms and the notebook</b></summary>
 
-| Path | Contents |
-| --- | --- |
-| [challenge/](challenge/README.md) | Official checkout instructions, integrity checks, and upstream license. An existing checkout can be selected with `TWINLITHO_REPO`. |
-| [twinlitho_hackathon/](twinlitho_hackathon/) | FineWare implementation for inverse planning, evaluation, and virtual writing. |
-| [results/](results/RESULTS.md) | Committed FineWare outputs, including benchmark tables, masks and dose maps, checkpoints, figures, and recipes. |
-| [docs/](docs/) | Technical plan, submission report, validation record, and supplementary model selection protocol. |
-| [experiments/](experiments/README.md) | Exact planners, closed-loop calibration, printability limits, seed sensitivity, model ablations, expanded confirmation, frozen DINO transfer, adaptive virtual writing, and stress-coverage interventions. |
-| [submission/](submission/) | Project summary (Word), video, English captions, and the rendered notebook. |
+The pinned CPU requirements target Windows and Linux x86-64. On other platforms, install `requirements.txt` with a compatible PyTorch build, or use `conda env create -f environment.yml` and `conda activate TwinLitho`. If PowerShell blocks activation, call `.\.venv\Scripts\python.exe` from the repository root with the same arguments. To use an existing checkout of the simulator, set `TWINLITHO_REPO`. The notebook and the replay write to `results_replay/` by default.
 
-Kenan Elibol authored the challenge simulator, reference benchmark, and TwinLitho v2.0 engine. The official PMMA/Si and HSQ/Si records retain the citations in the upstream dataset. FineWare training uses procedurally generated layouts from the pinned challenge generator. [Challenge inputs and data use](challenge/README.md)
+</details>
+
+## Limits
+
+- Everything is simulated. The certificate is a property of the official simulator, not of a physical exposure.
+- The exact plan is fragile: after the official shift, 5 of 12 layouts score IoU 0.
+- The planning range of the new modes contains the public shift. The planner receives nominal inputs and no measurement of it. [Selection and data use](docs/REPORT.md#selection-and-data-use)
+- Calibration and drift tracking use information that the benchmark does not provide, so we report them separately. With one test exposure, mean IoU in the hidden processes is 0.817; with two, 0.950.
+- Other public entries report related ideas: [threshold-aware development and a calibration exposure](https://github.com/SakibulIslamSazzad/mic3-twinlitho-dose), [a margin loss and a calibration print](https://github.com/prathampatil/twinlitho-inverse), and [a label-free CNN with a calibration mark](https://github.com/christian-querrey/twinlitho-dose-cnn).
+
+## Team
+
+| Name | Role |
+|---|---|
+| Lorenzo Leopoldino Ansolin | Multidisciplinary Developer |
+| Rodrigo Ivan Goytia Mejia | Lead Multidisciplinary Developer |
+| Kenny Douglas Grzesczak | Multidisciplinary Developer |
+
+itt-Oceaneon / UNISINOS; Emergeware Technologies
+
+## Credits
+
+Kenan Elibol wrote the challenge simulator, the reference benchmark and the TwinLitho v2.0 engine, under the [MIT License](challenge/UPSTREAM_LICENSE.txt). They are downloaded from the official repository and are not copied here. The published PMMA/Si and HSQ/Si records keep the citations of the original dataset. Training uses layouts generated by the challenge code. [Inputs and data use](challenge/README.md)

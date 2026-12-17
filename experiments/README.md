@@ -2,7 +2,7 @@
 
 The primary submission uses `Exact window, fast hybrid`, implemented here in [exact_dose.py](exact_dose.py) and [exact_cnn.py](exact_cnn.py). The other experiments examine operating points and architectures around the earlier Hybrid + window method, with its [official benchmark](../results/benchmark.csv) and [fixed v2.0 demonstration](../results/virtual_summary.csv). Their committed tables are frozen records of their respective runs, including the measured latency on the original hardware. [Model selection protocol](../docs/OVERALL_PROTOCOL.md) · [Overall assessment](../results/overall_trial/ASSESSMENT.md)
 
-Run commands from the repository root after [setting up the CPU environment and upstream checkout](../README.md#reproduce-from-a-fresh-checkout). The examples use PowerShell. Copy the published results before running commands that write to an output directory.
+Run commands from the repository root after [setting up the CPU environment and upstream checkout](../README.md#run-it). The examples use PowerShell. Copy the published results before running commands that write to an output directory.
 
 ```powershell
 New-Item -ItemType Directory -Force results_replay | Out-Null
@@ -19,9 +19,10 @@ python -m experiments.exact_sensitivity --results $work --output "$work/exact_tr
 python -m experiments.exact_twin --results $work --output "$work/exact_trial/v2/audit_pairs.csv"
 python -m experiments.printability --output "$work/printability"
 python -m experiments.exact_report --results $work --twin
+python -m experiments.readme_figures
 ```
 
-`exact_trial` scores the official splits and the joint audit on the CPU. `exact_multistart`, `exact_sensitivity`, and `printability` use a GPU when one is available. `exact_report` draws the figures. With `--twin` it also writes the bowtie 205 recipes.
+`exact_trial` scores the official splits and the joint audit on the CPU. `exact_multistart`, `exact_sensitivity`, and `printability` use a GPU when one is available. `exact_report` draws the figures, and `readme_figures` redraws the two in the main README from the published `results/`. With `--twin` it also writes the bowtie 205 recipes.
 
 The CNN checkpoint ships with the repository. These commands retrain it and repeat its validation. They overwrite files in `results/exact_cnn/`.
 
