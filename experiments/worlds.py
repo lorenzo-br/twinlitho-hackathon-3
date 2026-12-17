@@ -284,6 +284,7 @@ def main():
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    torch.set_num_threads(1)  # torch 2.4.0 CPU logit and logsumexp can return inf with more
     reference, device = Reference(), args.device
     p = reference.process
     cases = [(f, s) for f in FAMILIES for s in range(args.layout_seed, args.layout_seed + 4)]

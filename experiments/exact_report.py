@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 
 from matplotlib import pyplot as plt
+from matplotlib.colors import ListedColormap
 import numpy as np
 
 from experiments.exact_dose import ExactPlanner
@@ -24,10 +25,13 @@ from twinlitho_hackathon.report import (
 from twinlitho_hackathon.virtual import demonstrate, instrument_for, settings_for
 
 EXACT, BALANCED, ROBUST = METHODS
+FAST = "Exact window, fast hybrid"
 SUBMITTED = "Hybrid + window"
 EXAMPLES = (("bowtie", 205), ("rings", 100), ("dots", 103))
 FAILURE = ("rings", 103)
 DEMO = ("bowtie", 205)
+ARMS = ("No measurement, prior average", "1 test, flexible", "2 tests, fixed other, flexible",
+        "Known process")
 
 
 def read(path):
@@ -70,49 +74,101 @@ def tradeoff(results):
          {r["method"]: (float(r["independent_nominal"]), float(r["stress_mean"]))
           for r in read(results / "robustness_summary.csv")}, ("audit_nominal", "audit_stress")),
     )
-    offsets = {EXACT: (0, -17, "center"), BALANCED: (9, 4, "left"), ROBUST: (0, 10, "center")}
+    labels = {EXACT: ("Exact", -10, -4, "right"), BALANCED: ("Balanced", 9, 4, "left"),
+              ROBUST: ("Robust", 0, 10, "center"), FAST: ("Fast hybrid", 0, -18, "center")}
     figure, axes = plt.subplots(1, 2, figsize=(10.8, 4.4), layout="constrained")
     for ax, (title, xlabel, ylabel, points, fields) in zip(axes, panels, strict=True):
         ours = {r["method"]: tuple(float(r[f]) for f in fields) for r in exact}
         others = np.array([v for name, v in points.items() if name != SUBMITTED and v[0] > .6])
-        ax.scatter(*others.T, s=48, color="#9aa7b1", edgecolors="white", label="Other FineWare methods (nominal IoU above 0.6)")
+        ax.scatter(*others.T, s=48, color="#9aa7b1", edgecolors="white",
+                   label="Other FineWare methods (nominal IoU above 0.6)")
         ax.scatter(*points[SUBMITTED], s=80, color="#f47230", marker="D", edgecolors="white",
                    label=SUBMITTED)
-        ax.plot(*np.array(list(ours.values())).T, color="#257de0", lw=2, marker="o", ms=9,
+        ax.plot(*np.array([ours[name] for name in METHODS]).T, color="#257de0", lw=2, marker="o", ms=9,
                 markeredgecolor="white", label="Exact window (three modes)")
+        ax.scatter(*ours[FAST], s=80, color="#00b894", marker="^", edgecolors="white", zorder=3,
+                   label=FAST)
         for name, point in ours.items():
-            dx, dy, align = offsets[name]
-            label = {EXACT: "Exact", BALANCED: "Balanced", ROBUST: "Robust"}[name]
+            label, dx, dy, align = labels[name]
             ax.annotate(label, point, (dx, dy), textcoords="offset points", ha=align, color=INK,
                         fontsize=9)
         ax.set(title=title, xlabel=xlabel, ylabel=ylabel)
         ax.margins(.13, .16)
         style(ax)
-    figure.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=3,
+    figure.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=4,
                   frameon=False, fontsize=9)
     return figure
 
 
-def worlds(rows):
-    """Mean IoU (dot) and 10th percentile (line end) by world type and planning method."""
-    methods, kinds = (list(dict.fromkeys(r[key] for r in rows)) for key in ("method", "kind"))
-    figure, axes = plt.subplots(1, len(kinds) + 1, figsize=(13.2, 1.3 + .34 * len(methods)),
-                                sharey=True, sharex=True, layout="constrained")
-    for ax, kind in zip(axes, (*kinds, "All worlds"), strict=True):
-        for y, method in enumerate(methods):
-            values = [float(r["IoU"]) for r in rows
-                      if r["method"] == method and kind in (r["kind"], "All worlds")]
-            mean = np.mean(values)
-            ax.plot([np.quantile(values, .1), mean], [y, y], color="#84b9f3", lw=2)
-            ax.scatter(mean, y, s=58, color="#257de0", edgecolors="white", zorder=3)
-            ax.annotate(f"{mean:.3f}", (1.04, y), xycoords=("axes fraction", "data"), va="center",
-                        fontsize=8, color=INK)
-        ax.set(title=kind, xlim=(-.03, 1.03), xlabel="IoU", yticks=range(len(methods)),
-               yticklabels=methods)
+def worlds(rows, summary, draws=10000):
+    """Mean IoU with a 95% bootstrap interval over worlds, by world type and planning method."""
+    expected = {r["method"]: r for r in summary}
+    kinds = tuple(dict.fromkeys(r["kind"] for r in rows))
+    figure, axes = plt.subplots(1, len(kinds) + 1, figsize=(13.2, 3.1), sharey=True, sharex=True,
+                                layout="constrained")
+    rng = np.random.default_rng(0)
+    for y, method in enumerate(ARMS):
+        groups = []
+        for kind in kinds:
+            layouts = {}
+            for r in rows:
+                if r["method"] == method and r["kind"] == kind:
+                    layouts.setdefault(r["world"], []).append(float(r["IoU"]))
+            groups.append(np.array([np.mean(v) for v in layouts.values()]))
+            assert np.isclose(groups[-1].mean(), float(expected[method][kind]))
+        # Worlds are resampled within each kind, as in `worlds.summarize`.
+        resampled = [rng.choice(g, (draws, len(g))) for g in groups]
+        for ax, values, sample in zip(axes, (*groups, np.concatenate(groups)),
+                                      (*resampled, np.concatenate(resampled, 1)), strict=True):
+            low, high = np.quantile(sample.mean(1), [.025, .975])
+            ax.plot([low, high], [y, y], color="#84b9f3", lw=5,
+                    solid_capstyle="butt")
+            ax.scatter(values.mean(), y, s=42, color="#257de0", edgecolors="white", zorder=3)
+            ax.annotate(f"{values.mean():.3f}\n{low:.2f}–{high:.2f}", (1.04, y),
+                        xycoords=("axes fraction", "data"), va="center", fontsize=8, color=INK)
+    for ax, title, count in zip(axes, (*kinds, "All worlds"),
+                                (*map(len, groups), sum(map(len, groups))), strict=True):
+        ax.set(title=f"{title} ({count})", xlim=(0, 1.03), xlabel="IoU", yticks=range(len(ARMS)),
+               yticklabels=ARMS)
         style(ax)
-    axes[0].invert_yaxis()
-    figure.suptitle("Closed-loop planning in hidden processes: mean IoU (dot) and 10th percentile "
-                    "(line end)", fontsize=12.5, color=INK)
+    axes[0].set_ylim(len(ARMS) - .5, -.5)
+    figure.suptitle("Closed-loop planning in hidden processes: mean IoU and 95% interval over "
+                    "worlds (number of worlds)", fontsize=12.5, color=INK)
+    return figure
+
+
+def printability(rows):
+    """Certified worst-pixel margin by line width and gap; cells without a proof stay open."""
+    presets = tuple(dict.fromkeys(r["preset"] for r in rows))
+    widths, gaps = (sorted({float(r[key]) for r in rows}) for key in ("width_nm", "gap_nm"))
+    figure, axes = plt.subplots(1, len(presets), figsize=(13.2, 3.9), sharey=True,
+                                layout="constrained")
+    cmap = ListedColormap(plt.get_cmap("Blues")(np.linspace(.08, .95, 256)), name="margin")
+    cmap.set_bad("#e4e4e4")
+    for ax, preset in zip(axes, presets, strict=True):
+        grid = np.full((len(gaps), len(widths)), np.nan)
+        for r in rows:
+            if r["preset"] != preset:
+                continue
+            x, y = widths.index(float(r["width_nm"])), gaps.index(float(r["gap_nm"]))
+            margin = float(r["margin"])
+            if r["verdict"] == "printable":
+                grid[y, x] = margin
+            ax.text(x, y, f"{margin:.3f}" if r["verdict"] == "printable" else r["verdict"],
+                    ha="center", va="center", fontsize=7.5, color="white" if margin > .19 else INK)
+        image = ax.imshow(grid, origin="lower", cmap=cmap, vmin=0,
+                          vmax=max(float(r["margin"]) for r in rows))
+        ax.set(title=preset, xlabel="Line width (nm)", xticks=range(len(widths)), xticklabels=widths,
+               yticks=range(len(gaps)), yticklabels=gaps)
+        ax.set_xticks(np.arange(len(widths) + 1) - .5, minor=True)
+        ax.set_yticks(np.arange(len(gaps) + 1) - .5, minor=True)
+        ax.grid(which="minor", color="white", lw=1.5)
+        ax.tick_params(which="both", length=0)
+        ax.spines[:].set_visible(False)
+    axes[0].set_ylabel("Gap (nm)")
+    figure.colorbar(image, ax=axes, shrink=.8, pad=.015).set_label("Certified worst-pixel margin")
+    figure.suptitle("Printable line and gap widths, dose 0–4 · open = neither printable nor "
+                    "impossible is proven", fontsize=12.5, color=INK)
     return figure
 
 
@@ -154,6 +210,7 @@ def digital_twin(reference, results, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, default=Path("results"))
+    parser.add_argument("--twin", action="store_true", help="Rerun the v2.0 demonstration as well.")
     args = parser.parse_args()
     configure_runtime(preferred_threads=1)
     reference, output = Reference(), args.results / "exact_trial"
@@ -173,13 +230,11 @@ def main():
                       "Failure case under the official process shift · 40 × 40 nm"),
          figures / "failure_shift.png")
     save(tradeoff(args.results), figures / "fidelity_robustness.png")
-    save(digital_twin(reference, args.results, output / "v2"), figures / "virtual_execution.png")
-    closed_loop = args.results / "worlds/confirmation.csv"
-    rows = read(closed_loop) if closed_loop.exists() else []
-    if any("flexible" in r["method"] for r in rows):
-        save(worlds(rows), figures / "closed_loop.png")
-    else:
-        print("closed_loop.png skipped: confirmation.csv has no flexible-beam results")
+    save(worlds(read(args.results / "worlds/controls.csv"),
+                read(args.results / "worlds/controls_summary.csv")), figures / "closed_loop.png")
+    save(printability(read(args.results / "printability/limits.csv")), figures / "printability.png")
+    if args.twin:
+        save(digital_twin(reference, args.results, output / "v2"), figures / "virtual_execution.png")
 
 
 if __name__ == "__main__":

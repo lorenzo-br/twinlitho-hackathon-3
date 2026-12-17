@@ -40,9 +40,21 @@ For process $p$, exposure is $E_p(D) = g\,S_{\Delta x, \Delta y}(K * D)$ with un
 - Preserves the published PMMA/Si and HSQ/Si calibration exercises from the upstream notebook.
 - Replays matched direct and compensated serpentine trials for 12 held-out layouts and three prespecified trajectory profiles.
 
-## 5. Verification Gates
+## 5. Exact Planner and Closed-Loop Experiments
+
+- **Primary method (`Exact window, fast hybrid`)**: a label-free CNN proposes the dose, 40 solver steps refine it through the simulator, and the worst-pixel margin certifies the nominal pattern. Failed certificates trigger more steps and then the full planner.
+- **Declared alternatives**: `Exact window` (no CNN), `balanced` (nominal weight 0.35), and `robust` (nominal weight 0.15).
+- **Planning range**: the joint ranges of `audit.py`, with drift of up to 2 px. They contain the public shift, so shifted and joint-audit scores are in-range results. A separate check covers processes outside the range.
+- **Additional layouts**: CNN training uses seeds `0–95` and `10000–10599` of lines, dots, and rings. Settings use validation seeds `1000–1011` and `1200–1207`. Coverage uses seeds `3000–3059`, the outside-range check uses `1700–1707`, and the closed-loop runs use `1600–1603` and `1800–1803`.
+- **Virtual instrument**: the same program plans the commanded dose through drift, quantized dwell, and the v2.0 effective core.
+- **Closed loop**: test exposures, process inference, and re-planning are reported separately from the official benchmark.
+
+[Methods and results](REPORT.md#8-exact-dose-design-primary-method)
+
+## 6. Verification Gates
 
 1. Automated unit & regression suite (`python -m pytest -q`) covering forward/adjoint parity, split/process disjointness, official 9-column CSV schema, shared-refiner bit-for-bit parity, sub-half-tick cleanup, and v2.0 recipe round-trips.
 2. Fresh headless execution and bitwise deterministic replay (`python reproduce.py --output results_replay --compare results`).
 3. Second-seed sensitivity run (`python -m experiments.seed_sensitivity`, seed `821`) freezing all validation hyperparameters from seed `321`.
-4. Visual inspection of all 14 figures (including `origin='lower'` consistency, scale bars, and worst-case shifted-peak annotation) and reconciliation of every reported number against CSV/JSON outputs.
+4. Tests of the exact planner against the official simulator (`tests/test_exact.py`): window scores, certificates, dose bounds, and kernel and drift parity.
+5. Visual inspection of all 14 figures (including `origin='lower'` consistency, scale bars, and worst-case shifted-peak annotation) and reconciliation of every reported number against CSV/JSON outputs.

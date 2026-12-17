@@ -1,5 +1,19 @@
 # FineWare · Results Summary
 
+## Primary Method: Exact Planner
+
+| Method | Held-out | Bowties | Shift | Missing contours (shift) | In-range stress | p10 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Exact window, fast hybrid** | 1.000 | 1.000 | 0.234 | 4/12 | 0.512 | 0.070 |
+| Exact window | 1.000 | 1.000 | 0.239 | 4/12 | 0.517 | 0.095 |
+| Exact window, balanced | 0.964 | 0.996 | 0.294 | 3/12 | 0.536 | 0.172 |
+| Exact window, robust | 0.864 | 0.993 | 0.358 | 1/12 | 0.554 | 0.240 |
+| Hybrid + window (earlier method) | 0.924 | 0.987 | 0.276 | 3/12 | 0.520 | 0.123 |
+
+[Scores and certificates](exact_trial/) · [CNN validation](exact_cnn/validation.csv) · [Printability](printability/limits.csv) · [Closed-loop experiments](worlds/controls_summary.csv), outside the official benchmark · [Methods and limits](../docs/REPORT.md#8-exact-dose-design-primary-method)
+
+The sections below cover the baselines and the earlier methods.
+
 ## Official Benchmark Highlights
 
 - **Held-out layouts** · `Hybrid` IoU 0.888 (57.9 ms), `Window search` 0.901 (18.6 ms), `Hybrid + window` 0.924 (77.6 ms).

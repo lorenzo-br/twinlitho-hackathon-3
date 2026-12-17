@@ -42,6 +42,7 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("results/exact_trial"))
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = parser.parse_args()
+    torch.set_num_threads(1)  # torch 2.4.0 CPU logit and logsumexp can return inf with more
     reference = Reference()
     shifted, held = reference.shifted(), [reference.geometry(*c) for c in HELD_CASES]
     plan = lambda prior, targets, weight: ExactPlanner(reference, prior, args.device).plan(

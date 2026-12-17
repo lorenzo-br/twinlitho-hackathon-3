@@ -1,6 +1,6 @@
 # FineWare supplementary experiments
 
-The primary submission uses Hybrid + window with the [official benchmark](../results/benchmark.csv) and the [fixed v2.0 demonstration](../results/virtual_summary.csv). The experiments below examine other operating points and candidate architectures. Their committed tables are frozen records of their respective runs, including the measured latency on the original hardware. [Model selection protocol](../docs/OVERALL_PROTOCOL.md) · [Overall assessment](../results/overall_trial/ASSESSMENT.md)
+The primary submission uses `Exact window, fast hybrid`, implemented here in [exact_dose.py](exact_dose.py) and [exact_cnn.py](exact_cnn.py). The other experiments examine operating points and architectures around the earlier Hybrid + window method, with its [official benchmark](../results/benchmark.csv) and [fixed v2.0 demonstration](../results/virtual_summary.csv). Their committed tables are frozen records of their respective runs, including the measured latency on the original hardware. [Model selection protocol](../docs/OVERALL_PROTOCOL.md) · [Overall assessment](../results/overall_trial/ASSESSMENT.md)
 
 Run commands from the repository root after [setting up the CPU environment and upstream checkout](../README.md#reproduce-from-a-fresh-checkout). The examples use PowerShell. Copy the published results before running commands that write to an output directory.
 
@@ -9,6 +9,49 @@ New-Item -ItemType Directory -Force results_replay | Out-Null
 Copy-Item -Recurse results results_replay/experiments
 $work = "results_replay/experiments"
 ```
+
+## Exact planner
+
+```powershell
+python -m experiments.exact_trial --output "$work/exact_trial"
+python -m experiments.exact_multistart --output "$work/exact_trial/multistart.csv"
+python -m experiments.exact_sensitivity --results $work --output "$work/exact_trial"
+python -m experiments.exact_twin --results $work --output "$work/exact_trial/v2/audit_pairs.csv"
+python -m experiments.printability --output "$work/printability"
+python -m experiments.exact_report --results $work --twin
+```
+
+`exact_trial` scores the official splits and the joint audit on the CPU. `exact_multistart`, `exact_sensitivity`, and `printability` use a GPU when one is available. `exact_report` draws the figures. With `--twin` it also writes the bowtie 205 recipes.
+
+The CNN checkpoint ships with the repository. These commands retrain it and repeat its validation. They overwrite files in `results/exact_cnn/`.
+
+```powershell
+python -m experiments.exact_cnn train --epochs 300
+python -m experiments.exact_cnn evaluate
+```
+
+[Scores](../results/exact_trial/summary.csv) · [Method and limits](../docs/REPORT.md#8-exact-dose-design-primary-method)
+
+## Closed-loop calibration
+
+These experiments let the planner read virtual test exposures. They are outside the official benchmark. The `--worlds` option counts processes for each of the four world types.
+
+```powershell
+python -m experiments.worlds --worlds 10 --layout-seed 1600 --world-seed 2024 --output "$work/worlds/confirmation.csv"
+python -m experiments.worlds --worlds 10 --layout-seed 1800 --world-seed 2718 --output "$work/worlds/controls.csv"
+python -m experiments.measured_shift --trials 10 --output "$work/worlds/measured_shift.csv"
+```
+
+The first run predates two control arms that the current script adds, and its table calls the known process `Oracle`. Development used layouts `1000–1003` and world seed 11. [Control summary](../results/worlds/controls_summary.csv) · [Results and limits](../docs/REPORT.md#9-closed-loop-planning-in-unknown-processes)
+
+## Fiducial reads during the write
+
+```powershell
+python -m experiments.drift_tracking audit --results $work --output "$work/exact_trial/v2/drift_audit.csv"
+python -m experiments.drift_tracking random --results $work --output "$work/exact_trial/v2/drift_random.csv"
+```
+
+`audit` uses the drift profiles of the v2.0 demonstration and `random` uses drifts unrelated to them. Development used `validation`. [Results and limits](../docs/REPORT.md#reading-fiducials-during-the-write)
 
 ## Second seed, selector, and architecture ablations
 

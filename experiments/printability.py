@@ -31,9 +31,10 @@ def preset_reference(reference, preset):
 
 
 def grating(width, gap, span=56, start=12):
+    """Vertical lines that all have the stated width; a line that does not fit is left out."""
     target = np.zeros((80, 80))
-    x = np.arange(80) - start
-    target[start:start + span, (x >= 0) & (x < span) & (x % (width + gap) < width)] = 1
+    for left in range(start, start + span - width + 1, width + gap):
+        target[start:start + span, left:left + width] = 1
     return target
 
 
@@ -85,6 +86,7 @@ def main():
     parser.add_argument("--layouts", type=int, default=60, help="Fresh layouts per family.")
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = parser.parse_args()
+    torch.set_num_threads(1)  # torch 2.4.0 CPU logit and logsumexp can return inf with more
     base = Reference()
     families = {f: [base.geometry(f, s) for s in range(3000, 3000 + args.layouts)]
                 for f in (*FAMILIES, BOWTIES[0][0])}

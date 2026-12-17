@@ -1,6 +1,8 @@
 # FineWare — Participant Submission Report
 
-This report follows the outline specified in `TwinLitho/docs/SUBMISSION.md`. The primary results come from the seed 321 replay and are documented in `results/benchmark.csv`, `results/benchmark_summary.csv`, `results/robustness_summary.csv`, `results/failure_decomposition.csv`, `results/virtual_summary.csv`, and `results/run_metadata.json`.
+This report follows the outline specified in `TwinLitho/docs/SUBMISSION.md`. **The primary method is `Exact window, fast hybrid`, described and scored in [Section 8](#8-exact-dose-design-primary-method).** Sections 1 to 7 document the baselines and the earlier methods, led by `Hybrid + window`. [Section 9](#9-closed-loop-planning-in-unknown-processes) covers calibration experiments outside the official benchmark.
+
+The results in Sections 1 to 7 come from the seed 321 replay and are documented in `results/benchmark.csv`, `results/benchmark_summary.csv`, `results/robustness_summary.csv`, `results/failure_decomposition.csv`, `results/virtual_summary.csv`, and `results/run_metadata.json`.
 
 ---
 
@@ -42,6 +44,7 @@ We train three identical networks on CPU for 18 epochs (`AdamW`, cosine schedule
   python -m pytest -q
   python reproduce.py --output results_replay --compare results
   python -m experiments.seed_sensitivity --results results_replay
+  python -m experiments.exact_trial --output results_replay/exact_trial
   ```
 - **Environment and hardware.** Python 3.11.18, PyTorch 2.4.0+cpu, NumPy 1.26.4, SciPy 1.11.4, and Matplotlib 3.8.0 on Windows x64, with one CPU thread on an AMD Ryzen 7 5700X. See the [validation record](VALIDATION.md) for the exact comparison and the earlier Intel run.
 - **Seeds**: primary experiment `SEED = 321` (18 epochs); independent sensitivity check `seed = 821`; audit LHS `AUDIT_SEED = 20261216`; upstream baseline reproduction `2026`.
@@ -163,8 +166,149 @@ Visualizations of target, planned dose, developed pattern, and missed/unintended
 
 ## 7. Architecture and Selector Decisions
 
-The supplementary comparisons evaluate local attention, a multiscale CNN, spectral features, and frozen DINO encoders. The predefined balanced decision rule selected Multiscale CNN at 3.2 ms in the original confirmation. Hybrid + window led the official nominal splits and remains the submitted method. [Overall assessment](../results/overall_trial/ASSESSMENT.md) | [Experiment commands](../experiments/README.md)
+The supplementary comparisons evaluate local attention, a multiscale CNN, spectral features, and frozen DINO encoders. The predefined balanced decision rule selected Multiscale CNN at 3.2 ms in the original confirmation. Hybrid + window led the official nominal splits in that comparison and was the submitted method before the exact planner. [Overall assessment](../results/overall_trial/ASSESSMENT.md) | [Experiment commands](../experiments/README.md)
 
-The frozen selector trial used 48 fresh layouts and 24 new joint perturbations for each of two independent seeds. It slightly improved mean and p10 stress IoU, but exceeded the nominal loss budget in multiple families and missed the target p10 improvement. The submitted configurations use the validated CNNs and the original selection policy. [Trial outcomes](../results/selector_trial.json)
+The frozen selector trial used 48 fresh layouts and 24 new joint perturbations for each of two independent seeds. It slightly improved mean and p10 stress IoU, but exceeded the nominal loss budget in multiple families and missed the target p10 improvement. The Hybrid + window configuration keeps the validated CNNs and the original selection policy. [Trial outcomes](../results/selector_trial.json)
 
 The stress-coverage trial tested three interventions that act only when the Hybrid + window choice leaves a stress-corner scenario with too little of the target: reselection, uniform dose scaling, and simulator-guided spatial refinement, each within a `0.12` nominal-IoU budget. On the selector trial's fresh layouts and perturbations, every arm missed the p10, per-family nominal, and latency gates on both seeds, and the official splits were unchanged (`3/12` missing contours under shift). Re-planning for a measured process raised shifted IoU from `0.276` to `0.867` with `0/12` missing contours, or to `0.599` with combined measurement errors. This supports pre-write process calibration. It is not a benchmark entry because it uses knowledge of the shifted process. [Margin assessment](../results/margin_trial/ASSESSMENT.md) · [Trial outcomes](../results/margin_trial/trial.json) · [Recalibration ceiling](../results/margin_trial/recalibration_summary.csv)
+
+## 8. Exact Dose Design (Primary Method)
+
+`Exact window, fast hybrid` is the submitted method for the inverse-dose task. A CNN proposes a dose, a short solver run finishes it through the simulator, and a certificate checks the nominal pattern. `Exact window` is the same planner without the CNN. The `balanced` and `robust` settings are declared alternatives that give up some nominal accuracy for tolerance.
+
+### Nominal pattern as a convex problem
+With $A$ the nominal exposure operator, the target $Y$ develops exactly when $A(D) \ge 1$ on $Y$ and $A(D) < 1$ elsewhere, with $0 \le D \le 4$. $A$ is linear, so the feasible doses form a convex set. We maximize the worst signed slack
+$$m(D) = \min_i\, (2Y_i - 1)\,(A(D)_i - 1)$$
+by log-sum-exp continuation. Any dose with $m(D) > 0$ under the official simulator has nominal IoU exactly 1, so each result carries its own certificate. A negative result from the solver does not prove that a pattern is infeasible. The certificate is a property of the simulator, not of a physical exposure. [Planner](../experiments/exact_dose.py)
+
+### Process window
+Many doses satisfy these constraints. A second stage maximizes the expected soft IoU over a process range while a barrier holds the nominal margin. Gain only scales exposure and integer drift only translates the developed map, so one convolution per scattering kernel scores every combination: 6 kernels × 5 gains × 25 drifts give 750 scenarios. The balanced and robust settings replace the barrier with a nominal weight of 0.35 or 0.15.
+
+### CNN warm start
+`StartCNN` (89,001 parameters) uses the same five input channels as `DoseCNN` and trains without dose labels on the planner's own objective. Training used 2,088 generated lines, dots, and rings (seeds `0–95` and `10000–10599`) and no bowties. At inference, 40 solver steps follow the network. If the certificate fails, the planner adds up to three 40-step blocks and then falls back to the full planner. The fallback was not needed on the validation layouts. [Implementation](../experiments/exact_cnn.py)
+
+| Validation layouts (`n = 60`) | Exact | In-range stress IoU | p10 | Median time (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| CNN alone | 40/60 | 0.430 | 0.008 | 14 |
+| CNN + 20 steps | 57/60 | 0.432 | 0.008 | 68 |
+| **CNN + 40 steps, certified** | **60/60** | 0.434 | 0.012 | **125** |
+| Full planner | 60/60 | 0.440 | 0.032 | 2,775 |
+
+[All step counts](../results/exact_cnn/validation.csv)
+
+### Selection and data use
+- Settings were fixed on 60 validation layouts (`1000–1011`, `1200–1207`) before the official splits were scored. The rule was the highest $(2 \cdot \text{nominal} + \text{stress})/3$, which mirrors the two nominal splits and the shifted split.
+- The first scoring run stopped on an error in reading the metric names, before any score was shown. The planner was unchanged for the second run. The fast hybrid was added and scored later, after its configuration was frozen on the same validation layouts. Rescoring left the earlier rows unchanged.
+- **The planning range contains the public shift.** The planner assumes gain ×0.84–1.13, core ×0.90–1.32, halo ×0.90–1.15, fraction −0.025 to +0.035, and drift of up to 2 px on each axis. These are the joint ranges of `audit.py`. The public shift corresponds to gain ×0.87, core ×1.23, and drift (+2, +1) px, and one planning scenario falls very close to it. The planner receives nominal inputs and no measurement of the shift.
+- The joint audit draws from the same ranges, so for these planners it is an in-range test on new layouts. The Moffat kernel is outside the planner's model.
+
+### Results
+
+| Method | Held-out | Bowties | Shift | Missing contours (shift) | IoU 0 (shift) | Audit nominal | In-range stress | p10 | Moffat PSF | Time (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Hybrid + window (earlier method) | 0.924 | 0.987 | 0.276 | 3/12 | 4/12 | 0.949 | 0.520 | 0.123 | 0.643 | 77.6* |
+| Robust CNN (earlier method) | 0.817 | 0.961 | 0.274 | 0/12 | 1/12 | 0.847 | 0.542 | 0.227 | 0.741 | 4.0* |
+| **Exact window, fast hybrid** | **1.000** | **1.000** | 0.234 | 4/12 | 5/12 | **1.000** | 0.512 | 0.070 | 0.667 | 132 |
+| Exact window | **1.000** | **1.000** | 0.239 | 4/12 | 5/12 | **1.000** | 0.517 | 0.095 | 0.714 | 3,084 |
+| Exact window, balanced | 0.964 | 0.996 | 0.294 | 3/12 | 4/12 | 0.970 | 0.536 | 0.172 | 0.709 | 3,038 |
+| Exact window, robust | 0.864 | 0.993 | **0.358** | 1/12 | 1/12 | 0.901 | **0.554** | **0.240** | **0.764** | 2,961 |
+
+\* AMD Ryzen 7 5700X, protocol of Section 2. The new planners were timed on an Intel Core i9-13900KF with one thread, one prediction per layout, the median over held-out layouts, and other processes active. An earlier run of Hybrid + window on that Intel processor took 47.1 ms. [Benchmark](../results/exact_trial/benchmark.csv) · [Summary](../results/exact_trial/summary.csv)
+
+- **Certificates.** Both exact planners have a positive margin on all 52 scored layouts. The smallest margin is 0.0046 for `Exact window` and 0.0006 for the fast hybrid. [Certificates](../results/exact_trial/certificates.csv)
+- **What was lost.** Hybrid + window is still better than both exact planners under the public shift and is faster than every new planner. The exact planners score IoU 0 on `lines 103`, `dots 100`, `dots 103`, `rings 100`, and `rings 103`.
+- **What balances it.** The balanced setting exceeds Hybrid + window on all three official splits. The robust setting recovers part of `rings 103` (IoU 0.306) and has one zero, `dots 103`.
+
+[Nominal examples](../results/exact_trial/figures/examples.png) · [Failure under shift](../results/exact_trial/figures/failure_shift.png) · [Fidelity and robustness](../results/exact_trial/figures/fidelity_robustness.png)
+
+### Sensitivity and processes outside the planning range
+Because one planning scenario sits close to the public shift, we re-planned the official layouts with 12 other scenario grids after scoring. The shifted IoU stayed between 0.2384 and 0.2392 for the exact mode, 0.2942 and 0.2949 for balanced, and 0.3505 and 0.3597 for robust. [Grid sensitivity](../results/exact_trial/grid_sensitivity.csv)
+
+A second check used 32 fresh layouts and 48 processes with gain, core, or drift outside the planning range.
+
+| Method | Nominal | Outside-range mean | p10 | IoU = 0 | Change from Hybrid + window (95% interval) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Hybrid + window | 0.959 | 0.411 | 0.000 | 12.3% | |
+| Exact window | 1.000 | 0.406 | 0.000 | 10.5% | −0.005 (−0.021 to +0.007) |
+| Exact window, balanced | 0.974 | 0.425 | 0.004 | 9.8% | +0.013 (+0.007 to +0.021) |
+| Exact window, robust | 0.922 | 0.437 | 0.050 | 6.2% | +0.026 (+0.014 to +0.040) |
+
+The exact mode and Hybrid + window are not distinguishable here. The fast hybrid was not part of these two checks. [Outside-range scores](../results/exact_trial/outside_range.csv) · [Script](../experiments/exact_sensitivity.py)
+
+### Local optima
+The nominal stage is convex, and an IoU of 1 cannot be exceeded. The window stage is not convex. On the validation layouts we restarted it from 20 initial doses. Taking the best of 20 for each layout raised the planning objective from 0.4373 to 0.4376 in exact mode, 0.6353 to 0.6370 in balanced mode, and 0.5445 to 0.5461 in robust mode. With robustness as the only objective it rose from 0.5020 to 0.5021, while a search over arbitrary developed masks with scattering ignored found 0.5084. These searches found no much better optimum, but they are not a proof of global optimality. [Mean by start](../results/exact_trial/multistart.csv) · [Script](../experiments/exact_multistart.py)
+
+### Generalization and printability
+The max-margin stage certified 1,200 of 1,200 new targets: 60 layouts from each of five groups (lines, dots, rings, bowties, and shapes outside the benchmark families) for each of the four SEM/STEM and PMMA/HSQ presets. [Coverage](../results/printability/coverage.csv)
+
+The same solver maps which gratings can print at nominal conditions. Of 144 cells (line widths of 0.5 to 3 nm and gaps of 0.5 to 5 nm in four presets), 135 have a certified dose. The other nine are open: the solver found no exact dose and the dual bound did not rule one out. All nine have a width or a gap of 0.5 nm, five of them for SEM PMMA/Si. [Limits](../results/printability/limits.csv) · [Script](../experiments/printability.py)
+
+### Planning through the virtual instrument
+The v2.0 engine adds the probe width to the scattering core (1.390 nm against 1.1 nm). A plan for the benchmark core is therefore not exact in the twin. On bowtie 205, the compensated serpentine write delivered IoU 0.946 for `Exact window` and 0.956 for Hybrid + window. For a fixed write schedule, deposition under the estimated drift is linear in the commanded dose, so the max-margin program also applies to the whole chain from command to developed pattern.
+
+| Plan (36 paired trials, 12 layouts × 3 drift profiles) | Mean delivered IoU | Worst | Exact |
+| --- | ---: | ---: | ---: |
+| Hybrid + window, compensated | 0.856 | 0.599 | 0/36 |
+| Hybrid + window, effective core, compensated | 0.917 | 0.773 | 0/36 |
+| Exact window, effective core, compensated | 0.953 | 0.848 | 0/36 |
+| **Exact through the instrument** | **0.973** | **0.895** | **9/36** |
+
+All plans see the same physical drift and use only the pre-write fiducials. [Paired trials](../results/exact_trial/v2/audit_pairs.csv) · [Bowtie 205 metrics](../results/exact_trial/v2/metrics.csv) · [Virtual execution figure](../results/exact_trial/figures/virtual_execution.png) · [Script](../experiments/exact_twin.py)
+
+### Reading fiducials during the write
+Pre-write fiducials cannot show how drift bends once writing starts, and that error explains most of the remaining loss. In this experiment, writing pauses for 5 µs at the first row end after each fifth of the calibration span, reads the fiducials, and updates a Gaussian process for the drift. Only the unwritten rows are re-planned, around the charge already deposited.
+
+| Drift information | Audit drifts (36 trials) | Worst | New random drifts (36 trials) | Worst |
+| --- | ---: | ---: | ---: | ---: |
+| Pre-write fiducials, linear extrapolation | 0.969 | 0.882 | 0.923 | 0.739 |
+| Pre-write fiducials, plan for several likely drifts | 0.965 | 0.871 | 0.877 | 0.564 |
+| **Reads during the write, mean track** | **0.998** | **0.973** | **0.985** | **0.901** |
+| Reads during the write, plan for several likely drifts | 0.995 | 0.944 | 0.979 | 0.868 |
+| Drift known exactly | 1.000 | 0.996 | 1.000 | 0.994 |
+
+- The mean gain over extrapolation is 0.028 (95% interval over layouts 0.020 to 0.036) on the audit drifts and 0.062 (0.046 to 0.080) on the random drifts. No trial became worse: 64 of 72 improved and 8 were equal.
+- The cost is about five extra reads and 35 to 53 µs of write time. The reads are extra information, so this is not a like-for-like comparison with the previous table. The planner also differs slightly: it charges a small cost for dose to keep writes short.
+- Planning for several likely drifts did not help. The simpler mean track was chosen on six validation layouts, after several revisions, and frozen before both runs.
+
+[Audit drifts](../results/exact_trial/v2/drift_audit.csv) · [Random drifts](../results/exact_trial/v2/drift_random.csv) · [Script](../experiments/drift_tracking.py)
+
+### Limits
+A single dose map cannot correct an unknown drift, which dominates the remaining loss under shift. Small margins mean that an exact nominal pattern can fail under a modest process error. All results are simulated.
+
+## 9. Closed-Loop Planning in Unknown Processes
+
+**This section is outside the official benchmark**, which gives planners nominal inputs only. Its scores must not be compared with Section 3.
+
+### Simulated worlds
+Each world hides its gain, core, halo, halo fraction, and a drift of up to 4 px per axis. Four world types are used: the two-Gaussian model, a long-tailed Moffat core, an astigmatic core, and a rough resist with correlated threshold noise. The planner writes a test pattern and reads a binary image with threshold roughness and 0.5% misread pixels. Tempered sequential Monte Carlo infers the process, with every drift scored by correlation. The dose is then re-planned for samples of the posterior. A flexible beam model adds a tail and astigmatism to the two-Gaussian kernel. [Implementation](../experiments/worlds.py)
+
+Two runs used different worlds and layouts, 40 worlds (10 per type) and 12 layouts each. Values are means over worlds.
+
+| Method | First run | Control run | Control p10 |
+| --- | ---: | ---: | ---: |
+| No measurement | 0.342 | 0.170 | 0.049 |
+| No measurement, average over the prior | | 0.288 | 0.162 |
+| 1 test, best fit, two-Gaussian | 0.894 | 0.789 | 0.628 |
+| 1 test, flexible beam | 0.920 | 0.817 | 0.745 |
+| 2 tests, same pattern, flexible beam | 0.927 | 0.813 | 0.331 |
+| **2 tests, fixed second pattern, flexible beam** | | **0.950** | **0.879** |
+| 2 tests, adaptive second pattern, flexible beam | 0.975 | 0.952 | 0.862 |
+| Known process | 0.987 | 0.979 | 0.909 |
+
+- **First run.** Two tests with an adaptive second pattern exceeded one test by 0.055 (95% interval 0.030 to 0.095) and a repeat of the same pattern by 0.048 (0.027 to 0.086). [Per-layout scores](../results/worlds/confirmation.csv)
+- **Control run.** A fixed second pattern that differs from the first matched the adaptive choice: −0.002 (−0.008 to +0.004). The gain comes from using a different second pattern. We do not credit adaptive selection and prefer the fixed pattern. [Summary](../results/worlds/controls_summary.csv) · [Per-layout scores](../results/worlds/controls.csv)
+- **Scope.** The hidden processes are drawn inside the filter's prior, and the filter knows the noise levels. The flexible beam was designed for the same kinds of mismatch that the worlds contain. `Known process` ignores resist noise, so it is a reference and not an upper bound in rough-resist worlds. The process stays fixed between the tests and the write.
+
+### Official shifted layouts with a measurement
+The same procedure was applied to the 12 shifted layouts, with the public shift as the hidden process and 10 repeats of the resist and reading noise.
+
+| Planner input | Mean IoU | Range over repeats | Worst layout | Missing contours |
+| --- | ---: | ---: | ---: | ---: |
+| 1 test exposure | 0.907 | 0.868–0.931 | 0.627 | 0 |
+| **2 tests, fixed second pattern** | **0.973** | 0.953–0.989 | 0.661 | 0 |
+| 2 tests, adaptive second pattern | 0.981 | 0.965–0.992 | 0.838 | 0 |
+
+The fixed pattern is the reported method because the control run chose it before this score was known. These are **not** official process-shift scores. [Scores](../results/worlds/measured_shift.csv) · [Adaptive pattern](../results/worlds/measured_shift_adaptive.csv) · [Script](../experiments/measured_shift.py)
+
+### Related public entries
+Other public entries to this challenge report related approaches: [mic3-twinlitho-dose](https://github.com/SakibulIslamSazzad/mic3-twinlitho-dose) anneals a soft-development loss and fits gain, core, and drift from a calibration pattern, [twinlitho-inverse](https://github.com/prathampatil/twinlitho-inverse) uses a margin loss and a calibration print, and [twinlitho-dose-cnn](https://github.com/christian-querrey/twinlitho-dose-cnn) trains a label-free CNN and evaluates a calibration mark. Protocols differ, so we do not rank FineWare against their calibrated scores.

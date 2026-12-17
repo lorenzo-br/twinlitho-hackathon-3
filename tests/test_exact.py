@@ -80,3 +80,32 @@ def test_world_physics_and_drift_match_official_model(reference):
         for parameters in (theta, flexible):
             exposure = Gaussians(torch.tensor(parameters, dtype=dtype))(torch.tensor(dose, dtype=dtype))
             np.testing.assert_allclose(translate(exposure, (3, -2)).numpy(), expected, atol=tolerance, rtol=0)
+
+
+def test_deposit_adjoint_matches_the_sparse_transpose():
+    from experiments.drift_tracking import Deposit, csr
+    from twinlitho_hackathon.virtual import deposition, scan_order
+
+    matrix = deposition(*scan_order("serpentine"), np.linspace(0, 400, 6400),
+                        lambda t: np.column_stack([.3 + t / 900, -.6 + t / 500]))
+    dose, pull = torch.rand(6400, requires_grad=True), torch.rand(6400)
+    Deposit.apply(dose, csr(matrix), csr(matrix.T.tocsr())).backward(pull)
+    np.testing.assert_allclose(dose.grad.numpy(), matrix.T @ pull.numpy(), atol=1e-5)
+
+
+def test_drift_posterior_follows_linear_readings():
+    from experiments.drift_tracking import trajectories
+
+    times = np.linspace(-100., 0., 7)
+    line = lambda t: np.column_stack([-.5 + .008 * t, .7 + .015 * t])
+    later = np.array([50., 100.])
+    np.testing.assert_allclose(trajectories(times, line(times), 100.)[0](later), line(later), atol=.03)
+
+
+def test_gratings_have_only_full_lines():
+    from experiments.printability import GAPS, WIDTHS, grating
+
+    for width in WIDTHS:
+        for gap in GAPS:
+            edges = np.flatnonzero(np.diff(np.r_[0, grating(width, gap)[40], 0]))
+            assert set(edges[1::2] - edges[::2]) == {width}
