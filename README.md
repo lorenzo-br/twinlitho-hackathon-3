@@ -49,7 +49,7 @@ For the ring that develops nothing under the official shift, an earlier trial wi
 
 Other teams' public entries report related ideas: [threshold-aware soft development and a calibration exposure](https://github.com/SakibulIslamSazzad/mic3-twinlitho-dose), [a margin loss and a calibration print](https://github.com/prathampatil/twinlitho-inverse), and [a label-free CNN with a calibration mark](https://github.com/christian-querrey/twinlitho-dose-cnn).
 
-The pitch video presents the earlier Hybrid + window method. The video's timings come from an earlier run on the Intel processor (2.2 ms for Robust CNN and 47.1 ms for Hybrid + window).
+In the pitch video, the timings of Uniform, Physics 35, and Hybrid + window (47.1 ms) come from an earlier run on the Intel processor. The drift slide uses the earlier Hybrid + window dose.
 
 ## Reproduce from a fresh checkout
 

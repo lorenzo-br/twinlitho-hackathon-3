@@ -1,109 +1,114 @@
 1
-00:00:00,550 --> 00:00:06,664
-Given a target mask, Twin Litho predicts how much
+00:00:00,550 --> 00:00:06,549
+Given a target mask, FineWare computes how much
 electron dose to deliver at every pixel.
 
 2
-00:00:06,664 --> 00:00:11,477
-The challenge is to reproduce shapes with thin
-edges and narrow gaps.
+00:00:07,030 --> 00:00:09,910
+A compact neural network proposes the dose.
 
 3
-00:00:11,477 --> 00:00:17,530
-Our predictor starts from a physics-based dose
-estimate and learns a correction through a
+00:00:10,310 --> 00:00:13,950
+A convex solver then finishes it and checks a
+certificate.
 
 4
-00:00:17,530 --> 00:00:20,076
-differentiable exposure simulator.
+00:00:14,150 --> 00:00:18,310
+A positive margin proves that the simulated
+pattern is exact.
 
 5
-00:00:21,750 --> 00:00:29,135
-The hybrid reaches zero point nine two four IoU on
-held-out layouts, and zero point nine eight seven
+00:00:20,091 --> 00:00:26,651
+This fast hybrid scores an IoU of one on all
+twenty nominal layouts, in about one hundred
 
 6
-00:00:29,135 --> 00:00:30,792
-on unseen bow ties.
+00:00:26,891 --> 00:00:28,571
+thirty milliseconds.
 
 7
-00:00:30,792 --> 00:00:36,765
-The robust CNN alone predicts a dose map in 2.2
-milliseconds on one CPU thread.
+00:00:28,691 --> 00:00:35,531
+Our earlier hybrid is faster, and better under the
+process shift: zero point two seven six, against
 
 8
-00:00:36,765 --> 00:00:43,348
-In the independent perturbation audit, it gives
-better lower-tail fidelity than analytic
+00:00:35,651 --> 00:00:37,771
+zero point two three four.
 
 9
-00:00:43,348 --> 00:00:44,361
-refinement.
+00:00:37,851 --> 00:00:41,851
+The robust mode reaches zero point three five
+eight under shift.
 
 10
-00:00:46,050 --> 00:00:49,584
-The shifted ring illustrates the limitation.
+00:00:43,633 --> 00:00:46,313
+Ring one oh three shows the limitation.
 
 11
-00:00:49,584 --> 00:00:56,715
-The hybrid dose misses all seven hundred thirty-one
-target pixels when gain falls and scattering
+00:00:46,593 --> 00:00:53,073
+The fast hybrid is exact at nominal settings, but
+misses all seven hundred thirty-one target pixels
 
 12
-00:00:56,715 --> 00:00:57,562
-broadens.
+00:00:53,393 --> 00:00:56,393
+when gain falls and scattering broadens.
 
 13
-00:00:57,562 --> 00:01:01,811
-Peak exposure remains below the development
+00:00:56,673 --> 00:01:00,273
+Peak exposure stays below the development
 threshold.
 
 14
-00:01:01,811 --> 00:01:07,384
-The robust CNN improves this case, reaching zero
-point two two seven IoU.
+00:01:00,313 --> 00:01:06,513
+The robust mode recovers part of the ring,
+reaching zero point three zero six IoU.
 
 15
-00:01:09,050 --> 00:01:16,478
-The virtual instrument reimports the predicted dose
-and converts it into coordinates, quantized dwell
+00:01:08,258 --> 00:01:14,098
+The virtual instrument reimports the predicted
+dose and converts it into coordinates, quantized
 
 16
-00:01:16,478 --> 00:01:18,668
-times and a scan sequence.
+00:01:14,138 --> 00:01:16,658
+dwell times and a scan sequence.
 
 17
-00:01:18,668 --> 00:01:21,968
+00:01:16,978 --> 00:01:19,698
 Seven pre-write fiducials estimate drift.
 
 18
-00:01:21,968 --> 00:01:29,329
+00:01:20,098 --> 00:01:27,138
 For the same serpentine trajectory, compensation
-raises bow tie IoU from zero point eight two one to
+raises bow tie IoU from zero point eight two one
 
 19
-00:01:29,329 --> 00:01:34,875
-zero point nine five six, while dose error falls by
-seventy-five percent.
+00:01:27,538 --> 00:01:33,378
+to zero point nine five six, while dose error
+falls by seventy-five percent.
 
 20
-00:01:36,650 --> 00:01:43,361
-Across twelve held-out layouts and three simulated
-drift profiles, compensation improves all
+00:01:35,174 --> 00:01:42,134
+Outside the benchmark, a closed loop reads two
+noisy test exposures, infers the hidden process,
 
 21
-00:01:43,361 --> 00:01:45,438
-thirty-six paired trials.
+00:01:42,215 --> 00:01:44,215
+and re-plans the dose.
 
 22
-00:01:45,438 --> 00:01:49,175
-The median gain is zero point one eight two IoU.
+00:01:44,414 --> 00:01:52,295
+Across forty simulated worlds, mean IoU rises from
+zero point two eight eight to zero point nine five
 
 23
-00:01:49,175 --> 00:01:56,278
-The project release includes a replayable notebook,
-per-layout scores, and the virtual recipes for
+00:01:52,375 --> 00:01:53,254
+zero.
 
 24
-00:01:56,278 --> 00:01:58,356
-independent reproduction.
+00:01:53,295 --> 00:01:56,854
+The release includes the code and per-layout
+scores.
+
+25
+00:01:56,935 --> 00:01:58,775
+All results are simulated.
