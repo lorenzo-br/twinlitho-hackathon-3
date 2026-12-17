@@ -1,10 +1,10 @@
-# TwinLitho 3.21 · Results Summary
+# FineWare · Results Summary
 
 ## Official Benchmark Highlights
 
-- **Held-out layouts** · `Hybrid` IoU 0.888 (35.7 ms), `Window search` 0.901 (9.6 ms), `Hybrid + window` 0.924 (47.1 ms).
-- **Unseen bowties** · `Hybrid` IoU 0.987 (36.5 ms), `Window search` 0.955 (9.7 ms), `Hybrid + window` 0.987 (47.4 ms).
-- **Process shift** · `Hybrid` IoU 0.257 (35.7 ms), `Window search` 0.272 (9.6 ms), `Hybrid + window` 0.276 (47.1 ms).
+- **Held-out layouts** · `Hybrid` IoU 0.888 (57.9 ms), `Window search` 0.901 (18.6 ms), `Hybrid + window` 0.924 (77.6 ms).
+- **Unseen bowties** · `Hybrid` IoU 0.987 (57.9 ms), `Window search` 0.955 (16.5 ms), `Hybrid + window` 0.987 (76.7 ms).
+- **Process shift** · `Hybrid` IoU 0.257 (57.9 ms), `Window search` 0.272 (18.6 ms), `Hybrid + window` 0.276 (77.6 ms).
 
 ## Independent Robustness Audit (32 layouts)
 
@@ -21,10 +21,10 @@
 
 ## Official Baselines, Failure Case, and Digital Twin
 
-- **Held-out layouts** · `Hybrid + window` IoU 0.924 (47.1 ms) and `Window search` IoU 0.901 (9.6 ms), vs. `Physics 35` 0.320 (32.9 ms) and `Uniform` 0.129. Paired gain over `Physics 35`: +0.605 (95% stratified bootstrap CI [+0.467, +0.748]).
-- **Unseen bowties** · `Hybrid + window` IoU 0.987 (47.4 ms) and `Window search` IoU 0.955 (9.7 ms), vs. `Physics 35` 0.795 (33.2 ms) and `Uniform` 0.652. Paired gain over `Physics 35`: +0.192 (95% stratified bootstrap CI [+0.190, +0.193]).
-- **Process shift** · `Hybrid + window` IoU 0.276 (47.1 ms) and `Window search` IoU 0.272 (9.6 ms), vs. `Physics 35` 0.082 (32.9 ms) and `Uniform` 0.003. Paired gain over `Physics 35`: +0.194 (95% stratified bootstrap CI [+0.108, +0.275]).
-- **Ablation isolation (Held-out)** · `Analytic prior` (0 parameters, 0 steps) achieves IoU 0.744, and the 1,505-parameter `Nominal CNN` adds +0.159 IoU in 2.2 ms.
+- **Held-out layouts** · `Hybrid + window` IoU 0.924 (77.6 ms) and `Window search` IoU 0.901 (18.6 ms), vs. `Physics 35` 0.320 (69.6 ms) and `Uniform` 0.129. Paired gain over `Physics 35`: +0.605 (95% stratified bootstrap CI [+0.467, +0.748]).
+- **Unseen bowties** · `Hybrid + window` IoU 0.987 (76.7 ms) and `Window search` IoU 0.955 (16.5 ms), vs. `Physics 35` 0.795 (68.0 ms) and `Uniform` 0.652. Paired gain over `Physics 35`: +0.192 (95% stratified bootstrap CI [+0.190, +0.193]).
+- **Process shift** · `Hybrid + window` IoU 0.276 (77.6 ms) and `Window search` IoU 0.272 (18.6 ms), vs. `Physics 35` 0.082 (69.6 ms) and `Uniform` 0.003. Paired gain over `Physics 35`: +0.194 (95% stratified bootstrap CI [+0.108, +0.275]).
+- **Ablation isolation (Held-out)** · `Analytic prior` (0 parameters, 0 steps) achieves IoU 0.744, and the 1,505-parameter `Nominal CNN` adds +0.159 IoU in 4.0 ms.
 
 ### Robustness and failure analysis
 

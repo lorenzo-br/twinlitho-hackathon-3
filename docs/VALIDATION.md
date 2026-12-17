@@ -1,0 +1,37 @@
+# FineWare validation record
+
+## Official inputs
+
+The challenge clone was fetched independently from Kenan Elibol's repository and checked out at `4c700ebe5be15c9183bb29e1906d1e61eaaa2b5f`. Its four consumed files matched the existing official checkout after CRLF normalization. The notebook, v2.0 engine, resist table, and baseline CSV passed the pinned SHA-256 checks. The verifier rejects changes to any of these inputs before loading upstream code. The calibration step also verifies that the embedded data and the published resist table agree. [Input manifest and commands](../challenge/README.md)
+
+The official splits use their original families, seeds, and scoring processes. The process-shift split evaluates the same dose predictions as the nominal held-out split. In the primary protocol, all 432 generated masks across the training, two validation, nominal test, fresh confirmation, and robustness sets were distinct by mask content. [Technical plan](PLAN.md) · [Run metadata](../results/run_metadata.json)
+
+## Independent replay
+
+Two headless runs retrained all three CNNs from scratch with seed 321 and executed the benchmark, robustness audit, and digital-twin workflow. The environment used Python 3.11.18, PyTorch 2.4.0+cpu, NumPy 1.26.4, SciPy 1.11.4, and Matplotlib 3.8.0 on Windows x64 with one thread on an AMD Ryzen 7 5700X. The first replay supplies the committed primary results. [CPU requirements](../requirements-cpu.txt) · [Run metadata](../results/run_metadata.json)
+
+| Verification | Outcome |
+| --- | --- |
+| Automated tests | 22 FineWare tests and 6 official TwinLitho tests passed. |
+| Scientific replay | Exact match across 13,216 scientific CSV rows, 264 map stacks, 3 model weight sets, the failure case and policy and fiducial diagnostics, and all 11 v2.0 files. Latencies are measured separately. |
+| Official CSV | 384 rows, the original three splits, and the organizer's exact nine-column schema. |
+| Official baseline parity | All 128 rows agreed in IoU, Dice, and contour distance. Maximum mean dose deviation was approximately `1.94e-15`. |
+| Forward audit | float64 error below `1e-12`, float32 error below `8e-6`, adjoint error below `1e-12`, and directional gradient error below `1e-7`. |
+| Virtual recipe exchange | Inverse JSON reimports for forward simulation. Tests verify JSON/CSV command parity, quantized dwell limits, blanked travel, and boundary charge accounting. |
+
+```text
+python -m pytest -q
+python reproduce.py --output results_replay --compare results
+```
+
+To export a local HTML reading copy with figure descriptions, run `python -m nbconvert --to html --template classic results_replay/TwinLitho_executed.ipynb`.
+
+The comparison checks structure, scientific values, source hashes, and input hashes. Exact mode checks the numerical-library versions and the Python major and minor version. `--atol` also checks scientific JSON values and recipe CSV contents while permitting different library builds. A run on another CPU can differ when a predicted exposure crosses the hard development threshold. In that case, compare the scientific values and discrete mask changes before interpreting cross-platform differences.
+
+The previous Intel Core i9-13900KF run, including the pitch's timing measurements, is recorded in commit `1765d872d886220272f7fe4ea862f6c82b862f06`. The largest observed change in official per-layout IoU between that run and the new AMD replay was approximately `0.000442`. The three official hybrid means retained their published three-decimal values. The seed 821 sensitivity results and the supplementary experiment tables retain their original measurements. Release checks regenerated DINOv2 and DINOv3 feature caches, scored the two-seed DINO transfer with the frozen heads, and reproduced the expanded comparison's decision from stored confirmation arrays. [Experiment records](../experiments/README.md)
+
+## Findings and limits
+
+On seed 821, the original frozen policy reached IoU 0.934 on held-out layouts, 0.987 on bowties, and 0.268 under the official shift. The independent stress audit retains the Robust CNN's advantage in the lower tail. The selector trial missed its prespecified adoption gates on both seeds. [Second seed](../results/seed_sensitivity.csv) · [Stress audit](../results/seed_audit.csv) · [Selector trial](../results/selector_trial.json)
+
+For ring 103, combined gain loss and scattering broadening kept peak exposure below the development threshold, yielding an empty pattern. In the v2.0 demonstration, compensation improved IoU from 0.821 to 0.956 on bowtie 205 and improved all 36 paired virtual trials. The simulator assumes fixed per-shot settling and omits physical deflector travel time. The published HSQ calibration fit hits its width bound and fails to predict the measured dot. [Failure diagnosis](../results/failure_case.json) · [Virtual runs](../results/virtual_audit_summary.csv) · [Submission report](REPORT.md)

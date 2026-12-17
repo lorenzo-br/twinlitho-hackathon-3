@@ -3,8 +3,8 @@
   "family": "rings",
   "seed": 103,
   "method": "Hybrid + window",
-  "ms": 47.33529966324568,
-  "mean_dose": 0.3865236245952201,
+  "ms": 90.50580000257469,
+  "mean_dose": 0.3865236267402247,
   "dose_sat": 0,
   "missed": 731,
   "unintended": 0,
@@ -15,8 +15,8 @@
   "IoU": 0.0,
   "Dice": 0.0,
   "edge_nm": null,
-  "target_best_exposure": 0.9090038409864225,
-  "global_best_exposure": 0.912730724708186,
-  "target_median_exposure": 0.8021014261058272,
+  "target_best_exposure": 0.9090038688338423,
+  "global_best_exposure": 0.912730764412088,
+  "target_median_exposure": 0.8021014409348987,
   "nominal_IoU": 0.8786057692307693
 }

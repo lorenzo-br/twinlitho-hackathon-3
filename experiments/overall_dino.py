@@ -13,14 +13,14 @@ from safetensors.torch import load_file
 from torch import nn
 from torch.nn import functional as F
 
-from attention_trial import CONTROL, slug, train
-from dino_trial import DinoDoseCNN, RANDOM_SEED, dino_predictor
-from overall_metrics import measure, official, paired_interval, prefer
-from overall_protocol import (
+from .attention_trial import CONTROL, slug, train
+from .dino_trial import DinoDoseCNN, RANDOM_SEED, dino_predictor
+from .overall_metrics import measure, official, paired_interval, prefer
+from .overall_protocol import (
     HARD_PROCESS_SEED, POCKET, SCREEN_PROCESS_SEED, SEEDS, TEST_PROCESS_SEED, TRAIN, TUNE,
     TUNE_PROCESS_SEED, TRAIN_PROCESS_SEED, confirmation_cases, draws, target,
 )
-from overall_trial import PRETRAINED, RANDOM, build, ranking_rows, read_lock
+from .overall_trial import PRETRAINED, RANDOM, build, ranking_rows, read_lock
 from twinlitho_hackathon.audit import AUDIT_SEED, audit_scenarios
 from twinlitho_hackathon.benchmark import OFFICIAL, ROBUST
 from twinlitho_hackathon.engine import FFTExposure, training_data, train_processes, valid_processes
@@ -176,8 +176,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=("cache", "train", "score"))
     parser.add_argument("--seed", type=int, choices=SEEDS)
-    parser.add_argument("--checkpoint", type=Path, default=Path("../.twinlitho-validation/models/dinov3/model.safetensors"))
-    parser.add_argument("--cache", type=Path, default=Path("../.twinlitho-validation/models/dinov3-tokens"))
+    parser.add_argument("--checkpoint", type=Path, default=Path("experiments/models/dinov3/model.safetensors"))
+    parser.add_argument("--cache", type=Path, default=Path("experiments/models/dinov3-tokens"))
     parser.add_argument("--source", type=Path, default=Path("results"))
     args = parser.parse_args()
     if args.phase == "train" and args.seed is None:

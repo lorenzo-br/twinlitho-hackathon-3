@@ -2,23 +2,30 @@
   "seed": 321,
   "epochs": 18,
   "threads": 1,
-  "dual_openmp_fallback": true,
+  "dual_openmp_fallback": false,
   "device": "cpu",
-  "python": "3.11.7",
+  "python": "3.11.18",
   "torch": "2.4.0+cpu",
   "numpy": "1.26.4",
   "scipy": "1.11.4",
-  "platform": "Windows-10-10.0.19045-SP0",
-  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
   "upstream_commit": "4c700ebe5be15c9183bb29e1906d1e61eaaa2b5f",
   "upstream_notebook_sha256": "9c359c72b5446dc8cee7c1c46923bc45e9f4320c8c6aec9b5ee2df423d9e3945",
+  "upstream_sha256": {
+    "TwinLitho_Challenge.ipynb": "9c359c72b5446dc8cee7c1c46923bc45e9f4320c8c6aec9b5ee2df423d9e3945",
+    "twinlitho_workflows.py": "84731bb3275bc873b1ad1a1b632021f6e8075dee965b093c9bd0061bf75b3a3c",
+    "twinlitho_resists/parameters.csv": "ea9b1c6035f1a31a1845cde7bc13d5fe5fe4c07509c45b9bf5a780df6ba0ea91",
+    "reference-results/benchmark.csv": "8c8dbba3e900cddc7746f4273b1407b04f4f60a56b8eaf0de058983a697cf23d"
+  },
   "source_sha256": {
     "twinlitho_hackathon/__init__.py": "3c9975d17ef33b6ee3092b326473a37bac95caf94d8b0e71510d5929e06167fb",
     "twinlitho_hackathon/audit.py": "353ff5567b749551a0e19a3835e3d738fca95ae1e031501534072e90044b8914",
-    "twinlitho_hackathon/benchmark.py": "d60e507462eb697b5b461123cac580ca13d56e297ecd4612b354e2e12b03eb0d",
+    "twinlitho_hackathon/benchmark.py": "961b33733b42b0fc8d7e801671ec9328fc5604fe4a8465396e979c74e15d21e4",
     "twinlitho_hackathon/engine.py": "8b162640cf34da5fa660031206bd7095b5843235aed7d76c61f930ce48fa87af",
     "twinlitho_hackathon/figures.py": "c0116dd3886cf57f2e06d71c815fe0a677d746edbf83e1730e3042ad13271cce",
-    "twinlitho_hackathon/reference.py": "7b822219dfb0d5187e87c41b33ef3136b049a5dfde3b4af9a83825292f95bdce",
+    "twinlitho_hackathon/reference.py": "b8144c0c50adc39385f3b9934d7f5394b6ad3b72c751ec778697c3f41111b0fa",
+    "twinlitho_hackathon/reference_inputs.py": "886fde87091a38cb3685b6c5b9295bc2e43159d0070ab6b1f707c24e68c47bad",
     "twinlitho_hackathon/report.py": "5f7f3b79724920783c0a16445e33ee6dde42acc3c4419f8e14d07cb362ad653d",
     "twinlitho_hackathon/virtual.py": "ab6e804fe38c0219bdaff804efb8d2a7b85c999fe099848b47f2e83e8c16b690",
     "twinlitho_hackathon/window.py": "e04157686556659344f4992496669b9b41e2b40b7cbfec7849de8f9c24b29672"
@@ -27,23 +34,23 @@
     {
       "method": "Supervised CNN",
       "epoch": 10,
-      "seconds": 31.28521959995851,
+      "seconds": 53.11454539999977,
       "parameters": 1505
     },
     {
       "method": "Nominal CNN",
       "epoch": 17,
-      "seconds": 33.58135739993304,
+      "seconds": 53.014159800000925,
       "parameters": 1505
     },
     {
       "method": "Robust CNN",
       "epoch": 14,
-      "seconds": 36.11078540002927,
+      "seconds": 57.640676600000006,
       "parameters": 1505
     }
   ],
-  "preparation_seconds": 9.928165100049227,
+  "preparation_seconds": 31.700657400000637,
   "refinement": {
     "steps": 14,
     "risk": 0.2,
@@ -73,23 +80,23 @@
   },
   "forward_audit": {
     "float64": 3.552713678800501e-15,
-    "float32": 1.5301096087938504e-06,
-    "adjoint": 1.942890293094024e-16,
-    "direction": 2.0469315131776966e-10
+    "float32": 1.359776066856e-06,
+    "adjoint": 1.457167719820518e-16,
+    "direction": 2.1092461111038574e-10
   },
   "upstream_parity": {
     "IoU": 0.0,
     "Dice": 0.0,
     "edge_nm": 0.0,
-    "mean_dose": 2.9976021664879227e-15
+    "mean_dose": 1.942890293094024e-15
   },
   "calibration": {
     "pmma_30kev_window_mass": 3.1830458108091404e-05,
     "pmma_cold_warm_ratio": 2.727272727272727,
     "hsq_sigma_nm": 19.99999999999999,
-    "hsq_threshold": 1054.192503091731,
+    "hsq_threshold": 1054.1925028303897,
     "hsq_bound_hit": true,
-    "hsq_line_mismatch": 1.5891510264260604,
+    "hsq_line_mismatch": 1.5891510260321022,
     "hsq_predicted_dot_nm": 0.0,
     "hsq_measured_dot_nm": 6.3
   },

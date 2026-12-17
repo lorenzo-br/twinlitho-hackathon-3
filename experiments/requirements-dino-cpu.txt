@@ -1,0 +1,7 @@
+# Install after the core CPU environment. The main submission does not use DINO.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.4.0+cpu
+torchvision==0.19.0+cpu
+transformers==4.48.2
+safetensors==0.5.3
+timm==1.0.27

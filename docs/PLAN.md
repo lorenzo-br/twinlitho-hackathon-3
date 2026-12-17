@@ -1,10 +1,10 @@
-# TwinLitho 3.21 — Technical Plan and Validation Protocol
+# FineWare — Technical Plan and Validation Protocol
 
 This solution predicts bounded spatial electron-dose maps on an $80 \times 80$ lattice at $0.5\text{ nm/px}$ ($40 \times 40\text{ nm}$ field), constrained to $[0, 4]$ in reference-threshold units, and converts planned dose maps into quantized TwinLitho v2.0 virtual instrument recipes with fiducial-based time-resolved drift compensation.
 
 ## 1. Upstream Reference and Experimental Design
 
-- **Pinned official baseline**: `TwinLitho` commit `4c700ebe5be15c9183bb29e1906d1e61eaaa2b5f`. The notebook SHA-256 and embedded `twinlitho_workflows.py` source are verified automatically at runtime. All 128 official benchmark rows (`Uniform`, `Physics 35`, `ML`, `ML + refine 5`) are checked for numerical parity (`< 2e-10`).
+- **Pinned official baseline**: `TwinLitho` commit `4c700ebe5be15c9183bb29e1906d1e61eaaa2b5f`. All four official input SHA-256 digests and the embedded `twinlitho_workflows.py` source are verified automatically at runtime. [Input manifest](../challenge/README.md) All 128 official benchmark rows (`Uniform`, `Physics 35`, `ML`, `ML + refine 5`) are checked for numerical parity (`< 2e-10`).
 - **Disjoint geometry splits**:
   - Training: 288 layouts (`lines`, `dots`, `rings`, seeds `0–95`).
   - Checkpoint & refinement validation: 36 layouts (`lines`, `dots`, `rings`, seeds `1000–1011`) under held-out local validation processes.
@@ -12,7 +12,7 @@ This solution predicts bounded spatial electron-dose maps on an $80 \times 80$ l
   - Official benchmark: 12 held-out layouts (`100–103`), 8 unseen `bowtie` nanocavities (`200–207`), and the 12 held-out layouts evaluated under the public shifted process (`dx=4, dy=0, gain=0.87, core=1.35`).
   - Fresh confirmation splits: 24 layouts (`700–707`), 8 fresh `bowtie` layouts (`900–907`), and an independent compound process shift.
   - Independent robustness audit: 32 fresh layouts (`1300–1307`, `1400–1407`), 1D sweeps, 24 joint 6D Latin Hypercube perturbations, and Moffat-core PSF sensitivity.
-- **Anti-leakage guarantee**: `bowtie` never appears in training or validation, and the public shifted process is strictly excluded from all training, validation, planning, and audit windows.
+- **Primary split isolation**: `bowtie` never appears in training or validation, and the public shifted process is strictly excluded from all training, validation, planning, and audit windows.
 - **Submission-compliant CSV export**: `results/benchmark.csv` contains strictly the 3 official splits and the exact 9 columns matching `reference-results/benchmark.csv`, while `results/benchmark_per_layout.csv` retains extended diagnostics across all 6 splits.
 
 ## 2. Differentiable Forward Model
@@ -44,5 +44,5 @@ For process $p$, exposure is $E_p(D) = g\,S_{\Delta x, \Delta y}(K * D)$ with un
 
 1. Automated unit & regression suite (`python -m pytest -q`) covering forward/adjoint parity, split/process disjointness, official 9-column CSV schema, shared-refiner bit-for-bit parity, sub-half-tick cleanup, and v2.0 recipe round-trips.
 2. Fresh headless execution and bitwise deterministic replay (`python reproduce.py --output results_replay --compare results`).
-3. Second-seed sensitivity run (`python seed_sensitivity.py`, seed `821`) freezing all validation hyperparameters from seed `321`.
+3. Second-seed sensitivity run (`python -m experiments.seed_sensitivity`, seed `821`) freezing all validation hyperparameters from seed `321`.
 4. Visual inspection of all 14 figures (including `origin='lower'` consistency, scale bars, and worst-case shifted-peak annotation) and reconciliation of every reported number against CSV/JSON outputs.

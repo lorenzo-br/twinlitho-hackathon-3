@@ -3,19 +3,17 @@
 import ast
 import contextlib
 from dataclasses import replace
-import hashlib
 import io
 import json
-import os
-from pathlib import Path
 import sys
 from types import ModuleType
 
 from matplotlib import pyplot as plt
 import numpy as np
 
-COMMIT = "4c700ebe5be15c9183bb29e1906d1e61eaaa2b5f"
-NOTEBOOK_SHA256 = "9c359c72b5446dc8cee7c1c46923bc45e9f4320c8c6aec9b5ee2df423d9e3945"
+from .reference_inputs import COMMIT, NOTEBOOK, RESISTS, SHA256, WORKFLOWS, locate_checkout, verified_inputs
+
+NOTEBOOK_SHA256 = SHA256[NOTEBOOK]
 FAMILIES = ("lines", "dots", "rings")
 TRAIN_CASES = tuple((family, seed) for family in FAMILIES for seed in range(96))
 VALID_CASES = tuple((family, seed) for family in FAMILIES for seed in range(1000, 1012))
@@ -27,28 +25,11 @@ FRESH_BOWTIES = tuple(("bowtie", seed) for seed in range(900, 908))
 
 class Reference:
     def __init__(self, checkout=None):
-        hint = checkout or os.environ.get("TWINLITHO_REPO")
-        project = Path(__file__).resolve().parents[1]
-        candidates = [Path(hint)] if hint else [
-            project.parent / "TwinLitho",
-            project / "TwinLitho",
-            Path.cwd(),
-            Path.cwd().parent / "TwinLitho",
-        ]
-        self.root = next(
-            (p.resolve() for p in candidates if (p / "TwinLitho_Challenge.ipynb").is_file()),
-            None,
-        )
-        if self.root is None:
-            raise FileNotFoundError(
-                f"Official TwinLitho checkout not found. Set TWINLITHO_REPO to commit {COMMIT}."
-            )
-        notebook = (self.root / "TwinLitho_Challenge.ipynb").read_bytes()
-        if hashlib.sha256(notebook.replace(b"\r\n", b"\n")).hexdigest() != NOTEBOOK_SHA256:
-            raise ValueError(f"Official notebook SHA-256 mismatch. Use commit {COMMIT}.")
+        self.root = locate_checkout(checkout)
+        self.inputs = verified_inputs(self.root)
         self.cells = {
             cell["id"]: "".join(cell["source"])
-            for cell in json.loads(notebook)["cells"] if cell["cell_type"] == "code"
+            for cell in json.loads(self.inputs[NOTEBOOK])["cells"] if cell["cell_type"] == "code"
         }
         self.scope = {"__name__": __name__}
         self._execute(("twin-02", "twin-03"))
@@ -70,8 +51,8 @@ class Reference:
             if isinstance(node, ast.Assign)
             and any(isinstance(name, ast.Name) and name.id == "V2_SOURCE" for name in node.targets)
         )
-        path = self.root / "twinlitho_workflows.py"
-        if path.read_text(encoding="utf-8") != source:
+        path = self.root / WORKFLOWS
+        if self.inputs[WORKFLOWS] != source:
             raise ValueError(f"Official v2.0 engine mismatch. Use commit {COMMIT}.")
         name = "_twinlitho_pinned_v2"
         module = ModuleType(name)
@@ -123,8 +104,8 @@ class Reference:
             ax.set_axisbelow(True)
             ax.grid(alpha=.22)
             ax.spines[["top", "right"]].set_visible(False)
-        csv_path = self.root / "twinlitho_resists" / "parameters.csv"
-        assert self.scope["RESIST_CSV"] == csv_path.read_text(encoding="utf-8")
+        if self.scope["RESIST_CSV"] != self.inputs[RESISTS]:
+            raise ValueError(f"Official notebook and resist CSV differ. Use commit {COMMIT}.")
         names = ("centered_window_mass", "energy", "hsq_sigma", "hsq_threshold", "dot_prediction")
         values = {name: self.scope[name] for name in names}
         values.update(

@@ -10,14 +10,14 @@ from twinlitho_hackathon import configure_runtime
 import numpy as np
 import torch
 
-from attention_trial import ATTENTION, CONTROL, MultiscaleDose, predictor, slug, train
-from overall_methods import LEARNED, PhysicsSearch, network, pick_portfolio, prior, train_seed as train_expanded
-from overall_metrics import aggregate, measure, metrics, official, paired_interval, prefer, summarize
-from overall_protocol import (
+from .attention_trial import ATTENTION, CONTROL, MultiscaleDose, predictor, slug, train
+from .overall_methods import LEARNED, PhysicsSearch, network, pick_portfolio, prior, train_seed as train_expanded
+from .overall_metrics import aggregate, measure, metrics, official, paired_interval, prefer, summarize
+from .overall_protocol import (
     CONFIRM_SEED, HARD_PROCESS_SEED, POCKET, SCREEN_PROCESS_SEED, SEEDS, TEST_PROCESS_SEED,
     TEST_WEIGHTS, TIME_COST_PER_DOUBLING, confirmation_cases, draws, target, utility,
 )
-from spectral_trial import SPECTRAL, model_for as spectral_model, train_seed as train_spectral
+from .spectral_trial import SPECTRAL, model_for as spectral_model, train_seed as train_spectral
 from twinlitho_hackathon.benchmark import (
     ANALYTIC, HYBRID, NOMINAL, PHYSICS, RIDGE, RIDGE_PLUS, ROBUST, UNIFORM, make_predictors, make_refiner,
 )
@@ -161,9 +161,9 @@ def build(reference, seed, reference_results, out, policy, requested=None):
             weights = torch.load(path / str(seed) / f"{slug(name)}.pt", map_location="cpu", weights_only=True)
             candidates[name] = predictor(reference, loaded(model, weights))
     if needed(PRETRAINED) or needed(RANDOM):
-        from dino_trial import DinoDoseCNN, DinoFeatures, dino_predictor, verify_checkpoint
+        from .dino_trial import DinoDoseCNN, DinoFeatures, dino_predictor, verify_checkpoint
 
-        checkpoint = Path("../.twinlitho-validation/models/dinov2-small")
+        checkpoint = Path("experiments/models/dinov2-small")
         verify_checkpoint(checkpoint)
         for name in (PRETRAINED, RANDOM):
             if needed(name):
@@ -292,9 +292,9 @@ def prepare_third(reference, source, out):
                   FFTExposure(reference, valid_processes(reference.process)))
     dino = source / "dino_trial" / str(CONFIRM_SEED)
     if any(name in wanted and not (dino / f"{slug(name)}.pt").is_file() for name in (PRETRAINED, RANDOM)):
-        from dino_trial import train_seed
+        from .dino_trial import train_seed
 
-        train_seed(reference, CONFIRM_SEED, dino, Path("../.twinlitho-validation/models/dino-trial-cache"))
+        train_seed(reference, CONFIRM_SEED, dino, Path("experiments/models/dino-trial-cache"))
 
 
 def confirm(reference, reference_results, out, seed):

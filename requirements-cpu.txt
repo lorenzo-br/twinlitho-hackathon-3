@@ -1,10 +1,13 @@
+# Pinned CPU wheels for Python 3.11 on Windows and Linux x86-64.
+--extra-index-url https://download.pytorch.org/whl/cpu
 numpy==1.26.4
 scipy==1.11.4
-torch==2.4.0
+torch==2.4.0+cpu
 matplotlib==3.8.0
 nbformat==5.9.2
 nbclient==0.8.0
 nbconvert==7.10.0
+mistune==3.0.2
 ipykernel==6.28.0
 jupyter_client==8.6.0
 psutil==5.9.8

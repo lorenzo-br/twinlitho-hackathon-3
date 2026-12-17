@@ -8,9 +8,9 @@ from twinlitho_hackathon import configure_runtime
 
 import numpy as np
 
-from attention_trial import slug
-from overall_protocol import SEEDS, target
-from overall_trial import build, read_lock
+from .attention_trial import slug
+from .overall_protocol import SEEDS, target
+from .overall_trial import build, read_lock
 from twinlitho_hackathon.benchmark import ROBUST
 from twinlitho_hackathon.reference import FAMILIES, Reference
 from twinlitho_hackathon.report import write_csv

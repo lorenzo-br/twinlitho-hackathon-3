@@ -11,9 +11,9 @@ from twinlitho_hackathon import configure_runtime
 import numpy as np
 from scipy.stats import qmc
 
-from overall_metrics import predict_timed
-from overall_protocol import POCKET, SEEDS, TRAIN, TUNE, confirmation_cases, draws, target
-from overall_trial import build, read_lock
+from .overall_metrics import predict_timed
+from .overall_protocol import POCKET, SEEDS, TRAIN, TUNE, confirmation_cases, draws, target
+from .overall_trial import build, read_lock
 from twinlitho_hackathon.benchmark import ROBUST
 from twinlitho_hackathon.reference import BOWTIES, FAMILIES, FRESH_BOWTIES, FRESH_CASES, HELD_CASES, VALID_CASES, Reference
 from twinlitho_hackathon.report import write_csv, write_json

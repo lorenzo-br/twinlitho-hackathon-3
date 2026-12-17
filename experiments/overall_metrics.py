@@ -5,7 +5,7 @@ from time import perf_counter
 import numpy as np
 from scipy.signal import fftconvolve
 
-from overall_protocol import REFERENCE_MS, TEST_WEIGHTS, TIME_COST_PER_DOUBLING, target, utility
+from .overall_protocol import REFERENCE_MS, TEST_WEIGHTS, TIME_COST_PER_DOUBLING, target, utility
 from twinlitho_hackathon.audit import psf_variant
 from twinlitho_hackathon.benchmark import OFFICIAL, bowtie_gap
 from twinlitho_hackathon.engine import shift_numpy

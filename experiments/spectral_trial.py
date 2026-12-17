@@ -11,7 +11,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from attention_trial import (
+from .attention_trial import (
     AUDIT_CASES, AUDIT_SEED, EPOCHS, SEEDS, MultiscaleDose, paired_contrasts,
     predictor, slug, stress_audit, summarize, train,
 )

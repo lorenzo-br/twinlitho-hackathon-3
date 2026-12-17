@@ -15,7 +15,7 @@ from torch.nn import functional as F
 import transformers
 from transformers import Dinov2Config, Dinov2Model
 
-from attention_trial import (
+from .attention_trial import (
     ATTENTION, BATCH, EPOCHS, SEEDS, MultiscaleDose, adoption_checks, paired_contrasts,
     predictor, slug, stress_audit, summarize, train,
 )

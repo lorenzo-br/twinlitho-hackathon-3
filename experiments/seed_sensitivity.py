@@ -17,7 +17,7 @@ from twinlitho_hackathon.window import DosePortfolio
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--results", type=Path, default=Path(__file__).resolve().parent / "results")
+    parser.add_argument("--results", type=Path, default=Path(__file__).resolve().parents[1] / "results")
     parser.add_argument("--checkpoint", type=Path, help="Save model weights for the frozen selector trial.")
     args = parser.parse_args()
     output = args.results

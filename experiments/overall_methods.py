@@ -10,9 +10,9 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from attention_trial import slug
-from overall_protocol import BATCH, CONFIRM_SEED, EPOCHS, SEEDS, TRAIN, TRAIN_PROCESS_SEED, TUNE, TUNE_PROCESS_SEED, draws
-from spectral_trial import model_for as spectral_model
+from .attention_trial import slug
+from .overall_protocol import BATCH, CONFIRM_SEED, EPOCHS, SEEDS, TRAIN, TRAIN_PROCESS_SEED, TUNE, TUNE_PROCESS_SEED, draws
+from .spectral_trial import model_for as spectral_model
 from twinlitho_hackathon.engine import (
     DoseCNN, FFTExposure, fabrication_loss, features, hard_iou, loss_geometry, training_data,
 )

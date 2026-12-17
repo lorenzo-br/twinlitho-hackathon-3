@@ -21,6 +21,8 @@ def test_window_disjoint_from_training_and_audit():
               WINDOW_VALIDATION_CASES, AUDIT_CASES)
     assert len(set().union(*groups)) == sum(map(len, groups))
     reference = Reference()
+    masks = {reference.geometry(*case).tobytes() for group in groups for case in group}
+    assert len(masks) == sum(map(len, groups))
     nominal = reference.process
     selection = set(selection_window(nominal)[1:])
     planning = set(planning_window(nominal)[1:])

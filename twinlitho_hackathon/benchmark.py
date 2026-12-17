@@ -15,6 +15,7 @@ from .engine import (
 from .reference import (
     BOWTIES, FRESH_BOWTIES, FRESH_CASES, HELD_CASES, TRAIN_CASES, VALID_CASES,
 )
+from .reference_inputs import BENCHMARK
 
 UNIFORM = "Uniform"
 PHYSICS = "Physics 35"
@@ -183,8 +184,7 @@ def parity(reference, rows):
     key = lambda row: (row["split"], row["family"], int(row["seed"]), row["method"])
     fresh = {key(row): row for row in rows}
     errors = {metric: 0. for metric in ("IoU", "Dice", "edge_nm", "mean_dose")}
-    with (reference.root / "reference-results" / "benchmark.csv").open(newline="") as stream:
-        upstream = list(csv.DictReader(stream))
+    upstream = list(csv.DictReader(reference.inputs[BENCHMARK].splitlines()))
     for row in upstream:
         found = fresh[key(row)]
         for metric in errors:

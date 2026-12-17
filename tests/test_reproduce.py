@@ -4,7 +4,7 @@ import nbformat as nb
 import psutil
 import pytest
 
-from reproduce import compare_csv, run
+from reproduce import check_json_values, compare_csv, run
 from twinlitho_hackathon import has_dual_openmp
 
 
@@ -17,6 +17,17 @@ def test_comparison_excludes_only_latency(tmp_path):
     with pytest.raises(ValueError, match="Divergent"):
         compare_csv(a, b)
     assert compare_csv(a, b, atol=0.02) == 1
+
+
+def test_tolerant_json_comparison_checks_values_shapes_and_provenance():
+    expected = {"command": [1, 0.125], "input_sha256": "abc"}
+    check_json_values(expected, {**expected, "command": [1, 0.126]}, 0.01, "recipe.json")
+    with pytest.raises(ValueError, match=r"recipe\.json\.command\[1\]"):
+        check_json_values(expected, {**expected, "command": [1, 0.14]}, 0.01, "recipe.json")
+    with pytest.raises(ValueError, match=r"recipe\.json\.command"):
+        check_json_values(expected, {**expected, "command": [1]}, 0.01, "recipe.json")
+    with pytest.raises(ValueError, match=r"recipe\.json\.input_sha256"):
+        check_json_values(expected, {**expected, "input_sha256": "abd"}, 0.01, "recipe.json")
 
 
 def test_headless_run_uses_current_environment(tmp_path):
