@@ -2,7 +2,7 @@
 
 FineWare predicts spatial electron-beam dose maps and converts them into virtual exposure recipes for **Microscopy Hackathon 3, Challenge 3.21 (TwinLitho)**. A neural network proposes a dose, a convex solver finishes it through the physics model, and a certificate proves that the simulated nominal pattern is exact. Drift compensation then prepares the dose for simulated SEM and STEM writing.
 
-**Lorenzo Leopoldino Ansolin, Rodrigo Ivan Goytia Mejia, and Kenny Douglas Gretzkie**
+**Lorenzo Leopoldino Ansolin, Rodrigo Ivan Goytia Mejia, and Kenny Douglas Grzesczak**
 
 ## Submission
 
