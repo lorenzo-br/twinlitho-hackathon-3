@@ -28,6 +28,19 @@ python -m experiments.spectral_trial score --reference-results $work --output "$
 
 [Attention assessment](../results/attention_trial/ASSESSMENT.md) · [Spectral assessment](../results/spectral_trial/ASSESSMENT.md) · [Selector decision](../results/selector_trial.json)
 
+## Stress-coverage interventions
+
+The margin trial tests three interventions that act only when the Hybrid + window choice leaves too little of the target developed in the planning window's stress corner. The corner includes the aligned scenario and the drifted ones. The three arms re-select among the existing candidates, add uniformly scaled candidates, or add simulator-refined candidates. Each arm keeps an explicit nominal budget and falls back to the original map when no candidate is safe. Settings are chosen on window-validation layouts. Each arm then faces the selector trial's fresh layouts and perturbations with prespecified gates, and the official splits come last. The method is in [margin.py](margin.py) and extends `DosePortfolio` without changing `twinlitho_hackathon/`, so the source hashes in the published run still match.
+
+```powershell
+python -m experiments.margin_trial --results $work --second-checkpoint "$work/seed_821_weights.pt" --output "$work/margin_trial"
+python -m experiments.recalibration_ceiling --results $work --output "$work/margin_trial"
+```
+
+The second command re-plans the submitted map for a measured process under the official shift, with and without measurement errors. It uses shift knowledge, so it is not a benchmark entry.
+
+[Margin assessment](../results/margin_trial/ASSESSMENT.md) · [Margin trial outcomes](../results/margin_trial/trial.json)
+
 ## DINO checkpoints and training
 
 Install the optional dependencies in the CPU environment. The file pins Transformers, timm, and the matching CPU editions of PyTorch and torchvision.
