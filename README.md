@@ -8,7 +8,7 @@ FineWare predicts spatial electron-beam dose maps and converts them into virtual
 
 | Deliverable | Location |
 | --- | --- |
-| Two-page project summary | [FineWare Project Summary (PDF)](submission/FineWare_Project_Summary.pdf) |
+| Two-page project summary | [FineWare Project Summary (Word)](submission/FineWare_Project_Summary_v3.docx) |
 | Two-minute pitch | [Video](submission/FineWare_Pitch.mp4) and [English captions](submission/FineWare_Pitch.en.srt) |
 | Runnable analysis | [Executed Jupyter notebook](TwinLitho_Hybrid.ipynb) and [rendered HTML](submission/TwinLitho_Report.html) |
 | Submission report | [Methods, results, failure analysis, and data use](docs/REPORT.md) |
@@ -62,6 +62,6 @@ The pinned CPU requirements target Windows and Linux x86-64. If PowerShell block
 | [results/](results/RESULTS.md) | Committed FineWare outputs, including benchmark tables, masks and dose maps, checkpoints, figures, and recipes. |
 | [docs/](docs/) | Technical plan, submission report, validation record, and supplementary model selection protocol. |
 | [experiments/](experiments/README.md) | Seed sensitivity, model ablations, expanded confirmation, frozen DINO transfer, adaptive virtual writing, and stress-coverage interventions. |
-| [submission/](submission/) | Summary PDF, the updated Word summary, video, English captions, and the rendered notebook. |
+| [submission/](submission/) | Project summary (Word), video, English captions, and the rendered notebook. |
 
 Kenan Elibol authored the challenge simulator, reference benchmark, and TwinLitho v2.0 engine. The official PMMA/Si and HSQ/Si records retain the citations in the upstream dataset. FineWare training uses procedurally generated layouts from the pinned challenge generator. [Challenge inputs and data use](challenge/README.md)
