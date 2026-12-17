@@ -72,6 +72,8 @@ python -m experiments.exact_trial --output results_replay/exact_trial
 
 `reproduce.py` replays the baselines and earlier methods. `exact_trial` scores the primary method and its settings.
 
+The comparison is exact, and the published tables come from an AMD Ryzen 7 5700X. On another processor the replay can finish and then report divergent values, because a rounding difference can move a pixel across the development threshold. On an Intel Core i9-13900KF, two of 384 benchmark rows changed, by less than 0.0005 IoU, and all official means were unchanged at three decimals. [Cross-processor comparison](docs/VALIDATION.md)
+
 The pinned CPU requirements target Windows and Linux x86-64. If PowerShell blocks activation, invoke `.\.venv\Scripts\python.exe` from the repository root with the same arguments. On other platforms, install `requirements.txt` with a compatible PyTorch build, or use `conda env create -f environment.yml` and `conda activate TwinLitho`. Run the notebook with the configured Python kernel for interactive use. The notebook and command-line replay write to `results_replay/` by default. [Tested versions and cross-build comparison](docs/VALIDATION.md)
 
 ## Repository layout
