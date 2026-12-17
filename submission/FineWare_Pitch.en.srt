@@ -1,114 +1,123 @@
 1
-00:00:00,550 --> 00:00:06,549
-Given a target mask, FineWare computes how much
-electron dose to deliver at every pixel.
+00:00:00,450 --> 00:00:05,089
+FineWare: exact dose planning
+for electron-beam lithography.
 
 2
-00:00:07,030 --> 00:00:09,910
-A compact neural network proposes the dose.
+00:00:07,650 --> 00:00:11,130
+An electron beam writes a
+pattern point by point.
 
 3
-00:00:10,310 --> 00:00:13,950
-A convex solver then finishes it and checks a
-certificate.
+00:00:11,410 --> 00:00:16,689
+But electrons scatter, so the same dose
+everywhere does not print the target.
 
 4
-00:00:14,150 --> 00:00:18,310
-A positive margin proves that the simulated
-pattern is exact.
+00:00:16,769 --> 00:00:19,969
+We compute how much dose each pixel needs.
 
 5
-00:00:20,091 --> 00:00:26,651
-This fast hybrid scores an IoU of one on all
-twenty nominal layouts, in about one hundred
+00:00:21,083 --> 00:00:24,283
+A compact neural network
+proposes the dose.
 
 6
-00:00:26,891 --> 00:00:28,571
-thirty milliseconds.
+00:00:24,523 --> 00:00:28,603
+A convex solver then finishes
+it, and checks the worst pixel.
 
 7
-00:00:28,691 --> 00:00:35,531
-Our earlier hybrid is faster, and better under the
-process shift: zero point two seven six, against
+00:00:29,243 --> 00:00:33,483
+Once that margin is positive,
+the simulated pattern is exact.
 
 8
-00:00:35,651 --> 00:00:37,771
-zero point two three four.
+00:00:34,616 --> 00:00:40,616
+On all twenty nominal layouts, this
+fast hybrid scores an IoU of one,
 
 9
-00:00:37,851 --> 00:00:41,851
-The robust mode reaches zero point three five
-eight under shift.
+00:00:40,656 --> 00:00:43,216
+in about one hundred thirty milliseconds.
 
 10
-00:00:43,633 --> 00:00:46,313
-Ring one oh three shows the limitation.
+00:00:43,496 --> 00:00:47,176
+Under the process shift, our
+earlier hybrid is better:
 
 11
-00:00:46,593 --> 00:00:53,073
-The fast hybrid is exact at nominal settings, but
-misses all seven hundred thirty-one target pixels
+00:00:47,256 --> 00:00:52,056
+zero point two seven six, against
+zero point two three four.
 
 12
-00:00:53,393 --> 00:00:56,393
-when gain falls and scattering broadens.
+00:00:52,096 --> 00:00:55,656
+The robust mode reaches zero
+point three five eight.
 
 13
-00:00:56,673 --> 00:01:00,273
-Peak exposure stays below the development
-threshold.
+00:00:56,783 --> 00:00:59,343
+Ring one oh three shows the limitation.
 
 14
-00:01:00,313 --> 00:01:06,513
-The robust mode recovers part of the ring,
-reaching zero point three zero six IoU.
+00:00:59,823 --> 00:01:05,103
+When gain falls and scattering broadens,
+exposure drops below the threshold,
 
 15
-00:01:08,258 --> 00:01:14,098
-The virtual instrument reimports the predicted
-dose and converts it into coordinates, quantized
+00:01:05,183 --> 00:01:06,583
+and nothing prints.
 
 16
-00:01:14,138 --> 00:01:16,658
-dwell times and a scan sequence.
+00:01:06,863 --> 00:01:09,583
+The robust mode recovers part of the ring.
 
 17
-00:01:16,978 --> 00:01:19,698
-Seven pre-write fiducials estimate drift.
+00:01:10,716 --> 00:01:13,476
+The sample also drifts while we write.
 
 18
-00:01:20,098 --> 00:01:27,138
-For the same serpentine trajectory, compensation
-raises bow tie IoU from zero point eight two one
+00:01:13,756 --> 00:01:18,716
+So the virtual instrument re-reads its
+fiducials, and re-plans the rows not
 
 19
-00:01:27,538 --> 00:01:33,378
-to zero point nine five six, while dose error
-falls by seventy-five percent.
+00:01:18,796 --> 00:01:19,796
+yet written.
 
 20
-00:01:35,174 --> 00:01:42,134
-Outside the benchmark, a closed loop reads two
-noisy test exposures, infers the hidden process,
+00:01:19,996 --> 00:01:26,636
+On random drifts, mean IoU rises from
+zero point nine two three to zero point
 
 21
-00:01:42,215 --> 00:01:44,215
-and re-plans the dose.
+00:01:26,716 --> 00:01:27,996
+nine eight five.
 
 22
-00:01:44,414 --> 00:01:52,295
-Across forty simulated worlds, mean IoU rises from
-zero point two eight eight to zero point nine five
+00:01:29,116 --> 00:01:30,876
+And if the process is unknown?
 
 23
-00:01:52,375 --> 00:01:53,254
-zero.
+00:01:31,356 --> 00:01:35,916
+Two noisy test exposures let
+us infer it, then plan again.
 
 24
-00:01:53,295 --> 00:01:56,854
-The release includes the code and per-layout
-scores.
+00:01:36,156 --> 00:01:41,916
+Across forty simulated worlds, mean IoU
+rises from zero point two eight eight
 
 25
-00:01:56,935 --> 00:01:58,775
+00:01:42,316 --> 00:01:44,796
+to zero point nine five zero.
+
+26
+00:01:45,916 --> 00:01:47,996
 All results are simulated.
+
+27
+00:01:48,036 --> 00:01:51,836
+The release includes the code
+and the score of every layout.
