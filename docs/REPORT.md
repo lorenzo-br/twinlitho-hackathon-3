@@ -117,7 +117,7 @@ All 128 upstream reference rows (`Uniform`, `Physics 35`, `ML`, `ML + refine 5`)
 
 Visualizations of target, planned dose, developed pattern, and missed/unintended error maps are provided in [results/inverse_examples.png](../results/inverse_examples.png) and [results/failure_diagnostics.png](../results/failure_diagnostics.png).
 
-- **Worst official case (`Hybrid + window`)**: `rings 103` under `Process shift` (`IoU = 0.000`, `731/731` missed target pixels, `0` unintended pixels, `0` cap-saturated dose pixels; nominal IoU on the same layout is `0.879`).
+- **Worst official case (`Hybrid + window`)**: `rings 103` under `Process shift` (`IoU = 0.000`, `731/731` missed target pixels, `0` unintended pixels, `0` cap-saturated dose pixels; nominal IoU on the same layout is `0.879`). Four of the 12 shifted layouts have IoU 0 (`lines 103`, `dots 100`, `dots 103`, `rings 103`). Three develop nothing; `lines 103` develops a pattern that does not overlap its target.
 - **Isolated vs. combined decomposition (`results/failure_decomposition.csv`)**:
   - `Nominal`: IoU `0.879` (in-target peak `1.230`)
   - `Gain only` (`0.87`): IoU `0.293` (peak `1.070`)
@@ -134,7 +134,7 @@ Visualizations of target, planned dose, developed pattern, and missed/unintended
 
 - **Provenance.** The participant team began its project work after the December 15, 2026 opening. Kenan Elibol authored the upstream benchmark and v2.0 engine. [Upstream license](../challenge/UPSTREAM_LICENSE.txt)
 - **Training sources**: 100% procedurally generated synthetic layouts (`lines`, `dots`, `rings`, seeds `0–95`, 288 masks) from the pinned official `geometry()` generator. No external training data were used.
-- **Zero tuning on public test splits or public shifted process**: All early stopping, refinement budgets, and window-policy weights were selected exclusively on disjoint validation layouts (`1000–1011`, `1200–1207`) and local validation processes distinct from the public shifted scoring condition (`dx=4, dy=0, gain=0.87, core=1.35`). `bowtie` geometries were never used during training or hyperparameter selection.
+- **No tuning on the public test splits or the exact public shift**: All early stopping, refinement budgets, and window-policy weights were selected exclusively on disjoint validation layouts (`1000–1011`, `1200–1207`) and local validation processes distinct from the public shifted scoring condition (`dx=4, dy=0, gain=0.87, core=1.35`). `bowtie` geometries were never used during training or hyperparameter selection. The planning window that ranks candidates does contain a stress scenario close to the public shift (`gain=0.88, core=1.342, fraction=0.20`, same drift), as one of eight symmetric drift directions. Process-shift results therefore describe performance inside the planned range. The independent compound shift and the joint audit cover other conditions.
 - **Additional held-out confirmation**: Beyond the three official splits, we report fresh untouched layouts (`700–707`, `900–907`, `1300–1307`, `1400–1407`), an independent compound process shift, 24 joint LHS perturbations, and a Moffat-core PSF sensitivity check.
 - **Experimental resist records**: Published PMMA/Si and HSQ/Si records from `twinlitho_resists/parameters.csv` are used strictly in the preserved calibration exercises (`30 keV` PMMA 40 nm window halo capture `3.18e-5`; cold/warm ratio `2.727`; HSQ two-line fit hits upper bound `sigma = 20.00 nm` and predicts `0.00 nm` for a `6.30 nm` measured dot).
 

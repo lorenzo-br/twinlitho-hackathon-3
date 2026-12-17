@@ -12,7 +12,7 @@ This solution predicts bounded spatial electron-dose maps on an $80 \times 80$ l
   - Official benchmark: 12 held-out layouts (`100–103`), 8 unseen `bowtie` nanocavities (`200–207`), and the 12 held-out layouts evaluated under the public shifted process (`dx=4, dy=0, gain=0.87, core=1.35`).
   - Fresh confirmation splits: 24 layouts (`700–707`), 8 fresh `bowtie` layouts (`900–907`), and an independent compound process shift.
   - Independent robustness audit: 32 fresh layouts (`1300–1307`, `1400–1407`), 1D sweeps, 24 joint 6D Latin Hypercube perturbations, and Moffat-core PSF sensitivity.
-- **Primary split isolation**: `bowtie` never appears in training or validation, and the public shifted process is strictly excluded from all training, validation, planning, and audit windows.
+- **Primary split isolation**: `bowtie` never appears in training or validation, and the exact public shifted process is not used in training, validation, planning, or audit windows. The planning window is symmetric in drift, but one of its eight drifted stress scenarios (`dx=4, dy=0, gain=0.88, core=1.342, fraction=0.20`) is close to the public shift (`dx=4, dy=0, gain=0.87, core=1.35, fraction=0.18`).
 - **Submission-compliant CSV export**: `results/benchmark.csv` contains strictly the 3 official splits and the exact 9 columns matching `reference-results/benchmark.csv`, while `results/benchmark_per_layout.csv` retains extended diagnostics across all 6 splits.
 
 ## 2. Differentiable Forward Model

@@ -1,0 +1,105 @@
+method,family,seed,worst_margin,exact
+Exact window,lines,100,0.021507039676298967,True
+"Exact window, fast hybrid",lines,100,0.020509786754061787,True
+Exact window,lines,101,0.023868127761934144,True
+"Exact window, fast hybrid",lines,101,0.02270531623202099,True
+Exact window,lines,102,0.026033409404309538,True
+"Exact window, fast hybrid",lines,102,0.024695420842758997,True
+Exact window,lines,103,0.017235222347454227,True
+"Exact window, fast hybrid",lines,103,0.016399368301395323,True
+Exact window,dots,100,0.016139830518046572,True
+"Exact window, fast hybrid",dots,100,0.01358329812867709,True
+Exact window,dots,101,0.012359144711570957,True
+"Exact window, fast hybrid",dots,101,0.007581717719056691,True
+Exact window,dots,102,0.019085573108408083,True
+"Exact window, fast hybrid",dots,102,0.017657276073675288,True
+Exact window,dots,103,0.013551850440093882,True
+"Exact window, fast hybrid",dots,103,0.011450672443056642,True
+Exact window,rings,100,0.006626902587757222,True
+"Exact window, fast hybrid",rings,100,0.002544006230815521,True
+Exact window,rings,101,0.013046760967166504,True
+"Exact window, fast hybrid",rings,101,0.009427941981890786,True
+Exact window,rings,102,0.00705847831386941,True
+"Exact window, fast hybrid",rings,102,0.0015176124203291064,True
+Exact window,rings,103,0.013837687472245896,True
+"Exact window, fast hybrid",rings,103,0.011575034288944352,True
+Exact window,bowtie,200,0.017376167843648815,True
+"Exact window, fast hybrid",bowtie,200,0.011128959580976594,True
+Exact window,bowtie,201,0.017396426565429834,True
+"Exact window, fast hybrid",bowtie,201,0.00587509456727342,True
+Exact window,bowtie,202,0.017517373595323793,True
+"Exact window, fast hybrid",bowtie,202,0.008937070720522522,True
+Exact window,bowtie,203,0.015676203447263504,True
+"Exact window, fast hybrid",bowtie,203,0.003999743746238682,True
+Exact window,bowtie,204,0.015933216397096217,True
+"Exact window, fast hybrid",bowtie,204,0.00905099169479362,True
+Exact window,bowtie,205,0.017343161605397173,True
+"Exact window, fast hybrid",bowtie,205,0.01165968331011169,True
+Exact window,bowtie,206,0.018068694142601593,True
+"Exact window, fast hybrid",bowtie,206,0.011155525941878075,True
+Exact window,bowtie,207,0.017716501304389398,True
+"Exact window, fast hybrid",bowtie,207,0.011781192613284253,True
+Exact window,lines,1300,0.02334958334075532,True
+"Exact window, fast hybrid",lines,1300,0.020892048712578326,True
+Exact window,lines,1301,0.01962811659619146,True
+"Exact window, fast hybrid",lines,1301,0.019540638227314444,True
+Exact window,lines,1302,0.020408936994736893,True
+"Exact window, fast hybrid",lines,1302,0.019424310389978383,True
+Exact window,lines,1303,0.018350957689529324,True
+"Exact window, fast hybrid",lines,1303,0.01755066775712899,True
+Exact window,lines,1304,0.024716304099960063,True
+"Exact window, fast hybrid",lines,1304,0.022521980031119382,True
+Exact window,lines,1305,0.020118778215777677,True
+"Exact window, fast hybrid",lines,1305,0.019715633787733666,True
+Exact window,lines,1306,0.025192271713955106,True
+"Exact window, fast hybrid",lines,1306,0.023281070471939946,True
+Exact window,lines,1307,0.023028962094524985,True
+"Exact window, fast hybrid",lines,1307,0.02182538718621596,True
+Exact window,dots,1300,0.020060026256189967,True
+"Exact window, fast hybrid",dots,1300,0.018364720751070207,True
+Exact window,dots,1301,0.015219987444643035,True
+"Exact window, fast hybrid",dots,1301,0.014486843653056414,True
+Exact window,dots,1302,0.013496968049717784,True
+"Exact window, fast hybrid",dots,1302,0.011793274327701275,True
+Exact window,dots,1303,0.015354886646712362,True
+"Exact window, fast hybrid",dots,1303,0.014248355241348709,True
+Exact window,dots,1304,0.01938913689605526,True
+"Exact window, fast hybrid",dots,1304,0.018314924766865137,True
+Exact window,dots,1305,0.014967703348399253,True
+"Exact window, fast hybrid",dots,1305,0.0132186382028181,True
+Exact window,dots,1306,0.014910514445054979,True
+"Exact window, fast hybrid",dots,1306,0.013866000402074308,True
+Exact window,dots,1307,0.013984184971275515,True
+"Exact window, fast hybrid",dots,1307,0.012962080077123406,True
+Exact window,rings,1300,0.011063539494300612,True
+"Exact window, fast hybrid",rings,1300,0.006256828562243966,True
+Exact window,rings,1301,0.005812501148200422,True
+"Exact window, fast hybrid",rings,1301,0.003108062238663112,True
+Exact window,rings,1302,0.011890344016247889,True
+"Exact window, fast hybrid",rings,1302,0.008550404275946333,True
+Exact window,rings,1303,0.008535915514865655,True
+"Exact window, fast hybrid",rings,1303,0.004561861219920527,True
+Exact window,rings,1304,0.004559445776364246,True
+"Exact window, fast hybrid",rings,1304,0.0006096876185839317,True
+Exact window,rings,1305,0.014681320673013198,True
+"Exact window, fast hybrid",rings,1305,0.00990321025779628,True
+Exact window,rings,1306,0.012511937109811022,True
+"Exact window, fast hybrid",rings,1306,0.011313915851579148,True
+Exact window,rings,1307,0.014659706866876232,True
+"Exact window, fast hybrid",rings,1307,0.013389734739239545,True
+Exact window,bowtie,1400,0.01816738618844016,True
+"Exact window, fast hybrid",bowtie,1400,0.010982952927052314,True
+Exact window,bowtie,1401,0.016295060636520864,True
+"Exact window, fast hybrid",bowtie,1401,0.014267956648836178,True
+Exact window,bowtie,1402,0.016382831327185432,True
+"Exact window, fast hybrid",bowtie,1402,0.009363033937384024,True
+Exact window,bowtie,1403,0.016461210010396243,True
+"Exact window, fast hybrid",bowtie,1403,0.0053038657403710054,True
+Exact window,bowtie,1404,0.01573899967003789,True
+"Exact window, fast hybrid",bowtie,1404,0.0037988810464399947,True
+Exact window,bowtie,1405,0.01803823565668128,True
+"Exact window, fast hybrid",bowtie,1405,0.011710071686878987,True
+Exact window,bowtie,1406,0.016567159073202387,True
+"Exact window, fast hybrid",bowtie,1406,0.002065403237008767,True
+Exact window,bowtie,1407,0.017883077797696822,True
+"Exact window, fast hybrid",bowtie,1407,0.011462939303411246,True
