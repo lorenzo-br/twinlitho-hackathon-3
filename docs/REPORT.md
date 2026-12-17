@@ -197,7 +197,7 @@ Many doses satisfy these constraints. A second stage maximizes the expected soft
 [All step counts](../results/exact_cnn/validation.csv)
 
 ### Selection and data use
-- Settings were fixed on 60 validation layouts (`1000–1011`, `1200–1207`) before the official splits were scored. The rule was the highest $(2 \cdot \text{nominal} + \text{stress})/3$, which mirrors the two nominal splits and the shifted split.
+- Settings were fixed on 60 validation layouts (`1000–1011`, `1200–1207`) before the official splits were scored. The rule was the highest $(2 \cdot \text{nominal} + \text{stress})/3$, which mirrors the two nominal splits and the shifted split. The comparison of candidate settings was made during development and its table is not in the repository.
 - The first scoring run stopped on an error in reading the metric names, before any score was shown. The planner was unchanged for the second run. The fast hybrid was added and scored later, after its configuration was frozen on the same validation layouts. Rescoring left the earlier rows unchanged.
 - **The planning range contains the public shift.** The planner assumes gain ×0.84–1.13, core ×0.90–1.32, halo ×0.90–1.15, fraction −0.025 to +0.035, and drift of up to 2 px on each axis. These are the joint ranges of `audit.py`. The public shift corresponds to gain ×0.87, core ×1.23, and drift (+2, +1) px, and one planning scenario falls very close to it. The planner receives nominal inputs and no measurement of the shift.
 - The joint audit draws from the same ranges, so for these planners it is an in-range test on new layouts. The Moffat kernel is outside the planner's model.
@@ -262,13 +262,13 @@ Pre-write fiducials cannot show how drift bends once writing starts, and that er
 | --- | ---: | ---: | ---: | ---: |
 | Pre-write fiducials, linear extrapolation | 0.969 | 0.882 | 0.923 | 0.739 |
 | Pre-write fiducials, plan for several likely drifts | 0.965 | 0.871 | 0.877 | 0.564 |
-| **Reads during the write, mean track** | **0.998** | **0.973** | **0.985** | **0.901** |
-| Reads during the write, plan for several likely drifts | 0.995 | 0.944 | 0.979 | 0.868 |
+| **Reads during the write, mean track** | **0.997** | **0.973** | **0.985** | **0.901** |
+| Reads during the write, plan for several likely drifts | 0.995 | 0.945 | 0.979 | 0.868 |
 | Drift known exactly | 1.000 | 0.996 | 1.000 | 0.994 |
 
 - The mean gain over extrapolation is 0.028 (95% interval over layouts 0.020 to 0.036) on the audit drifts and 0.062 (0.046 to 0.080) on the random drifts. No trial became worse: 64 of 72 improved and 8 were equal.
-- The cost is about five extra reads and 35 to 53 µs of write time. The reads are extra information, so this is not a like-for-like comparison with the previous table. The planner also differs slightly: it charges a small cost for dose to keep writes short.
-- Planning for several likely drifts did not help. The simpler mean track was chosen on six validation layouts, after several revisions, and frozen before both runs.
+- The cost is about five extra reads. Writes were on average 35 µs longer on the audit drifts and 53 µs longer on the random drifts. The reads are extra information, so this is not a like-for-like comparison with the previous table. The planner also differs slightly: it charges a small cost for dose to keep writes short.
+- Planning for several likely drifts did not help. The simpler mean track was chosen on six validation layouts, after several revisions, and frozen before both runs. Validation used the same three drift profiles as the audit, so the random drifts are the test on unseen trajectories.
 
 [Audit drifts](../results/exact_trial/v2/drift_audit.csv) · [Random drifts](../results/exact_trial/v2/drift_random.csv) · [Script](../experiments/drift_tracking.py)
 

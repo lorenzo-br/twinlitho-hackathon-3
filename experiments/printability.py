@@ -86,7 +86,7 @@ def main():
     parser.add_argument("--layouts", type=int, default=60, help="Fresh layouts per family.")
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = parser.parse_args()
-    torch.set_num_threads(1)  # torch 2.4.0 CPU logit and logsumexp can return inf with more
+    torch.set_num_threads(1)  # see the thread note in docs/VALIDATION.md
     base = Reference()
     families = {f: [base.geometry(f, s) for s in range(3000, 3000 + args.layouts)]
                 for f in (*FAMILIES, BOWTIES[0][0])}

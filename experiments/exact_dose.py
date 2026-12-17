@@ -1,4 +1,4 @@
-"""Certified nominal dose design with process-window optimisation (experimental).
+"""Certified nominal dose design with process-window optimisation.
 
 At the nominal process the exposure A(D) is linear in the dose. "A(D) >= 1 on the target, A(D) < 1
 elsewhere, 0 <= D <= cap" is therefore a convex feasibility problem, and any dose with a positive

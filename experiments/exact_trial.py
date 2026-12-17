@@ -1,6 +1,7 @@
 """Score the frozen exact planner on the official splits and the joint audit.
 
-"Exact window" is the primary method. The balanced and robust settings are declared alternatives.
+"Exact window, fast hybrid" is the primary method. The full solver and its balanced and robust
+settings are declared alternatives.
 The audit layouts are new, but its processes fall inside the planning range. `exact_sensitivity.py`
 covers processes outside that range and other scenario grids.
 

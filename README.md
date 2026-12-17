@@ -39,7 +39,7 @@ FineWare submits `Exact window, fast hybrid` for the primary inverse-dose task. 
 
 **An exact nominal pattern is not a robust one.** Under the official shift, the exact planners score IoU 0 on 5 of 12 layouts and fall below Hybrid + window, which is also faster. The balanced setting exceeds Hybrid + window on all three splits, and the robust setting has the best shifted score. The planning range of all new settings contains the public shift. All fabrication outcomes are simulated.
 
-In 36 paired virtual writes, planning through the instrument raised mean delivered IoU from 0.856 with Hybrid + window to 0.973. Reading the fiducials again during the write raised it to 0.998, and from 0.923 to 0.985 on 36 trials with new random drifts. Those reads are extra information. [Paired trials](results/exact_trial/v2/audit_pairs.csv) · [Drift tracking](docs/REPORT.md#reading-fiducials-during-the-write)
+In 36 paired virtual writes, planning through the instrument raised mean delivered IoU from 0.856 with Hybrid + window to 0.973. In a separate drift study, reading the fiducials again during the write raised mean IoU from 0.923 to 0.985 on 36 trials with new random drifts, and from 0.969 to 0.997 on the original drift profiles. Those reads are extra information. [Paired trials](results/exact_trial/v2/audit_pairs.csv) · [Drift tracking](docs/REPORT.md#reading-fiducials-during-the-write)
 
 ### Calibration before writing
 

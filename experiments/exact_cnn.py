@@ -1,4 +1,4 @@
-"""Label-free CNN start for the exact planner (experimental).
+"""Label-free CNN start for the exact planner, used by the fast hybrid method.
 
 The network minimises the planner's own objective (window IoU plus the nominal margin barrier), so a
 few solver steps finish the job. `FastPlanner` checks the certificate and falls back to the full

@@ -65,7 +65,7 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("results/exact_trial/multistart.csv"))
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = parser.parse_args()
-    torch.set_num_threads(1)  # torch 2.4.0 CPU logit and logsumexp can return inf with more
+    torch.set_num_threads(1)  # see the thread note in docs/VALIDATION.md
     reference = Reference()
     planner = ExactPlanner(reference, device=args.device)
     targets = [reference.geometry(*case) for case in (*VALID_CASES, *WINDOW_VALIDATION_CASES)]

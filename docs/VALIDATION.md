@@ -36,7 +36,9 @@ The official splits and the 32 audit layouts were scored with the pinned CPU env
 
 An internal code review checked the convolution, drift signs, and certificate against the official simulator. It also noted that one planning scenario falls very close to the public shift and that the joint audit lies inside the planning range. The sensitivity and outside-range checks were added in response. [Report](REPORT.md#sensitivity-and-processes-outside-the-planning-range)
 
-**Use one CPU thread for the exact planner.** On the Intel system, `torch.logit` and `torch.logsumexp` in PyTorch 2.4.0+cpu returned infinite or undefined values with four threads. One thread gave correct results, and a newer PyTorch build did not show the problem. The experiment scripts set one thread.
+**Use one CPU thread for the exact planner.** On the Intel system, `torch.logit` and `torch.logsumexp` in PyTorch 2.4.0+cpu returned infinite or undefined values with four threads. One thread gave correct results, and PyTorch 2.9.1 on the same computer did not show the problem. The cause is not established and other computers were not tested. The experiment scripts set one thread.
+
+**Environments of the new experiments.** The official scoring, the virtual instrument, and drift tracking used the pinned CPU environment. The restarts, sensitivity checks, printability map, simulated worlds, and measured shift ran on an RTX 4090 with Python 3.14.10 and PyTorch 2.9.1, so a CPU replay can differ slightly.
 
 ## Findings and limits
 
