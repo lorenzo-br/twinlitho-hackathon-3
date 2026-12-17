@@ -1,0 +1,231 @@
+{
+  "adopted": {
+    "selection": false,
+    "scale": false,
+    "spatial": false
+  },
+  "policies": {
+    "selection": {
+      "nominal_weight": 0.55,
+      "nominal_tolerance": 0.06,
+      "arm": "selection",
+      "coverage": 0.15,
+      "val_nominal": 0.9365012030307556,
+      "val_shifted": 0.5030217966701113,
+      "val_worst": 0.37341497223535347,
+      "objective": 0.7219944465032521
+    },
+    "scale": {
+      "nominal_weight": 0.55,
+      "nominal_tolerance": 0.06,
+      "arm": "scale",
+      "coverage": 0.15,
+      "val_nominal": 0.9365012030307556,
+      "val_shifted": 0.5030217966701113,
+      "val_worst": 0.37341497223535347,
+      "objective": 0.7219944465032521
+    },
+    "spatial": {
+      "nominal_weight": 0.55,
+      "nominal_tolerance": 0.06,
+      "arm": "spatial",
+      "coverage": 0.15,
+      "risk": 0.35,
+      "val_nominal": 0.9365012030307556,
+      "val_shifted": 0.5030217966701113,
+      "val_worst": 0.37341497223535347,
+      "objective": 0.7219944465032521
+    }
+  },
+  "process_seed": 20261217,
+  "evaluations": [
+    {
+      "seed": 321,
+      "n": 48,
+      "references": {
+        "Hybrid + window": {
+          "joint_p10": 0.16127508854781583,
+          "joint_mean": 0.5508732064384451,
+          "joint_zero_fraction": 0.05642361111111111,
+          "nominal_mean": 0.9545616183151543,
+          "bowtie_bridges": 0
+        },
+        "Robust CNN": {
+          "joint_p10": 0.26248894338135487,
+          "joint_mean": 0.5664531209054435,
+          "joint_zero_fraction": 0.010416666666666666,
+          "nominal_mean": 0.8636472882537145,
+          "bowtie_bridges": 0
+        }
+      },
+      "arms": {
+        "selection": {
+          "joint_p10": 0.17892005190138743,
+          "joint_mean": 0.5566331880538823,
+          "joint_zero_fraction": 0.05295138888888889,
+          "nominal_mean": 0.9484797697612907,
+          "nominal_delta_by_family": {
+            "lines": 0.0,
+            "dots": 0.0,
+            "rings": -0.024327394215454518,
+            "bowtie": 0.0
+          },
+          "bowtie_bridges": 0,
+          "median_latency_ms": 315.96685014665127,
+          "interventions": 13,
+          "infeasible": 9,
+          "gates": {
+            "tail": false,
+            "mean": true,
+            "nominal": false,
+            "cpu": false,
+            "failures": true,
+            "bridges": true
+          }
+        },
+        "scale": {
+          "joint_p10": 0.17892005190138743,
+          "joint_mean": 0.5566331880538823,
+          "joint_zero_fraction": 0.05295138888888889,
+          "nominal_mean": 0.9484797697612907,
+          "nominal_delta_by_family": {
+            "lines": 0.0,
+            "dots": 0.0,
+            "rings": -0.024327394215454518,
+            "bowtie": 0.0
+          },
+          "bowtie_bridges": 0,
+          "median_latency_ms": 316.57539983280003,
+          "interventions": 13,
+          "infeasible": 9,
+          "gates": {
+            "tail": false,
+            "mean": true,
+            "nominal": false,
+            "cpu": false,
+            "failures": true,
+            "bridges": true
+          }
+        },
+        "spatial": {
+          "joint_p10": 0.17892005190138743,
+          "joint_mean": 0.5567821041089616,
+          "joint_zero_fraction": 0.05295138888888889,
+          "nominal_mean": 0.9483239088675687,
+          "nominal_delta_by_family": {
+            "lines": 0.0,
+            "dots": 0.0,
+            "rings": -0.024950837790342562,
+            "bowtie": 0.0
+          },
+          "bowtie_bridges": 0,
+          "median_latency_ms": 316.56784983351827,
+          "interventions": 13,
+          "infeasible": 9,
+          "gates": {
+            "tail": false,
+            "mean": true,
+            "nominal": false,
+            "cpu": false,
+            "failures": true,
+            "bridges": true
+          }
+        }
+      }
+    },
+    {
+      "seed": 821,
+      "n": 48,
+      "references": {
+        "Hybrid + window": {
+          "joint_p10": 0.14741743587492181,
+          "joint_mean": 0.5486795227210934,
+          "joint_zero_fraction": 0.05642361111111111,
+          "nominal_mean": 0.9588402536239874,
+          "bowtie_bridges": 0
+        },
+        "Robust CNN": {
+          "joint_p10": 0.25749391544886296,
+          "joint_mean": 0.5639221697217468,
+          "joint_zero_fraction": 0.008680555555555556,
+          "nominal_mean": 0.8727098695916647,
+          "bowtie_bridges": 0
+        }
+      },
+      "arms": {
+        "selection": {
+          "joint_p10": 0.16482089231466263,
+          "joint_mean": 0.5541642752592023,
+          "joint_zero_fraction": 0.05381944444444445,
+          "nominal_mean": 0.9510491969792595,
+          "nominal_delta_by_family": {
+            "lines": 0.0,
+            "dots": 0.0,
+            "rings": -0.031164226578911575,
+            "bowtie": 0.0
+          },
+          "bowtie_bridges": 0,
+          "median_latency_ms": 111.86915007419884,
+          "interventions": 13,
+          "infeasible": 9,
+          "gates": {
+            "tail": false,
+            "mean": true,
+            "nominal": false,
+            "cpu": false,
+            "failures": true,
+            "bridges": true
+          }
+        },
+        "scale": {
+          "joint_p10": 0.16482089231466263,
+          "joint_mean": 0.5541642752592023,
+          "joint_zero_fraction": 0.05381944444444445,
+          "nominal_mean": 0.9510491969792595,
+          "nominal_delta_by_family": {
+            "lines": 0.0,
+            "dots": 0.0,
+            "rings": -0.031164226578911575,
+            "bowtie": 0.0
+          },
+          "bowtie_bridges": 0,
+          "median_latency_ms": 113.19600022397935,
+          "interventions": 13,
+          "infeasible": 9,
+          "gates": {
+            "tail": false,
+            "mean": true,
+            "nominal": false,
+            "cpu": false,
+            "failures": true,
+            "bridges": true
+          }
+        },
+        "spatial": {
+          "joint_p10": 0.16482089231466263,
+          "joint_mean": 0.5540740896532068,
+          "joint_zero_fraction": 0.05381944444444445,
+          "nominal_mean": 0.9511820748201362,
+          "nominal_delta_by_family": {
+            "lines": 0.0,
+            "dots": 0.0,
+            "rings": -0.030632715215404588,
+            "bowtie": 0.0
+          },
+          "bowtie_bridges": 0,
+          "median_latency_ms": 111.76029988564551,
+          "interventions": 13,
+          "infeasible": 9,
+          "gates": {
+            "tail": false,
+            "mean": true,
+            "nominal": false,
+            "cpu": false,
+            "failures": true,
+            "bridges": true
+          }
+        }
+      }
+    }
+  ]
+}

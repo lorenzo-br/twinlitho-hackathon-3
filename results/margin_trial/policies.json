@@ -1,0 +1,33 @@
+{
+  "selection": {
+    "nominal_weight": 0.55,
+    "nominal_tolerance": 0.06,
+    "arm": "selection",
+    "coverage": 0.15,
+    "val_nominal": 0.9365012030307556,
+    "val_shifted": 0.5030217966701113,
+    "val_worst": 0.37341497223535347,
+    "objective": 0.7219944465032521
+  },
+  "scale": {
+    "nominal_weight": 0.55,
+    "nominal_tolerance": 0.06,
+    "arm": "scale",
+    "coverage": 0.15,
+    "val_nominal": 0.9365012030307556,
+    "val_shifted": 0.5030217966701113,
+    "val_worst": 0.37341497223535347,
+    "objective": 0.7219944465032521
+  },
+  "spatial": {
+    "nominal_weight": 0.55,
+    "nominal_tolerance": 0.06,
+    "arm": "spatial",
+    "coverage": 0.15,
+    "risk": 0.35,
+    "val_nominal": 0.9365012030307556,
+    "val_shifted": 0.5030217966701113,
+    "val_worst": 0.37341497223535347,
+    "objective": 0.7219944465032521
+  }
+}
