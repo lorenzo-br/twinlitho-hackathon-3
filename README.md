@@ -144,6 +144,12 @@ The pinned CPU requirements target Windows and Linux x86-64. On other platforms,
 
 </details>
 
+## Where it fails
+
+![Ring 103 after the official process shift: the exact plan prints nothing, the robust mode recovers part of the rings](results/exact_trial/figures/failure_shift.png)
+
+*Ring 103 after the official shift. The exact plan prints nothing (IoU 0.000); the robust mode recovers part of the rings (IoU 0.306). Blue is missing and red is extra.*
+
 ## Limits
 
 - Everything is simulated. The certificate is a property of the official simulator, not of a physical exposure.
