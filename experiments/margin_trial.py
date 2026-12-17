@@ -23,6 +23,9 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from experiments.margin import (
+    HYBRID_MARGIN, MARGIN_ARMS, MARGIN_GRID, MARGIN_LABELS, MarginPortfolio, select_margin_policies,
+)
 from experiments.selector_trial import TRIAL_CASES, TRIAL_SEED, check_holdouts
 from twinlitho_hackathon import configure_runtime
 from twinlitho_hackathon.audit import AUDIT_SEED, audit_scenarios
@@ -34,8 +37,7 @@ from twinlitho_hackathon.engine import DoseCNN, train_processes, valid_processes
 from twinlitho_hackathon.reference import FAMILIES, Reference
 from twinlitho_hackathon.report import write_csv, write_json
 from twinlitho_hackathon.window import (
-    AUDIT_CASES, HYBRID_MARGIN, HYBRID_WINDOW, MARGIN_ARMS, MARGIN_GRID, MARGIN_LABELS, DosePortfolio,
-    WindowEvaluator, planning_window, select_margin_policies, selection_window,
+    AUDIT_CASES, HYBRID_WINDOW, WindowEvaluator, planning_window, selection_window,
 )
 
 ARM_METHODS = tuple(MARGIN_LABELS[arm] for arm in MARGIN_ARMS)
@@ -51,8 +53,8 @@ def load_portfolio(reference, metadata, checkpoint):
         models[name] = {"network": net.eval()}
     refiner = make_refiner(reference, metadata["refinement"])
     predictors = make_predictors(reference, models, metadata["refinement"], refiner=refiner)
-    plan = DosePortfolio(reference, models[NOMINAL]["network"], models[ROBUST]["network"],
-                         predictors[HYBRID], refine_from=refiner)
+    plan = MarginPortfolio(reference, models[NOMINAL]["network"], models[ROBUST]["network"],
+                           predictors[HYBRID], refine_from=refiner)
     return plan, predictors
 
 
